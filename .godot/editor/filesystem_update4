@@ -1,0 +1,9 @@
+res://game.tscn
+res://scenes/play_r.tscn
+res://scenes/platform.tscn
+res://scenes/playcoin.tscn
+res://scripts/Playcoin.cs
+res://scripts/play_r.cs
+res://scenes/killzone.tscn
+res://scripts/killzone.gd
+res://scripts/Killzone.cs

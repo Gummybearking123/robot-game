@@ -1,0 +1,17 @@
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\bin\Debug\Robot Game.deps.json
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\bin\Debug\Robot Game.runtimeconfig.json
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\bin\Debug\Robot Game.dll
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\bin\Debug\Robot Game.pdb
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\bin\Debug\GodotSharp.dll
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\bin\Debug\GodotSharpEditor.dll
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.csproj.AssemblyReference.cache
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.AssemblyInfoInputs.cache
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.AssemblyInfo.cs
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.csproj.CoreCompileInputs.cache
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.csproj.Up2Date
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.dll
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\refint\Robot Game.dll
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.pdb
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.genruntimeconfig.cache
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\ref\Robot Game.dll

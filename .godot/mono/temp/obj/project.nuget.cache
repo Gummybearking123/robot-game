@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "pYy3tjDSbGM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\nnamd\\OneDrive\\Documents\\Projects I'm Working on\\robot-game\\Robot Game.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\nnamd\\.nuget\\packages\\godot.sourcegenerators\\4.3.0\\godot.sourcegenerators.4.3.0.nupkg.sha512",
+    "C:\\Users\\nnamd\\.nuget\\packages\\godotsharp\\4.3.0\\godotsharp.4.3.0.nupkg.sha512",
+    "C:\\Users\\nnamd\\.nuget\\packages\\godotsharpeditor\\4.3.0\\godotsharpeditor.4.3.0.nupkg.sha512"
+  ],
+  "logs": []
+}

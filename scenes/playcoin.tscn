@@ -1,0 +1,52 @@
+[gd_scene load_steps=10 format=3 uid="uid://5mmlk1bot06m"]
+
+[ext_resource type="Script" path="res://scripts/Playcoin.cs" id="1_jueho"]
+[ext_resource type="Texture2D" uid="uid://d3iuopxmqb2o6" path="res://assets/PLAY-R Sprites/playcoin/playcoin0.png" id="1_mhdc2"]
+[ext_resource type="Texture2D" uid="uid://druoperwoe5er" path="res://assets/PLAY-R Sprites/playcoin/playcoin1.png" id="2_gmb5y"]
+[ext_resource type="Texture2D" uid="uid://qiquwps7tdh1" path="res://assets/PLAY-R Sprites/playcoin/playcoin2.png" id="3_3f1jx"]
+[ext_resource type="Texture2D" uid="uid://t52ypwqbepgi" path="res://assets/PLAY-R Sprites/playcoin/playcoin3.png" id="4_qi64p"]
+[ext_resource type="Texture2D" uid="uid://cf3mrn0l6p768" path="res://assets/PLAY-R Sprites/playcoin/playcoin4.png" id="5_6w24v"]
+[ext_resource type="Texture2D" uid="uid://b5uy05ywkj6kc" path="res://assets/PLAY-R Sprites/playcoin/playcoin5.png" id="6_svbbw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xmfs1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mhdc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_gmb5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3f1jx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qi64p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6w24v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_svbbw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ko2iu"]
+
+[node name="PlayCoin" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_jueho")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_xmfs1")
+autoplay = "default"
+frame_progress = 0.714165
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_ko2iu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
