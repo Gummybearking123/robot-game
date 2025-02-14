@@ -6,7 +6,7 @@ public partial class play_r : CharacterBody2D
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -400.0f;
 	public const float Gravity = 980.0f; // Adjust based on your game
-	public const float CoyoteTime = 0.9f; // 100ms of coyote time
+	public const float CoyoteTime = 0.15f; // 100ms of coyote time
 
 	private float _coyoteTimer = 0.0f;
 

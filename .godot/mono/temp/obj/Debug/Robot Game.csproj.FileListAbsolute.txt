@@ -15,3 +15,4 @@ C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono
 C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.pdb
 C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.genruntimeconfig.cache
 C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\ref\Robot Game.dll
+C:\Users\nnamd\OneDrive\Documents\Projects I'm Working on\robot-game\.godot\mono\temp\obj\Debug\Robot Game.sourcelink.json
