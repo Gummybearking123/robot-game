@@ -1,6 +1,5 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1739534905
-game.tscn::PackedScene::8734199552921216146::1739534873::0::1::::<><>::uid://bboptttth5ehj::::res://assets/Tile.png<>uid://3l5wc1m78pbc::::res://scenes/play_r.tscn<>uid://dakbpmoqe0bg2::::res://assets/Awful Tile Map.png<>uid://b3uolcc1phewi::::res://scenes/platform.tscn<>uid://5mmlk1bot06m::::res://scenes/playcoin.tscn<>uid://cyhlwirdeagai::::res://scenes/killzone.tscn
+::res://::1739962642
 icon.svg::CompressedTexture2D::983660291171187634::1735914405::1735914424::1::::<><>::
 README.md::TextFile::-1::1737742261::0::1::::<><>::
 ::res://addons/::1737742261
@@ -8,7 +7,7 @@ README.md::TextFile::-1::1737742261::0::1::::<><>::
 codeandweb.texturepacker_importer.gd::GDScript::-1::1737742261::0::1::::<>EditorPlugin<>::
 plugin.cfg::TextFile::-1::1737742297::0::1::::<><>::
 texturepacker_import_spritesheet.gd::GDScript::-1::1737742261::0::1::::<>EditorImportPlugin<>::
-::res://assets/::1739034270
+::res://assets/::1739808482
 Awful Tile Map.png::CompressedTexture2D::7179993985162000499::1738008521::1738008522::1::::<><>::
 Plattyformer.png::CompressedTexture2D::5394193473711370770::1738009335::1738009341::1::::<><>::
 PLAY-R sheet of sprites.png::CompressedTexture2D::9137277630120584819::1737744666::1737744716::1::::<><>::
@@ -17,6 +16,7 @@ PLAY-R spritesheet two.png::CompressedTexture2D::462936200749435857::1737747050:
 PLAY-R spritesheet.png::CompressedTexture2D::1588367770047911727::1737746055::1737746061::1::::<><>::
 PLAY-R spritesheet.png.png.png::CompressedTexture2D::4830550271234166244::1737744783::1737746061::1::::<><>::
 Tile.png::CompressedTexture2D::2486456529032408327::1737921060::1737921153::1::::<><>::
+TileMap.png::CompressedTexture2D::4816899451833227954::1739730513::1739808482::1::::<><>::
 ::res://assets/PLAY-R Sprites/::1739034049
 ::res://assets/PLAY-R Sprites/Buttercup Idle/::1737744355
 Buttercup Idle00.png::CompressedTexture2D::5574525804483049183::1737743253::1737744355::1::::<><>::
@@ -70,13 +70,17 @@ platforms.png::CompressedTexture2D::6961837885435001595::1709924618::1736272887:
 slime_green.png::CompressedTexture2D::3599967246109234734::1709920216::1736272887::1::::<><>::
 slime_purple.png::CompressedTexture2D::2079119063495470291::1709920640::1736272887::1::::<><>::
 world_tileset.png::CompressedTexture2D::7383341307404856724::1709925136::1736272887::1::::<><>::
-::res://scenes/::1739534855
-killzone.tscn::PackedScene::6472531879953871360::1739533395::0::1::::<><>::
-platform.tscn::PackedScene::4393865651608843372::1739534855::0::1::::<><>::uid://ci38twv31fryw::::res://assets/Plattyformer.png
-playcoin.tscn::PackedScene::2131186655299177382::1739534855::0::1::::<><>::res://scripts/Playcoin.cs<>uid://d3iuopxmqb2o6::::res://assets/PLAY-R Sprites/playcoin/playcoin0.png<>uid://druoperwoe5er::::res://assets/PLAY-R Sprites/playcoin/playcoin1.png<>uid://qiquwps7tdh1::::res://assets/PLAY-R Sprites/playcoin/playcoin2.png<>uid://t52ypwqbepgi::::res://assets/PLAY-R Sprites/playcoin/playcoin3.png<>uid://cf3mrn0l6p768::::res://assets/PLAY-R Sprites/playcoin/playcoin4.png<>uid://b5uy05ywkj6kc::::res://assets/PLAY-R Sprites/playcoin/playcoin5.png
-play_r.tscn::PackedScene::1989856720209383272::1739534855::0::1::::<><>::uid://d0ps6xi8nm0o3::::res://assets/PLAY-R spritesheet three.png
-::res://scripts/::1739534733
-Killzone.cs::CSharpScript::-1::1739533718::0::1::::<>Area2D<>::
+::res://scenes/::1739960506
+killzone.tscn::PackedScene::6472531879953871360::1739813942::0::1::::<><>::res://scripts/Killzone.cs
+platform.tscn::PackedScene::4393865651608843372::1739813942::0::1::::<><>::uid://ci38twv31fryw::::res://assets/Plattyformer.png
+playcoin.tscn::PackedScene::2131186655299177382::1739813942::0::1::::<><>::res://scripts/Playcoin.cs<>uid://d3iuopxmqb2o6::::res://assets/PLAY-R Sprites/playcoin/playcoin0.png<>uid://druoperwoe5er::::res://assets/PLAY-R Sprites/playcoin/playcoin1.png<>uid://qiquwps7tdh1::::res://assets/PLAY-R Sprites/playcoin/playcoin2.png<>uid://t52ypwqbepgi::::res://assets/PLAY-R Sprites/playcoin/playcoin3.png<>uid://cf3mrn0l6p768::::res://assets/PLAY-R Sprites/playcoin/playcoin4.png<>uid://b5uy05ywkj6kc::::res://assets/PLAY-R Sprites/playcoin/playcoin5.png
+play_r.tscn::PackedScene::1989856720209383272::1739960506::0::1::::<><>::res://scripts/play_r.cs<>uid://d0ps6xi8nm0o3::::res://assets/PLAY-R spritesheet three.png
+::res://scenes/Big Boy Scenes/::1739962642
+MainMenu.cs::CSharpScript::-1::1739961783::0::1::::<><>::
+Main_Menu.tscn::PackedScene::6463336211740002628::1739960506::0::1::::<><>::
+playground.tscn::PackedScene::8734199552921216146::1739960505::0::1::::<><>::uid://3l5wc1m78pbc::::res://scenes/play_r.tscn<>uid://cyhlwirdeagai::::res://scenes/killzone.tscn<>uid://5mmlk1bot06m::::res://scenes/playcoin.tscn<>uid://b3uolcc1phewi::::res://scenes/platform.tscn<>uid://cavlvor6qwni5::::res://assets/TileMap.png
+::res://scripts/::1739542449
+Killzone.cs::CSharpScript::-1::1739536441::0::1::::<>Area2D<>::
 Playcoin.cs::CSharpScript::-1::1739534733::0::1::::<>Area2D<>::
 player.gd::GDScript::-1::1739534733::0::1::::<>CharacterBody2D<>::
-play_r.cs::CSharpScript::-1::1739534733::0::1::::<>CharacterBody2D<>::
+play_r.cs::CSharpScript::-1::1739542449::0::1::::<>CharacterBody2D<>::
