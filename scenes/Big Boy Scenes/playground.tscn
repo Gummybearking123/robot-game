@@ -375,6 +375,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CodeEditor" type="TextEdit" parent="CanvasLayer"]
 visible = false
+anchors_preset = -1
+anchor_right = 0.145833
+anchor_bottom = 0.222222
 offset_right = 8.0
 offset_bottom = 8.0
 metadata/_edit_use_anchors_ = true
