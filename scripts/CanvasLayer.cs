@@ -1,14 +1,20 @@
+using System.Threading.Tasks.Dataflow;
+using System.IO;
 using Godot;
 using System;
 
 public partial class CanvasLayer : Godot.CanvasLayer
 {
 	private TextureButton codemode;
-	private TextEdit codeEditor;
+	private CodeEdit codeEditor;
 	private TextureButton runbutton;
+	private FileDialog savefile;
+	private play_r player;
+	private string filePath = "res://scripts/output.gd";
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		player = GetNode<play_r>("res://scenes/play_r.tscn");
 		codemode = GetNode<TextureButton>("CodeModeButton");
 
 		if (codemode == null)
@@ -21,15 +27,35 @@ public partial class CanvasLayer : Godot.CanvasLayer
 			codemode.Visible = true; // Make it visible
 			codemode.Pressed += CodeModeButtonPressed;
 		}
-			codeEditor = GetNode<TextEdit>("CodeEditor");
+			codeEditor = GetNode<CodeEdit>("CodeEditor");
 			runbutton = GetNode<TextureButton>("RunButton");
+			savefile = GetNode<FileDialog>("SaveFileDialog");
 			// We do not want the code editor and the run button to be visible by default
 			codeEditor.Visible = false;
 			runbutton.Visible = false;
+			runbutton.Pressed += RunButtonPressed;
 	}	
 	private void CodeModeButtonPressed()
 	{
 		codeEditor.Visible = true;
+		runbutton.Visible = true;
+	}
+	private void RunButtonPressed()
+	{
+		string code = codeEditor.Text;
+		using (StreamWriter writer = new StreamWriter(ProjectSettings.GlobalizePath(filePath))){
+			writer.Write(code);
+		}
+		GD.Print("Code saved to " + filePath); //Save to file path
+		// Emit signal to notify other scripts (like player)
+		if(player == null){
+			GD.Print("There is no PLAY-R in Ba Sing Se");
+		}
+		else{
+			player.RunScript();
+		}
+		
+
 	}
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)

@@ -1,8 +1,10 @@
+CanvasLayer
+Button
+FileDialog
+CodeEdit
+TextEdit
 Control
 TextureButton
-TextEdit
-Button
-CanvasLayer
 VBoxContainer
 BoxContainer
 Sprite2D
@@ -10,5 +12,3 @@ AnimatableBody2D
 Node2D
 Camera2D
 TileMap
-TileMapLayer
-Timer
