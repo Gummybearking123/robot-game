@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Robot Game")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+14805ab93f8a299eb5b5cc0e7e06650e2d171177")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4432dfdf84851763f7387dff6902da63e11f2854")]
 [assembly: System.Reflection.AssemblyProductAttribute("Robot Game")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Robot Game")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

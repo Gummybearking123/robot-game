@@ -52,3 +52,5 @@ code_completion_enabled = true
 [node name="SaveFileDialog" type="FileDialog" parent="."]
 auto_translate_mode = 1
 size = Vector2i(303, 180)
+
+[connection signal="pressed" from="RunButton" to="." method="_on_run_button_pressed"]

@@ -9,14 +9,21 @@ public partial class CanvasLayer : Godot.CanvasLayer
 	private CodeEdit codeEditor;
 	private TextureButton runbutton;
 	private FileDialog savefile;
-	private play_r player;
+		[Signal]
+	public delegate void RunSignalEventHandler(string message);
 	private string filePath = "res://scripts/output.gd";
+
+
+	
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		player = GetNode<play_r>("res://scenes/play_r.tscn");
+		if (!HasSignal(nameof(RunSignalEventHandler)))
+		{
+			AddUserSignal(nameof(RunSignalEventHandler));
+		}
 		codemode = GetNode<TextureButton>("CodeModeButton");
-
 		if (codemode == null)
 		{
 			GD.Print("Error: CodeModeButton not found!");
@@ -47,16 +54,14 @@ public partial class CanvasLayer : Godot.CanvasLayer
 			writer.Write(code);
 		}
 		GD.Print("Code saved to " + filePath); //Save to file path
+		EmitSignal(nameof(RunSignalEventHandler), "Hello, Parent!");
 		// Emit signal to notify other scripts (like player)
-		if(player == null){
-			GD.Print("There is no PLAY-R in Ba Sing Se");
-		}
-		else{
-			player.RunScript();
-		}
+
 		
 
 	}
+	
+
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{

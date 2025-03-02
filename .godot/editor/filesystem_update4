@@ -1,17 +1,14 @@
 res://scenes/Big Boy Scenes/playground.tscn
-res://scenes/Big Boy Scenes/new_code_highlighter.tres
-res://scripts/CanvasLayer.cs
-res://scripts/play_r.cs
+res://scripts/output.gd
 res://scenes/play_r.tscn
 res://scenes/Big Boy Scenes/Main_Menu.tscn
 res://scenes/Big Boy Scenes/level_selection.tscn
 res://scenes/Big Boy Scenes/tutorial.tscn
+res://scenes/canvas_layer.tscn
+res://scripts/CanvasLayer.cs
+res://scripts/Playground.cs
 res://scripts/LevelSelection.cs
 res://scripts/MainMenu.cs
 res://scripts/Killzone.cs
 res://scripts/Playcoin.cs
-res://scripts/code_editor.gd
-res://scripts/MyCustomCodeHighlighter.gd
-res://scripts/output.gd
-res://scenes/canvas_layer.tscn
-res://scripts/play-r.gd
+res://scripts/play_r.cs

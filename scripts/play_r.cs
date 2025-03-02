@@ -12,15 +12,11 @@ public partial class play_r : CharacterBody2D
 	private GDScript _loadedscript;
 	private float _coyoteTimer = 0.0f;
 	
+	
 	public override void _Ready()
 	{
-		// Find the CanvasLayer node and connect the signal
-		CanvasLayer canvasLayer = GetNode<CanvasLayer>("res://scenes/canvas_layer.tscn");
-		if (canvasLayer != null)
-		{
-			canvasLayer.Connect("RunScriptRequested", Callable.From(RunScript));
-			GD.Print("Connected to RunScriptRequested signal.");
-		}
+
+
 	}
 
 	public override void _PhysicsProcess(double delta)

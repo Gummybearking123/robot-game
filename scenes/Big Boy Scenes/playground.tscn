@@ -1,5 +1,6 @@
-[gd_scene load_steps=13 format=3 uid="uid://dwo58xc0c708m"]
+[gd_scene load_steps=14 format=3 uid="uid://dwo58xc0c708m"]
 
+[ext_resource type="Script" path="res://scripts/Playground.cs" id="1_6fmny"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_d6dqp"]
 [ext_resource type="PackedScene" uid="uid://cyhlwirdeagai" path="res://scenes/killzone.tscn" id="2_xefrb"]
 [ext_resource type="PackedScene" uid="uid://5mmlk1bot06m" path="res://scenes/playcoin.tscn" id="3_fm54s"]
@@ -297,6 +298,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_21egy")
 
 [node name="Game" type="Node2D"]
+script = ExtResource("1_6fmny")
 
 [node name="PLAY-R" parent="." instance=ExtResource("1_d6dqp")]
 z_index = 5
