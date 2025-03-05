@@ -1,14 +1,16 @@
 res://scenes/Big Boy Scenes/playground.tscn
-res://scripts/output.gd
 res://scenes/play_r.tscn
 res://scenes/Big Boy Scenes/Main_Menu.tscn
 res://scenes/Big Boy Scenes/level_selection.tscn
 res://scenes/Big Boy Scenes/tutorial.tscn
+res://scenes/dialogue_box.tscn
 res://scenes/canvas_layer.tscn
-res://scripts/CanvasLayer.cs
-res://scripts/Playground.cs
-res://scripts/LevelSelection.cs
-res://scripts/MainMenu.cs
-res://scripts/Killzone.cs
-res://scripts/Playcoin.cs
+res://scripts/DialogueBox.cs
 res://scripts/play_r.cs
+res://scripts/MainMenu.cs
+res://scripts/Playcoin.cs
+res://scripts/Killzone.cs
+res://scripts/Playground.cs
+res://scripts/CodeUI.cs
+res://scripts/LevelSelection.cs
+res://scripts/output.txt

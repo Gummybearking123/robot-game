@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://b4lyvv86wdb7n"]
 
-[ext_resource type="Script" path="res://scripts/CanvasLayer.cs" id="1_5jgbr"]
+[ext_resource type="Script" path="res://scripts/CodeUI.cs" id="1_5jgbr"]
 [ext_resource type="Texture2D" uid="uid://c7xlfw0fle7ye" path="res://assets/Greg Heffley Stares at You.png" id="2_xlctm"]
 [ext_resource type="Texture2D" uid="uid://vj5fg5m1pdda" path="res://assets/PLAY-R editor icon.png" id="3_vso8q"]
 [ext_resource type="Script" path="res://scripts/MyCustomCodeHighlighter.gd" id="4_t1ow0"]
@@ -12,7 +12,7 @@ color_regions = {
 }
 script = ExtResource("4_t1ow0")
 
-[node name="CanvasLayer" type="CanvasLayer"]
+[node name="CodeUI" type="CanvasLayer"]
 script = ExtResource("1_5jgbr")
 
 [node name="RunButton" type="TextureButton" parent="."]

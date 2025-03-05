@@ -1,3 +1,6 @@
+Node2D
+RichTextLabel
+NinePatchRect
 CanvasLayer
 Button
 FileDialog
@@ -9,6 +12,3 @@ VBoxContainer
 BoxContainer
 Sprite2D
 AnimatableBody2D
-Node2D
-Camera2D
-TileMap

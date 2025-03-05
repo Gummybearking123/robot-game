@@ -4,20 +4,34 @@ using System;
 
 public partial class Playground : Node2D
 {
+		CodeUI code;
+		play_r player;
+		DialogueBox dialogue;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		CanvasLayer canvas = GetNode<CanvasLayer>("CanvasLayer");
-		CharacterBody2D player = GetNode<CharacterBody2D>("PLAY-R");
-		GD.Print($"CanvasLayer: {canvas}");
+		code = GetNode<CodeUI>("CodeUI"); //defines canvaslayer
+		player = GetNode<play_r>("PLAY-R"); //defines player
+		dialogue = GetNode<DialogueBox>("PLAY-R/DialogueBox"); //defines dialoguebox
+		GD.Print($"CodeUI: {code}");
 		GD.Print($"CharacterBody2D: {player}");
+		GD.Print($"DialogueBox: {dialogue}");
 		// The code below simply exists to connect the signal to the child node
-		canvas.Connect(nameof(CanvasLayer.RunSignalEventHandler), new Callable(this, nameof(SignalReceieved)));
+		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
+		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 
 	}
 
 	public void SignalReceieved(string message){
-		GD.Print($"Parent received: {message}");
+		GD.Print($"Sending message: {message} to PLAY-R");	
+		player.RunScript();
+
+	}
+
+	public void SpeechReceived(string text){
+		GD.Print("Received Speech!!");
+		dialogue.MakeText(text);
+
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -3,15 +3,15 @@ using System.IO;
 using Godot;
 using System;
 
-public partial class CanvasLayer : Godot.CanvasLayer
+public partial class CodeUI : Godot.CanvasLayer
 {
 	private TextureButton codemode;
 	private CodeEdit codeEditor;
 	private TextureButton runbutton;
 	private FileDialog savefile;
 		[Signal]
-	public delegate void RunSignalEventHandler(string message);
-	private string filePath = "res://scripts/output.gd";
+	public delegate void RunnySignalEventHandler(string message);
+	private string filePath = "res://scripts/output.txt";
 
 
 	
@@ -19,9 +19,9 @@ public partial class CanvasLayer : Godot.CanvasLayer
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		if (!HasSignal(nameof(RunSignalEventHandler)))
+		if (!HasSignal(nameof(RunnySignalEventHandler)))
 		{
-			AddUserSignal(nameof(RunSignalEventHandler));
+			AddUserSignal(nameof(RunnySignalEventHandler));
 		}
 		codemode = GetNode<TextureButton>("CodeModeButton");
 		if (codemode == null)
@@ -54,7 +54,7 @@ public partial class CanvasLayer : Godot.CanvasLayer
 			writer.Write(code);
 		}
 		GD.Print("Code saved to " + filePath); //Save to file path
-		EmitSignal(nameof(RunSignalEventHandler), "Hello, Parent!");
+		EmitSignal(nameof(RunnySignalEventHandler), "Hello, Parent!");
 		// Emit signal to notify other scripts (like player)
 
 		
