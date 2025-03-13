@@ -1,3 +1,4 @@
+using System.Net.Mime;
 using System.Threading.Tasks.Dataflow;
 using System.IO;
 using Godot;
@@ -9,8 +10,13 @@ public partial class CodeUI : Godot.CanvasLayer
 	private CodeEdit codeEditor;
 	private TextureButton runbutton;
 	private FileDialog savefile;
+	private TextureButton exit;
+	private TextureButton blueprint;
 		[Signal]
 	public delegate void RunnySignalEventHandler(string message);
+		[Signal]
+	public delegate void PlayerMoveEventHandler(bool canTheyMove);
+	public bool PlayerCanCode = true;
 	private string filePath = "res://scripts/output.txt";
 
 
@@ -22,6 +28,10 @@ public partial class CodeUI : Godot.CanvasLayer
 		if (!HasSignal(nameof(RunnySignalEventHandler)))
 		{
 			AddUserSignal(nameof(RunnySignalEventHandler));
+		}
+		if (!HasSignal(nameof(PlayerMoveEventHandler)))
+		{
+			AddUserSignal(nameof(PlayerMoveEventHandler));
 		}
 		codemode = GetNode<TextureButton>("CodeModeButton");
 		if (codemode == null)
@@ -37,15 +47,27 @@ public partial class CodeUI : Godot.CanvasLayer
 			codeEditor = GetNode<CodeEdit>("CodeEditor");
 			runbutton = GetNode<TextureButton>("RunButton");
 			savefile = GetNode<FileDialog>("SaveFileDialog");
+			exit = GetNode<TextureButton>("ExitButton");
+			blueprint = GetNode<TextureButton>("BlueprintButton");
 			// We do not want the code editor and the run button to be visible by default
 			codeEditor.Visible = false;
 			runbutton.Visible = false;
+			exit.Visible = false;
+			blueprint.Visible = false;
 			runbutton.Pressed += RunButtonPressed;
+			exit.Pressed += ExitButtonPressed;
 	}	
 	private void CodeModeButtonPressed()
 	{
-		codeEditor.Visible = true;
-		runbutton.Visible = true;
+		if(PlayerCanCode){
+			codeEditor.Visible = true;
+			runbutton.Visible = true;
+			exit.Visible = true;
+			blueprint.Visible = true;
+			//player can't move while ya code now can they?
+			EmitSignal(nameof(PlayerMoveEventHandler), false); 
+		}
+
 	}
 	private void RunButtonPressed()
 	{
@@ -61,6 +83,21 @@ public partial class CodeUI : Godot.CanvasLayer
 
 	}
 	
+	private void ExitButtonPressed()
+	{
+		codeEditor.Visible = false;
+		runbutton.Visible = false;
+		exit.Visible = false;
+		blueprint.Visible = false;
+		//player can move now that the code is done now!
+		EmitSignal(nameof(PlayerMoveEventHandler), true);
+	}
+	
+	public void CanThePlayerCode(bool canthey)
+	{
+		PlayerCanCode = canthey; // Update the PlayerCanCode variable
+		GD.Print($"PlayerCanCode set to: {PlayerCanCode}"); // Optional: Add a print statement for debugging
+	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)

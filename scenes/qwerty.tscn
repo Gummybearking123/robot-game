@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://klx8y68nqeh3"]
+
+[ext_resource type="Script" path="res://scripts/Qwerty.cs" id="1_32636"]
+[ext_resource type="Texture2D" uid="uid://c8wdlr512i7so" path="res://assets/QWERTY/QWERTY.png" id="2_iwdwb"]
+[ext_resource type="PackedScene" uid="uid://b1v14sq48p4tr" path="res://scenes/qwerty_text.tscn" id="3_gc77t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vg06f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_iwdwb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="QWERTY" type="Node2D"]
+script = ExtResource("1_32636")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vg06f")
+
+[node name="QwertyText" parent="." instance=ExtResource("3_gc77t")]
+position = Vector2(-176, -128)

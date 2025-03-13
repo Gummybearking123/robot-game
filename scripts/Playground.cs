@@ -19,7 +19,7 @@ public partial class Playground : Node2D
 		// The code below simply exists to connect the signal to the child node
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
-
+		//poo poo
 	}
 
 	public void SignalReceieved(string message){

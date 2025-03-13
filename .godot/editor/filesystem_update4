@@ -1,16 +1,22 @@
 res://scenes/Big Boy Scenes/playground.tscn
 res://scenes/play_r.tscn
-res://scenes/Big Boy Scenes/Main_Menu.tscn
-res://scenes/Big Boy Scenes/level_selection.tscn
-res://scenes/Big Boy Scenes/tutorial.tscn
+res://scenes/qwerty.tscn
+res://scenes/qwerty_text.tscn
 res://scenes/dialogue_box.tscn
-res://scenes/canvas_layer.tscn
-res://scripts/DialogueBox.cs
-res://scripts/play_r.cs
+res://scenes/Big Boy Scenes/tutorial.tscn
+res://addons/dialogue_manager/example_balloon/ExampleBalloon.cs
+res://scripts/QwertyText.cs
 res://scripts/MainMenu.cs
-res://scripts/Playcoin.cs
-res://scripts/Killzone.cs
 res://scripts/Playground.cs
 res://scripts/CodeUI.cs
+res://scripts/Qwerty.cs
+res://addons/dialogue_manager/DialogueManager.cs
+res://scripts/Killzone.cs
+res://scripts/DialogueBox.cs
+res://scripts/Playcoin.cs
+res://scripts/play_r.cs
+res://scripts/LevelOne.cs
 res://scripts/LevelSelection.cs
 res://scripts/output.txt
+res://scenes/platform.tscn
+res://scenes/canvas_layer.tscn

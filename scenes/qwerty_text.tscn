@@ -1,0 +1,72 @@
+[gd_scene load_steps=14 format=3 uid="uid://b1v14sq48p4tr"]
+
+[ext_resource type="Script" path="res://scripts/QwertyText.cs" id="1_7l8is"]
+[ext_resource type="Texture2D" uid="uid://bsl555pf3j7bk" path="res://assets/QWERTY/qwertytextbox/qwertytextbox00.png" id="2_cbs8u"]
+[ext_resource type="Texture2D" uid="uid://d830sxqk4gaw" path="res://assets/QWERTY/qwertytextbox/qwertytextbox01.png" id="3_5ohti"]
+[ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_31f38"]
+[ext_resource type="Texture2D" uid="uid://bgj00pfjn7d7y" path="res://assets/QWERTY/qwertytextbox/qwertytextbox02.png" id="4_4kxrq"]
+[ext_resource type="Texture2D" uid="uid://dfidoyekvgd2n" path="res://assets/QWERTY/qwertytextbox/qwertytextbox03.png" id="5_yf3x0"]
+[ext_resource type="Texture2D" uid="uid://cw0mpoa0iov6g" path="res://assets/QWERTY/qwertytextbox/qwertytextbox04.png" id="6_f5cjb"]
+[ext_resource type="Texture2D" uid="uid://cdomsq0odeugl" path="res://assets/QWERTY/qwertytextbox/qwertytextbox05.png" id="7_1yw0a"]
+[ext_resource type="Texture2D" uid="uid://sdvmg1y6ghs1" path="res://assets/QWERTY/qwertytextbox/qwertytextbox06.png" id="8_ob0gp"]
+[ext_resource type="Texture2D" uid="uid://doo22mr8icwip" path="res://assets/QWERTY/qwertytextbox/qwertytextbox07.png" id="9_smv41"]
+[ext_resource type="Texture2D" uid="uid://blhx7jntitydq" path="res://assets/QWERTY/qwertytextbox/qwertytextbox08.png" id="10_vef6q"]
+[ext_resource type="Texture2D" uid="uid://ce4b82pxonnck" path="res://assets/QWERTY/qwertytextbox/qwertytextbox09.png" id="11_xm8ad"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c08io"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cbs8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5ohti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4kxrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yf3x0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f5cjb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1yw0a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ob0gp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_smv41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_vef6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xm8ad")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="QwertyText" type="Node2D"]
+script = ExtResource("1_7l8is")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(12, -4)
+scale = Vector2(1.15625, 1.03125)
+sprite_frames = SubResource("SpriteFrames_c08io")
+autoplay = "default"
+frame_progress = 0.137243
+
+[node name="Text" type="RichTextLabel" parent="."]
+offset_left = -112.0
+offset_top = -72.0
+offset_right = 96.0
+offset_bottom = 48.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_31f38")
+theme_override_font_sizes/normal_font_size = 12
+text = "Welcome to Play-R"

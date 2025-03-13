@@ -1,80 +1,49 @@
-[gd_scene load_steps=15 format=3 uid="uid://3l5wc1m78pbc"]
+[gd_scene load_steps=14 format=3 uid="uid://3l5wc1m78pbc"]
 
 [ext_resource type="Script" path="res://scripts/play_r.cs" id="1_iokxu"]
-[ext_resource type="Texture2D" uid="uid://d0ps6xi8nm0o3" path="res://assets/PLAY-R spritesheet three.png" id="1_qdmbm"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yfm1e"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bveve"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ttv6j"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7v2i4"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cugkc"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_04pm6"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(0, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jy2nt"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(128, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cro1i"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(256, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ovydy"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(384, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h0p8k"]
-atlas = ExtResource("1_qdmbm")
-region = Rect2(512, 128, 128, 128)
+[ext_resource type="Texture2D" uid="uid://dt31d1oa74amw" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle00.png" id="2_1si41"]
+[ext_resource type="Texture2D" uid="uid://c7a4y2bwvc3i3" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle01.png" id="3_iqimx"]
+[ext_resource type="Texture2D" uid="uid://daf44dk2811t2" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle02.png" id="4_8mkla"]
+[ext_resource type="Texture2D" uid="uid://brnu05f1cbjk" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle03.png" id="5_a1a2o"]
+[ext_resource type="Texture2D" uid="uid://bkntv3nnsq5lf" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle04.png" id="6_xk55v"]
+[ext_resource type="Texture2D" uid="uid://ce42slkubos4v" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle05.png" id="7_xp3cs"]
+[ext_resource type="Texture2D" uid="uid://c33wxh5xlm226" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle06.png" id="8_llboj"]
+[ext_resource type="Texture2D" uid="uid://btaooj1t2chws" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle07.png" id="9_rflwo"]
+[ext_resource type="Texture2D" uid="uid://dgmed1p1swswx" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle08.png" id="10_ityww"]
+[ext_resource type="Texture2D" uid="uid://dbjvh0tcmtvqn" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle09.png" id="11_l1fe0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kvosy"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_yfm1e")
+"texture": ExtResource("2_1si41")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bveve")
+"texture": ExtResource("3_iqimx")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ttv6j")
+"texture": ExtResource("4_8mkla")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7v2i4")
+"texture": ExtResource("5_a1a2o")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cugkc")
+"texture": ExtResource("6_xk55v")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_04pm6")
+"texture": ExtResource("7_xp3cs")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jy2nt")
+"texture": ExtResource("8_llboj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cro1i")
+"texture": ExtResource("9_rflwo")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ovydy")
+"texture": ExtResource("10_ityww")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_h0p8k")
+"texture": ExtResource("11_l1fe0")
 }],
 "loop": true,
 "name": &"idle",
@@ -93,8 +62,7 @@ position = Vector2(3, -42)
 sprite_frames = SubResource("SpriteFrames_kvosy")
 animation = &"idle"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.428425
+frame_progress = 0.713247
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1.5, -29)

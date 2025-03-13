@@ -1,3 +1,4 @@
+using System.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,10 +12,14 @@ public partial class play_r : CharacterBody2D
 {
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -400.0f;
-	public const float Gravity = 980.0f; 
+	public const float Gravity = 980.0f;
+	public double mathy;
 	public const float CoyoteTime = 0.15f; // 150ms of coyote time
+	public bool CanMove = true;
+	public bool CanDoAnything = true;
 
 	public float DisplayDurationSeconds { get; set; } = 2.0f;
+	private Dictionary<string, object> variables = new Dictionary<string, object>();
 	public Vector2 OverheadOffset = new Vector2(0, -50); // Offset above the player
 
 
@@ -54,22 +59,25 @@ public partial class play_r : CharacterBody2D
 		}
 
 		// Handle jump with coyote time
-		if (Input.IsActionJustPressed("ui_accept") && _coyoteTimer > 0)
+		if (Input.IsActionJustPressed("ui_accept") && _coyoteTimer > 0 && CanMove && CanDoAnything)
 		{
 			velocity.Y = JumpVelocity;
 			_coyoteTimer = 0; // Disable coyote time after jump
 		}
 
 		// Handle movement
-		float direction = Input.GetAxis("ui_left", "ui_right");
-		if (direction != 0)
+		// Handle horizontal movement only if CanMove is true
+		if (CanMove && CanDoAnything)
 		{
-			velocity.X = direction * Speed;
-		}
-		else
-		{
-			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
-			
+			float direction = Input.GetAxis("ui_left", "ui_right");
+			if (direction != 0)
+			{
+				velocity.X = direction * Speed;
+			}
+			else
+			{
+				velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
+			}
 		}
 
 		Velocity = velocity;
@@ -117,15 +125,49 @@ public partial class play_r : CharacterBody2D
 				in this project*/
 
 				// Here Regex is looking for a print function that matches the description below which includes brackets and quotes
-				Match match = Regex.Match(trimmedLine,@"print\(""(.+?)""\)");
+				Match match = Regex.Match(trimmedLine,@"print\((.+?)\)");
 				if (match.Success){ // In this case, it was able to match its target within the text
 					string text = match.Groups[1].Value; //This should remove the actual text from the print function and save it as a string
-					Speak(text); // runs the speak method
+					ReviewSpeak(text); // runs the speak method
 				}
 
 			}
 
 		}
+	}
+
+	private void ReviewSpeak(string speak){
+		//checks if the dictionary variables contains the stuf you inputted in the print statement
+		if(variables.ContainsKey(speak))
+		{
+			// outputs the value assign to the defined variable
+			Speak(variables[speak].ToString());
+		}
+		// if the value the user inputted after print was an integer
+		else if(int.TryParse(speak, out int result)){
+			Speak(result.ToString());
+		}
+		// checks if there's any math involved
+		else if (speak.Contains("+") || speak.Contains("-") || speak.Contains("*") || speak.Contains("/") && !speak.Contains('"')){
+			try{
+				mathy = EvaluateExpression(speak);
+				GD.Print($"PLAY-R CALCULATES : {speak}");
+				Speak(mathy.ToString());
+
+			}
+			catch{
+				GD.Print("ERROR WITH MATH!!!!");
+			}
+		}
+		else{
+			Speak(speak.Trim('"')); //removes the string quotation marks
+		}
+	}
+
+	static double EvaluateExpression(string expression)
+	{
+		DataTable table = new DataTable();
+		return Convert.ToDouble(table.Compute(expression, ""));
 	}
 
 	public void Speak(string text){ // takses the text it will be saying as input

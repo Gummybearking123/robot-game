@@ -16,7 +16,7 @@ func _init():
 	
 	var wordies = ['var','print','return']
 	for a in wordies:
-		add_keyword_color(a,Color(1,1,0))
+		add_keyword_color(a,Color("0E8D96FF"))
 
 
 

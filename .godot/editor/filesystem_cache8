@@ -1,46 +1,102 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1741161226
+::res://::1741886083
 icon.svg::CompressedTexture2D::983660291171187634::1735914405::1735914424::1::::<><>::
 PLAY-R icon.png::CompressedTexture2D::6865336555857345413::1740133644::1740133673::1::::<><>::
 README.md::TextFile::-1::1737742261::0::1::::<><>::
 UI.gd::GDScript::-1::1740513247::0::1::::<>Control<>::
-::res://addons/::1737742261
+::res://addons/::1741458228
 ::res://addons/codeandweb.texturepacker/::1737742297
 codeandweb.texturepacker_importer.gd::GDScript::-1::1737742261::0::1::::<>EditorPlugin<>::
 plugin.cfg::TextFile::-1::1737742297::0::1::::<><>::
 texturepacker_import_spritesheet.gd::GDScript::-1::1737742261::0::1::::<>EditorImportPlugin<>::
-::res://assets/::1741111097
-Awful Tile Map.png::CompressedTexture2D::7179993985162000499::1738008521::1738008522::1::::<><>::
-Backround.png::CompressedTexture2D::7647875559750885819::1740468580::1740468584::1::::<><>::
-Big Playr.png::CompressedTexture2D::712049802654573888::1740468487::1740468491::1::::<><>::
+::res://addons/dialogue_manager/::1741458229
+constants.gd::GDScript::-1::1741458228::0::1::::<>Node<>::
+DialogueManager.cs::CSharpScript::-1::1741458228::0::1::::<>Node<>::
+dialogue_label.gd::GDScript::-1::1741458228::0::1::::DialogueLabel<>RichTextLabel<>res://addons/dialogue_manager/assets/icon.svg::
+dialogue_label.tscn::PackedScene::5518490004210093266::1741458228::0::1::::<><>::res://addons/dialogue_manager/dialogue_label.gd
+dialogue_line.gd::GDScript::-1::1741458228::0::1::::DialogueLine<>RefCounted<>::
+dialogue_manager.gd::GDScript::-1::1741458228::0::1::::<>Node<>::
+dialogue_reponses_menu.gd::GDScript::-1::1741458228::0::1::::DialogueResponsesMenu<>Container<>res://addons/dialogue_manager/assets/responses_menu.svg::
+dialogue_resource.gd::GDScript::-1::1741458228::0::1::::DialogueResource<>Resource<>res://addons/dialogue_manager/assets/icon.svg::
+dialogue_response.gd::GDScript::-1::1741458228::0::1::::DialogueResponse<>RefCounted<>::
+editor_translation_parser_plugin.gd::GDScript::-1::1741458228::0::1::::<>EditorTranslationParserPlugin<>::
+import_plugin.gd::GDScript::-1::1741458228::0::1::::<>EditorImportPlugin<>::
+inspector_plugin.gd::GDScript::-1::1741458228::0::1::::<>EditorInspectorPlugin<>::
+plugin.cfg::TextFile::-1::1741458228::0::1::::<><>::
+plugin.gd::GDScript::-1::1741458228::0::1::::<>EditorPlugin<>::
+settings.gd::GDScript::-1::1741458228::0::1::::<>Node<>::
+test_scene.gd::GDScript::-1::1741458228::0::1::::BaseDialogueTestScene<>Node2D<>::
+test_scene.tscn::PackedScene::-1::1741458229::0::1::::<><>::res://addons/dialogue_manager/test_scene.gd
+::res://addons/dialogue_manager/assets/::1741458229
+icon.svg::CompressedTexture2D::9148339284877624195::1741458228::1741458229::1::::<><>::
+responses_menu.svg::CompressedTexture2D::8371359403825774630::1741458228::1741458229::1::::<><>::
+update.svg::CompressedTexture2D::9126631778427806641::1741458228::1741458229::1::::<><>::
+::res://addons/dialogue_manager/components/::1741458228
+code_edit.gd::GDScript::-1::1741458228::0::1::::<>CodeEdit<>::
+code_edit.tscn::PackedScene::5379618807048408118::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/code_edit_syntax_highlighter.gd<>res://addons/dialogue_manager/components/code_edit.gd
+code_edit_syntax_highlighter.gd::GDScript::-1::1741458228::0::1::::<>SyntaxHighlighter<>::
+dialogue_cache.gd::GDScript::-1::1741458228::0::1::::<>Node<>::
+download_update_panel.gd::GDScript::-1::1741458228::0::1::::<>Control<>::
+download_update_panel.tscn::PackedScene::1130642722554629364::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/download_update_panel.gd<>uid://d3baj6rygkb3f::::res://addons/dialogue_manager/assets/update.svg
+errors_panel.gd::GDScript::-1::1741458228::0::1::::<>HBoxContainer<>::
+errors_panel.tscn::PackedScene::6105315990352960875::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/errors_panel.gd
+files_list.gd::GDScript::-1::1741458228::0::1::::<>VBoxContainer<>::
+files_list.tscn::PackedScene::8113335055803740416::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/files_list.gd<>uid://d3lr2uas6ax8v::::res://addons/dialogue_manager/assets/icon.svg
+find_in_files.gd::GDScript::-1::1741458228::0::1::::<>Control<>::
+find_in_files.tscn::PackedScene::1783514634430556025::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/find_in_files.gd
+parser.gd::GDScript::-1::1741458228::0::1::::DialogueManagerParser<>Object<>::
+parse_result.gd::GDScript::-1::1741458228::0::1::::DialogueManagerParseResult<>RefCounted<>::
+resolved_line_data.gd::GDScript::-1::1741458228::0::1::::<>RefCounted<>::
+resolved_tag_data.gd::GDScript::-1::1741458228::0::1::::<>RefCounted<>::
+search_and_replace.gd::GDScript::-1::1741458228::0::1::::<>VBoxContainer<>::
+search_and_replace.tscn::PackedScene::458254375860855630::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/search_and_replace.gd
+title_list.gd::GDScript::-1::1741458228::0::1::::<>VBoxContainer<>::
+title_list.tscn::PackedScene::6134415340044566558::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/title_list.gd
+update_button.gd::GDScript::-1::1741458228::0::1::::<>Button<>::
+update_button.tscn::PackedScene::5825087957514786930::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/update_button.gd<>uid://qdxrxv3c3hxk::::res://addons/dialogue_manager/components/download_update_panel.tscn
+::res://addons/dialogue_manager/components/editor_property/::1741458228
+editor_property.gd::GDScript::-1::1741458228::0::1::::<>EditorProperty<>::
+editor_property_control.gd::GDScript::-1::1741458228::0::1::::<>HBoxContainer<>::
+editor_property_control.tscn::PackedScene::1689506734256736329::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/editor_property/editor_property_control.gd<>uid://b16uuqjuof3n5::::res://addons/dialogue_manager/components/editor_property/resource_button.tscn<>uid://dnufpcdrreva3::::res://addons/dialogue_manager/components/files_list.tscn
+resource_button.gd::GDScript::-1::1741458228::0::1::::<>Button<>::
+resource_button.tscn::PackedScene::4276577239595711888::1741458228::0::1::::<><>::res://addons/dialogue_manager/components/editor_property/resource_button.gd
+::res://addons/dialogue_manager/example_balloon/::1741458228
+ExampleBalloon.cs::CSharpScript::-1::1741458228::0::1::::<>CanvasLayer<>::
+example_balloon.gd::GDScript::-1::1741458228::0::1::::DialogueManagerExampleBalloon<>CanvasLayer<>::
+example_balloon.tscn::PackedScene::2304415056852043862::1741458228::0::1::::<><>::res://addons/dialogue_manager/example_balloon/example_balloon.gd<>uid://ckvgyvclnwggo::::res://addons/dialogue_manager/dialogue_label.tscn<>res://addons/dialogue_manager/dialogue_reponses_menu.gd
+small_example_balloon.tscn::PackedScene::1883859960814163368::1741458228::0::1::::<><>::res://addons/dialogue_manager/example_balloon/example_balloon.gd<>uid://ckvgyvclnwggo::::res://addons/dialogue_manager/dialogue_label.tscn<>res://addons/dialogue_manager/dialogue_reponses_menu.gd
+::res://addons/dialogue_manager/l10n/::1741458228
+en.mo::Translation::-1::1741458228::0::1::::<><>::
+en.po::Translation::-1::1741458228::0::1::::<><>::
+es.po::Translation::-1::1741458228::0::1::::<><>::
+uk.po::Translation::-1::1741458228::0::1::::<><>::
+zh.po::Translation::-1::1741458228::0::1::::<><>::
+zh_TW.po::Translation::-1::1741458228::0::1::::<><>::
+::res://addons/dialogue_manager/utilities/::1741458229
+builtins.gd::GDScript::-1::1741458229::0::1::::<>Object<>::
+::res://addons/dialogue_manager/views/::1741458229
+main_view.gd::GDScript::-1::1741458229::0::1::::<>Control<>::
+main_view.tscn::PackedScene::4884668666408697448::1741458229::0::1::::<><>::res://addons/dialogue_manager/views/main_view.gd<>uid://civ6shmka5e8u::::res://addons/dialogue_manager/components/code_edit.tscn<>uid://dnufpcdrreva3::::res://addons/dialogue_manager/components/files_list.tscn<>uid://ctns6ouwwd68i::::res://addons/dialogue_manager/components/title_list.tscn<>uid://co8yl23idiwbi::::res://addons/dialogue_manager/components/update_button.tscn<>uid://gr8nakpbrhby::::res://addons/dialogue_manager/components/search_and_replace.tscn<>uid://cs8pwrxr5vxix::::res://addons/dialogue_manager/components/errors_panel.tscn<>res://addons/dialogue_manager/components/code_edit_syntax_highlighter.gd<>uid://cpg4lg1r3ff6m::::res://addons/dialogue_manager/views/settings_view.tscn<>uid://0n7hwviyyly4::::res://addons/dialogue_manager/components/find_in_files.tscn
+settings_view.gd::GDScript::-1::1741458229::0::1::::<>TabContainer<>::
+settings_view.tscn::PackedScene::5839841081119266502::1741458229::0::1::::<><>::res://addons/dialogue_manager/views/settings_view.gd
+::res://assets/::1741890268
+Backround.png::CompressedTexture2D::7208618871644717483::1740468580::1741461776::1::::<><>::
 Greg Heffley Stares at You.png::CompressedTexture2D::7067043062412454244::1740742260::1740742267::1::::<><>::
-Options button.png::CompressedTexture2D::3851456087413442215::1740502575::1740502587::1::::<><>::
-Plattyformer.png::CompressedTexture2D::5394193473711370770::1738009335::1738009341::1::::<><>::
-Play button.png::CompressedTexture2D::1069157628475504221::1740502562::1740502587::1::::<><>::
-PLAY-R editor icon.png::CompressedTexture2D::1494375917002532746::1740507194::1740507196::1::::<><>::
-PLAY-R sheet of sprites.png::CompressedTexture2D::9137277630120584819::1737744666::1737744716::1::::<><>::
-PLAY-R spritesheet three.png::CompressedTexture2D::8946098295734588588::1737748564::1737748567::1::::<><>::
-PLAY-R spritesheet two.png::CompressedTexture2D::462936200749435857::1737747050::1737747053::1::::<><>::
-PLAY-R spritesheet.png::CompressedTexture2D::1588367770047911727::1737746055::1737746061::1::::<><>::
-PLAY-R spritesheet.png.png.png::CompressedTexture2D::4830550271234166244::1737744783::1737746061::1::::<><>::
-Quit button.png::CompressedTexture2D::3366007196263546371::1740502584::1740502587::1::::<><>::
-TextBox.png::CompressedTexture2D::4823748050810125162::1741110777::1741110802::1::::<><>::
-TextBoxX2.png::CompressedTexture2D::6171732815101864430::1741111078::1741111097::1::::<><>::
-TextBoxX3.png::CompressedTexture2D::911476448834323982::1741111094::1741111097::1::::<><>::
-Tile.png::CompressedTexture2D::2486456529032408327::1737921060::1737921153::1::::<><>::
-TileMap.png::CompressedTexture2D::4816899451833227954::1739730513::1739808482::1::::<><>::
-::res://assets/PLAY-R Sprites/::1739034049
-::res://assets/PLAY-R Sprites/Buttercup Idle/::1737744355
-Buttercup Idle00.png::CompressedTexture2D::5574525804483049183::1737743253::1737744355::1::::<><>::
-Buttercup Idle01.png::CompressedTexture2D::2938777627734017831::1737743253::1737744355::1::::<><>::
-Buttercup Idle02.png::CompressedTexture2D::726261795335165303::1737743253::1737744355::1::::<><>::
-Buttercup Idle03.png::CompressedTexture2D::5229987074061619516::1737743253::1737744355::1::::<><>::
-Buttercup Idle04.png::CompressedTexture2D::7908085747913989928::1737743253::1737744355::1::::<><>::
-Buttercup Idle05.png::CompressedTexture2D::5913496917074205918::1737743253::1737744355::1::::<><>::
-Buttercup Idle06.png::CompressedTexture2D::8831774354783579245::1737743253::1737744355::1::::<><>::
-Buttercup Idle07.png::CompressedTexture2D::5308678599243446945::1737743253::1737744355::1::::<><>::
-Buttercup Idle08.png::CompressedTexture2D::3903086125846322513::1737743253::1737744355::1::::<><>::
-Buttercup Idle09.png::CompressedTexture2D::3133153365354939235::1737743253::1737744355::1::::<><>::
+TileMap.png::CompressedTexture2D::2656721608832188532::1741890266::1741890268::1::::<><>::
+::res://assets/Buttons and Boxes/::1741893050
+Blueprint Button.png::CompressedTexture2D::6726084679101680345::1741893050::1741893064::1::::<><>::
+ExitCode.png::CompressedTexture2D::5765080891341709487::1741375620::1741459300::1::::<><>::
+Options button.png::CompressedTexture2D::3851456087413442215::1740502575::1741459300::1::::<><>::
+Play button.png::CompressedTexture2D::1069157628475504221::1740502562::1741459300::1::::<><>::
+PLAY-R editor icon.png::CompressedTexture2D::1494375917002532746::1740507194::1741459300::1::::<><>::
+Quit button.png::CompressedTexture2D::3366007196263546371::1740502584::1741459300::1::::<><>::
+RunCodeButton.png::CompressedTexture2D::7649626622934688403::1741375632::1741459300::1::::<><>::
+TextBox.png::CompressedTexture2D::4823748050810125162::1741110777::1741459300::1::::<><>::
+TextBoxX2.png::CompressedTexture2D::6171732815101864430::1741111078::1741459300::1::::<><>::
+TextBoxX3.png::CompressedTexture2D::911476448834323982::1741111094::1741459300::1::::<><>::
+::res://assets/PLAY-R Sprites/::1741461776
+Big Playr.png::CompressedTexture2D::2813072485549465834::1740468487::1741461776::1::::<><>::
+PLAY-R sheet of sprites.png::CompressedTexture2D::4277981463439721946::1737744666::1741461776::1::::<><>::
 ::res://assets/PLAY-R Sprites/PLAY-R Idle/::1737744355
 PLAY-R Idle00.png::CompressedTexture2D::8552238043787503510::1737743253::1737744355::1::::<><>::
 PLAY-R Idle01.png::CompressedTexture2D::7020689436350195324::1737743253::1737744355::1::::<><>::
@@ -52,13 +108,37 @@ PLAY-R Idle06.png::CompressedTexture2D::6797308828533259153::1737743253::1737744
 PLAY-R Idle07.png::CompressedTexture2D::3720884265603623098::1737743253::1737744355::1::::<><>::
 PLAY-R Idle08.png::CompressedTexture2D::7605417261294426651::1737743253::1737744355::1::::<><>::
 PLAY-R Idle09.png::CompressedTexture2D::7249319194452019545::1737743253::1737744355::1::::<><>::
-::res://assets/PLAY-R Sprites/playcoin/::1739034606
-playcoin0.png::CompressedTexture2D::9142304859894117167::1739034049::1739034606::1::::<><>::
-playcoin1.png::CompressedTexture2D::8394637010187908881::1739034049::1739034606::1::::<><>::
-playcoin2.png::CompressedTexture2D::1140544887550477996::1739034049::1739034606::1::::<><>::
-playcoin3.png::CompressedTexture2D::1397202402167247808::1739034049::1739034606::1::::<><>::
-playcoin4.png::CompressedTexture2D::5182347847065124551::1739034049::1739034606::1::::<><>::
-playcoin5.png::CompressedTexture2D::4534877014378428538::1739034049::1739034606::1::::<><>::
+::res://assets/PLAY-R Sprites/Spritesheets/::1741461776
+PLAY-R spritesheet three.png::CompressedTexture2D::2507822660691255709::1737748564::1741461776::1::::<><>::
+PLAY-R spritesheet two.png::CompressedTexture2D::915268975966168387::1737747050::1741461776::1::::<><>::
+PLAY-R spritesheet.png::CompressedTexture2D::3414681556722594893::1737746055::1741461776::1::::<><>::
+PLAY-R spritesheet.png.png.png::CompressedTexture2D::4542576660115276436::1737744783::1741461776::1::::<><>::
+::res://assets/playcoin/::1741459300
+playcoin0.png::CompressedTexture2D::9142304859894117167::1739034049::1741459300::1::::<><>::
+playcoin1.png::CompressedTexture2D::8394637010187908881::1739034049::1741459300::1::::<><>::
+playcoin2.png::CompressedTexture2D::1140544887550477996::1739034049::1741459300::1::::<><>::
+playcoin3.png::CompressedTexture2D::1397202402167247808::1739034049::1741459300::1::::<><>::
+playcoin4.png::CompressedTexture2D::5182347847065124551::1739034049::1741459300::1::::<><>::
+playcoin5.png::CompressedTexture2D::4534877014378428538::1739034049::1741459300::1::::<><>::
+::res://assets/QWERTY/::1741627907
+QWERTY.png::CompressedTexture2D::7134692253200678178::1741460735::1741460736::1::::<><>::
+QWERTYTextBox.png::CompressedTexture2D::7969340016161697937::1741528150::1741528152::1::::<><>::
+::res://assets/QWERTY/qwertytextbox/::1741627919
+qwertytextbox00.png::CompressedTexture2D::3674404707210038164::1741627907::1741627919::1::::<><>::
+qwertytextbox01.png::CompressedTexture2D::280436699135434230::1741627908::1741627919::1::::<><>::
+qwertytextbox02.png::CompressedTexture2D::2827696510976445076::1741627908::1741627919::1::::<><>::
+qwertytextbox03.png::CompressedTexture2D::7526929710617189871::1741627908::1741627919::1::::<><>::
+qwertytextbox04.png::CompressedTexture2D::6369361498570233864::1741627908::1741627919::1::::<><>::
+qwertytextbox05.png::CompressedTexture2D::5013070814694620023::1741627908::1741627919::1::::<><>::
+qwertytextbox06.png::CompressedTexture2D::1270889161558853562::1741627908::1741627919::1::::<><>::
+qwertytextbox07.png::CompressedTexture2D::8172495383860760935::1741627908::1741627919::1::::<><>::
+qwertytextbox08.png::CompressedTexture2D::3174402737895808142::1741627908::1741627919::1::::<><>::
+qwertytextbox09.png::CompressedTexture2D::5113584787364462826::1741627908::1741627919::1::::<><>::
+::res://assets/Tiles and Platforms/::1741459300
+Awful Tile Map.png::CompressedTexture2D::7179993985162000499::1738008521::1741459300::1::::<><>::
+Plattyformer.png::CompressedTexture2D::5394193473711370770::1738009335::1741459300::1::::<><>::
+Tile.png::CompressedTexture2D::2486456529032408327::1737921060::1741459300::1::::<><>::
+TileMap.png::CompressedTexture2D::4816899451833227954::1741456699::1741459300::1::::<><>::
 ::res://brackeys_platformer_assets/::1736270750
 ::res://brackeys_platformer_assets/brackeys_platformer_assets/::1736270750
 LICENSE & CREDITS.txt::TextFile::-1::1713561694::0::1::::<><>::
@@ -82,30 +162,36 @@ platforms.png::CompressedTexture2D::6961837885435001595::1709924618::1736272887:
 slime_green.png::CompressedTexture2D::3599967246109234734::1709920216::1736272887::1::::<><>::
 slime_purple.png::CompressedTexture2D::2079119063495470291::1709920640::1736272887::1::::<><>::
 world_tileset.png::CompressedTexture2D::7383341307404856724::1709925136::1736272887::1::::<><>::
-::res://scenes/::1741160338
-canvas_layer.tscn::PackedScene::4446101169396012137::1741160338::0::1::::<><>::res://scripts/CodeUI.cs<>uid://c7xlfw0fle7ye::::res://assets/Greg Heffley Stares at You.png<>uid://vj5fg5m1pdda::::res://assets/PLAY-R editor icon.png<>res://scripts/MyCustomCodeHighlighter.gd
-dialogue_box.tscn::PackedScene::4243094529579707587::1741160338::0::1::::<><>::uid://ct6vsjwiottx3::::res://assets/TextBoxX2.png<>res://scripts/DialogueBox.cs
+::res://scenes/::1741891491
+canvas_layer.tscn::PackedScene::4446101169396012137::1741556350::0::1::::<><>::res://scripts/CodeUI.cs<>uid://dg8sh6ge6gcop::::res://assets/Buttons and Boxes/RunCodeButton.png<>uid://vj5fg5m1pdda::::res://assets/Buttons and Boxes/PLAY-R editor icon.png<>res://scripts/MyCustomCodeHighlighter.gd<>uid://coewbmh3eripj::::res://assets/Buttons and Boxes/ExitCode.png
+dialogue_box.tscn::PackedScene::4243094529579707587::1741891491::0::1::::<><>::uid://ct6vsjwiottx3::::res://assets/Buttons and Boxes/TextBoxX2.png<>res://scripts/DialogueBox.cs
 killzone.tscn::PackedScene::6472531879953871360::1739813942::0::1::::<><>::res://scripts/Killzone.cs
 platform.tscn::PackedScene::4393865651608843372::1739813942::0::1::::<><>::uid://ci38twv31fryw::::res://assets/Plattyformer.png
 playcoin.tscn::PackedScene::2131186655299177382::1739813942::0::1::::<><>::res://scripts/Playcoin.cs<>uid://d3iuopxmqb2o6::::res://assets/PLAY-R Sprites/playcoin/playcoin0.png<>uid://druoperwoe5er::::res://assets/PLAY-R Sprites/playcoin/playcoin1.png<>uid://qiquwps7tdh1::::res://assets/PLAY-R Sprites/playcoin/playcoin2.png<>uid://t52ypwqbepgi::::res://assets/PLAY-R Sprites/playcoin/playcoin3.png<>uid://cf3mrn0l6p768::::res://assets/PLAY-R Sprites/playcoin/playcoin4.png<>uid://b5uy05ywkj6kc::::res://assets/PLAY-R Sprites/playcoin/playcoin5.png
-play_r.tscn::PackedScene::1989856720209383272::1741160338::0::1::::<><>::res://scripts/play_r.cs<>uid://d0ps6xi8nm0o3::::res://assets/PLAY-R spritesheet three.png
-::res://scenes/Big Boy Scenes/::1741160338
-level_selection.tscn::PackedScene::361988327326393846::1741160338::0::1::::<><>::res://scripts/LevelSelection.cs
-Main_Menu.tscn::PackedScene::6463336211740002628::1741160338::0::1::::<><>::res://scripts/MainMenu.cs<>uid://ph54tv6updwn::::res://assets/Play button.png<>uid://bu4w6iosgdigd::::res://assets/Options button.png<>uid://bn7rv8vtqy4bn::::res://assets/Quit button.png
+play_r.tscn::PackedScene::1989856720209383272::1741891490::0::1::::<><>::res://scripts/play_r.cs<>uid://dt31d1oa74amw::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle00.png<>uid://c7a4y2bwvc3i3::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle01.png<>uid://daf44dk2811t2::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle02.png<>uid://brnu05f1cbjk::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle03.png<>uid://bkntv3nnsq5lf::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle04.png<>uid://ce42slkubos4v::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle05.png<>uid://c33wxh5xlm226::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle06.png<>uid://btaooj1t2chws::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle07.png<>uid://dgmed1p1swswx::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle08.png<>uid://dbjvh0tcmtvqn::::res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle09.png
+qwerty.tscn::PackedScene::726053323674187082::1741891491::0::1::::<><>::res://scripts/Qwerty.cs<>uid://c8wdlr512i7so::::res://assets/QWERTY/QWERTY.png<>uid://b1v14sq48p4tr::::res://scenes/qwerty_text.tscn
+qwerty_text.tscn::PackedScene::4256313952451891763::1741891491::0::1::::<><>::res://scripts/QwertyText.cs<>uid://bsl555pf3j7bk::::res://assets/QWERTY/qwertytextbox/qwertytextbox00.png<>uid://d830sxqk4gaw::::res://assets/QWERTY/qwertytextbox/qwertytextbox01.png<>uid://bkq5mgx3fugg2::::res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf<>uid://bgj00pfjn7d7y::::res://assets/QWERTY/qwertytextbox/qwertytextbox02.png<>uid://dfidoyekvgd2n::::res://assets/QWERTY/qwertytextbox/qwertytextbox03.png<>uid://cw0mpoa0iov6g::::res://assets/QWERTY/qwertytextbox/qwertytextbox04.png<>uid://cdomsq0odeugl::::res://assets/QWERTY/qwertytextbox/qwertytextbox05.png<>uid://sdvmg1y6ghs1::::res://assets/QWERTY/qwertytextbox/qwertytextbox06.png<>uid://doo22mr8icwip::::res://assets/QWERTY/qwertytextbox/qwertytextbox07.png<>uid://blhx7jntitydq::::res://assets/QWERTY/qwertytextbox/qwertytextbox08.png<>uid://ce4b82pxonnck::::res://assets/QWERTY/qwertytextbox/qwertytextbox09.png
+::res://scenes/Big Boy Scenes/::1741891491
+level_selection.tscn::PackedScene::361988327326393846::1741556350::0::1::::<><>::res://scripts/LevelSelection.cs
+Main_Menu.tscn::PackedScene::6463336211740002628::1741556350::0::1::::<><>::res://scripts/MainMenu.cs<>uid://ph54tv6updwn::::res://assets/Buttons and Boxes/Play button.png<>uid://bu4w6iosgdigd::::res://assets/Buttons and Boxes/Options button.png<>uid://bn7rv8vtqy4bn::::res://assets/Buttons and Boxes/Quit button.png
 new_code_highlighter.tres::CodeHighlighter::7874027503346831195::1740766549::0::1::::<><>::res://scripts/MyCustomCodeHighlighter.gd
-playground.tscn::PackedScene::8734199552921216146::1741160337::0::1::::<><>::res://scripts/Playground.cs<>uid://3l5wc1m78pbc::::res://scenes/play_r.tscn<>uid://cyhlwirdeagai::::res://scenes/killzone.tscn<>uid://b1pne853n1jpb::::res://scenes/dialogue_box.tscn<>uid://5mmlk1bot06m::::res://scenes/playcoin.tscn<>uid://b3uolcc1phewi::::res://scenes/platform.tscn<>uid://cavlvor6qwni5::::res://assets/TileMap.png<>uid://b4lyvv86wdb7n::::res://scenes/canvas_layer.tscn
-tutorial.tscn::PackedScene::5069693263844046571::1741160338::0::1::::<><>::uid://3l5wc1m78pbc::::res://scenes/play_r.tscn<>uid://b3uolcc1phewi::::res://scenes/platform.tscn<>uid://cavlvor6qwni5::::res://assets/TileMap.png
-::res://scripts/::1741161191
-CodeUI.cs::CSharpScript::-1::1741125194::0::1::::<>CanvasLayer<>::
-code_editor.gd::GDScript::-1::1740768642::0::1::::<>TextEdit<>::
-DialogueBox.cs::CSharpScript::-1::1741161094::0::1::::<>CanvasLayer<>::
-Killzone.cs::CSharpScript::-1::1739536441::0::1::::<>Area2D<>::
-LevelSelection.cs::CSharpScript::-1::1740768642::0::1::::<>Control<>::
-MainMenu.cs::CSharpScript::-1::1740768642::0::1::::<>Control<>::
-MyCustomCodeHighlighter.gd::GDScript::-1::1740768643::0::1::::<>CodeHighlighter<>::
-output.txt::TextFile::-1::1741160337::0::1::::<><>::
+playground.tscn::PackedScene::8734199552921216146::1741891490::0::1::::<><>::res://scripts/Playground.cs<>uid://3l5wc1m78pbc::::res://scenes/play_r.tscn<>uid://cyhlwirdeagai::::res://scenes/killzone.tscn<>uid://b1pne853n1jpb::::res://scenes/dialogue_box.tscn<>uid://5mmlk1bot06m::::res://scenes/playcoin.tscn<>uid://b3uolcc1phewi::::res://scenes/platform.tscn<>uid://bd3621fmr138c::::res://assets/TileMap.png<>uid://b4lyvv86wdb7n::::res://scenes/canvas_layer.tscn<>uid://cavlvor6qwni5::::res://assets/Tiles and Platforms/TileMap.png
+tutorial.tscn::PackedScene::5069693263844046571::1741891491::0::1::::<><>::uid://3l5wc1m78pbc::::res://scenes/play_r.tscn<>res://scripts/LevelOne.cs<>uid://b3uolcc1phewi::::res://scenes/platform.tscn<>uid://b1pne853n1jpb::::res://scenes/dialogue_box.tscn<>uid://bd3621fmr138c::::res://assets/TileMap.png<>uid://b4lyvv86wdb7n::::res://scenes/canvas_layer.tscn<>uid://cyhlwirdeagai::::res://scenes/killzone.tscn<>uid://klx8y68nqeh3::::res://scenes/qwerty.tscn
+::res://scripts/::1741891490
+CodeUI.cs::CSharpScript::-1::1741859334::0::1::::<>CanvasLayer<>::
+code_editor.gd::GDScript::-1::1741859334::0::1::::<>TextEdit<>::
+DialogueBox.cs::CSharpScript::-1::1741859334::0::1::::<>CanvasLayer<>::
+Killzone.cs::CSharpScript::-1::1741859334::0::1::::<>Area2D<>::
+LevelOne.cs::CSharpScript::-1::1741859334::0::1::::<>Node2D<>::
+LevelSelection.cs::CSharpScript::-1::1741859334::0::1::::<>Control<>::
+MainMenu.cs::CSharpScript::-1::1741859334::0::1::::<>Control<>::
+MyCustomCodeHighlighter.gd::GDScript::-1::1741859334::0::1::::<>CodeHighlighter<>::
+output.txt::TextFile::-1::1741891490::0::1::::<><>::
 Playcoin.cs::CSharpScript::-1::1739534733::0::1::::<>Area2D<>::
 player.gd::GDScript::-1::1739534733::0::1::::<>CharacterBody2D<>::
-Playground.cs::CSharpScript::-1::1741125373::0::1::::<>Node2D<>::
-play_r.cs::CSharpScript::-1::1741129157::0::1::::<>CharacterBody2D<>::
+Playground.cs::CSharpScript::-1::1741353784::0::1::::<>Node2D<>::
+play_r.cs::CSharpScript::-1::1741765273::0::1::::<>CharacterBody2D<>::
+Qwerty.cs::CSharpScript::-1::1741806797::0::1::::<>Node2D<>::
+QwertyText.cs::CSharpScript::-1::1741859214::0::1::::<>Node2D<>::
+TutorialScript.txt::TextFile::-1::1741859236::0::1::::<><>::
 UI.gd::GDScript::-1::1740513692::0::1::::<>CanvasLayer<>::

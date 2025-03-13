@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://b4lyvv86wdb7n"]
+[gd_scene load_steps=8 format=3 uid="uid://b4lyvv86wdb7n"]
 
 [ext_resource type="Script" path="res://scripts/CodeUI.cs" id="1_5jgbr"]
-[ext_resource type="Texture2D" uid="uid://c7xlfw0fle7ye" path="res://assets/Greg Heffley Stares at You.png" id="2_xlctm"]
-[ext_resource type="Texture2D" uid="uid://vj5fg5m1pdda" path="res://assets/PLAY-R editor icon.png" id="3_vso8q"]
+[ext_resource type="Texture2D" uid="uid://dg8sh6ge6gcop" path="res://assets/Buttons and Boxes/RunCodeButton.png" id="2_8x4sd"]
+[ext_resource type="Texture2D" uid="uid://vj5fg5m1pdda" path="res://assets/Buttons and Boxes/PLAY-R editor icon.png" id="3_vso8q"]
 [ext_resource type="Script" path="res://scripts/MyCustomCodeHighlighter.gd" id="4_t1ow0"]
+[ext_resource type="Texture2D" uid="uid://coewbmh3eripj" path="res://assets/Buttons and Boxes/ExitCode.png" id="5_vhjp0"]
+[ext_resource type="Texture2D" uid="uid://c23fvqtakvrlx" path="res://assets/Buttons and Boxes/Blueprint Button.png" id="6_6f8s1"]
 
 [sub_resource type="CodeHighlighter" id="CodeHighlighter_m5k64"]
 number_color = Color(0, 0.807843, 0.976471, 1)
@@ -15,23 +17,11 @@ script = ExtResource("4_t1ow0")
 [node name="CodeUI" type="CanvasLayer"]
 script = ExtResource("1_5jgbr")
 
-[node name="RunButton" type="TextureButton" parent="."]
-anchors_preset = -1
-anchor_right = 0.0555556
-anchor_bottom = 0.0246914
-offset_left = 288.0
-offset_top = -40.0
-offset_right = 424.0
-offset_bottom = 144.0
-texture_normal = ExtResource("2_xlctm")
-metadata/_edit_use_anchors_ = true
-
 [node name="FileDialog" type="FileDialog" parent="."]
 auto_translate_mode = 1
 size = Vector2i(303, 180)
 
 [node name="CodeModeButton" type="TextureButton" parent="."]
-visible = false
 offset_right = 128.0
 offset_bottom = 128.0
 texture_normal = ExtResource("3_vso8q")
@@ -40,10 +30,13 @@ metadata/_edit_use_anchors_ = true
 [node name="CodeEditor" type="CodeEdit" parent="."]
 offset_right = 288.0
 offset_bottom = 296.0
+theme_override_colors/current_line_color = Color(0.866667, 0.415686, 0.117647, 1)
+theme_override_colors/background_color = Color(0.698039, 0.333333, 0.0901961, 0.568627)
 placeholder_text = "type code here"
 syntax_highlighter = SubResource("CodeHighlighter_m5k64")
 highlight_all_occurrences = true
 highlight_current_line = true
+draw_tabs = true
 symbol_lookup_on_click = true
 line_folding = true
 gutters_draw_line_numbers = true
@@ -53,4 +46,20 @@ code_completion_enabled = true
 auto_translate_mode = 1
 size = Vector2i(303, 180)
 
-[connection signal="pressed" from="RunButton" to="." method="_on_run_button_pressed"]
+[node name="ExitButton" type="TextureButton" parent="."]
+offset_left = 464.0
+offset_right = 528.0
+offset_bottom = 64.0
+texture_normal = ExtResource("5_vhjp0")
+
+[node name="RunButton" type="TextureButton" parent="."]
+offset_left = 304.0
+offset_right = 368.0
+offset_bottom = 64.0
+texture_normal = ExtResource("2_8x4sd")
+
+[node name="BlueprintButton" type="TextureButton" parent="."]
+offset_left = 384.0
+offset_right = 448.0
+offset_bottom = 64.0
+texture_normal = ExtResource("6_6f8s1")

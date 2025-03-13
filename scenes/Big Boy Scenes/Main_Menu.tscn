@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://cyc5g51yw53hw"]
 
 [ext_resource type="Script" path="res://scripts/MainMenu.cs" id="1_lad1s"]
-[ext_resource type="Texture2D" uid="uid://ph54tv6updwn" path="res://assets/Play button.png" id="2_ltp2s"]
-[ext_resource type="Texture2D" uid="uid://bu4w6iosgdigd" path="res://assets/Options button.png" id="3_gdq3m"]
-[ext_resource type="Texture2D" uid="uid://bn7rv8vtqy4bn" path="res://assets/Quit button.png" id="4_mlja2"]
+[ext_resource type="Texture2D" uid="uid://ph54tv6updwn" path="res://assets/Buttons and Boxes/Play button.png" id="2_ltp2s"]
+[ext_resource type="Texture2D" uid="uid://bu4w6iosgdigd" path="res://assets/Buttons and Boxes/Options button.png" id="3_gdq3m"]
+[ext_resource type="Texture2D" uid="uid://bn7rv8vtqy4bn" path="res://assets/Buttons and Boxes/Quit button.png" id="4_mlja2"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3

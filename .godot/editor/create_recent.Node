@@ -1,5 +1,7 @@
-Node2D
+TextureButton
 RichTextLabel
+AnimatedSprite2D
+Node2D
 NinePatchRect
 CanvasLayer
 Button
@@ -7,8 +9,6 @@ FileDialog
 CodeEdit
 TextEdit
 Control
-TextureButton
 VBoxContainer
 BoxContainer
 Sprite2D
-AnimatableBody2D
