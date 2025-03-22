@@ -27,4 +27,4 @@ script = ExtResource("1_32636")
 sprite_frames = SubResource("SpriteFrames_vg06f")
 
 [node name="QwertyText" parent="." instance=ExtResource("3_gc77t")]
-position = Vector2(-176, -128)
+position = Vector2(-192, -96)

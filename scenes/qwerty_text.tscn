@@ -59,7 +59,7 @@ position = Vector2(12, -4)
 scale = Vector2(1.15625, 1.03125)
 sprite_frames = SubResource("SpriteFrames_c08io")
 autoplay = "default"
-frame_progress = 0.137243
+frame_progress = 0.873697
 
 [node name="Text" type="RichTextLabel" parent="."]
 offset_left = -112.0

@@ -51,13 +51,13 @@ public partial class QwertyText : Node2D
 		string realscript = ProjectSettings.GlobalizePath(tutorialScript);
 		GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
 			// Write the tutorial text to the file
-		string tutorialText = @"Oh great, another walking toaster for me to babysit. Lucky me.
+		/*string tutorialText = @"Oh great, another walking toaster for me to babysit. Lucky me.
 		Welcome to PLAY-R, where I—QWERTY, your vastly superior virtual assistant—will attempt to teach you the basics without losing my circuits.
 		Let's see if your vocal processor even works. Start with a simple message.
 		Drumroll, please... Hello World!
 		To print this masterpiece of programming, type exactly: print(""Hello World"").
-		Yes, with the parentheses. Yes, with the quotes. No, you can't freestyle it. Now, try not to mess this up! print(""Hello World"")";
-
+		Yes, with the parentheses. Yes, with the quotes. No, you can't freestyle it. Now, try not to mess this up! print(""Hello World"")"; */
+		string tutorialText =@"Skipped the tutorial";
 		try
 		{
 			File.WriteAllText(realscript, tutorialText);
@@ -95,9 +95,10 @@ public partial class QwertyText : Node2D
 		GD.Print("Continuing to read Tutorial Data");
 		string realscript = ProjectSettings.GlobalizePath(tutorialScript);
 		GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
-		string tutorialText = @"Ok, so you are capable of basic speech.
+		/*string tutorialText = @"Ok, so you are capable of basic speech.
 		Now let's see if you movement systems are functioning correctly.
-		Try moving around this area.";
+		Try moving around this area."; */
+		string tutorialText = "Skipped";
 
 
 		//Read(output); not just reading the whole text file

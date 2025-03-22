@@ -23,24 +23,35 @@ public partial class play_r : CharacterBody2D
 	public Vector2 OverheadOffset = new Vector2(0, -50); // Offset above the player
 
 
-	DialogueBox dialogue;
+	PlayrText dialogue;
 
 	[Signal]
 	public delegate void SpeechEventHandler(string text); // this signal is used when the character speaks to send the dialogue to the dialogue box code
+	[Signal]
+	public delegate void VariableUpdatedEventHandler(string one, string two); // this signal is used when the value of a variable has been updated.
 	private GDScript _loadedscript;
 	private float _coyoteTimer = 0.0f;
 	
 	
 	public override void _Ready()
 	{
-		dialogue = GetNode<DialogueBox>("DialogueBox"); //defines dialoguebox
+		dialogue = GetNode<PlayrText>("PlayrText"); //defines dialoguebox
 		dialogue.Visible = false;
 		if (!HasSignal(nameof(SpeechEventHandler)))
 		{
 			AddUserSignal(nameof(SpeechEventHandler)); 
 		}
+		if (!HasSignal(nameof(VariableUpdatedEventHandler)))
+		{
+			AddUserSignal(nameof(VariableUpdatedEventHandler));
+		}
 
 
+	}
+
+	public void SetVariable(string key, object value)
+	{
+		variables[key] = value;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -117,7 +128,32 @@ public partial class play_r : CharacterBody2D
 		string[] lines = content.Split("\n");
 		foreach(string line in lines){
 			string trimmedLine = line.Trim(); // removes whitespace (the weird empty spaces you see in text)
-			if (trimmedLine.StartsWith("print"))
+			if(trimmedLine.StartsWith("var"))
+			{
+				Match varMatch = Regex.Match(trimmedLine,@"var\s+(\w+)\s*=\s*(.+)");
+				if (varMatch.Success) // if it finds the rest of the syntax after var
+				{
+					string varName = varMatch.Groups[1].Value; // locates the variable name
+					string value = varMatch.Groups[2].Value; // locates the value the user inputted
+
+					if (variables.ContainsKey(varName)) // Making sure the variable exists
+					{
+						object assignedValue = ParseValue(value);
+						variables[varName] = assignedValue;
+						EmitSignal(nameof(VariableUpdatedEventHandler), varName, value);
+						GD.Print($"Variable {varName} updated to: {assignedValue}");
+					}
+					else
+					{
+						GD.Print($"Error: Variable {varName} not found.");
+					}
+				}
+				else
+				{
+					GD.Print("Invalid variable assignment syntax.");
+				}
+			}
+			else if (trimmedLine.StartsWith("print"))
 			{
 				/*below Regex is used. It stands for regular expression used to match patterns in text
 				this kind of functionality is vitally important to the project as it allows the PLAY-R
@@ -166,14 +202,13 @@ public partial class play_r : CharacterBody2D
 
 	static double EvaluateExpression(string expression)
 	{
-		DataTable table = new DataTable();
-		return Convert.ToDouble(table.Compute(expression, ""));
+		DataTable table = new DataTable(); // Does Mathy stuff
+		return Convert.ToDouble(table.Compute(expression, "")); // Useful for math
 	}
 
 	public void Speak(string text){ // takses the text it will be saying as input
 		GD.Print($"PLAY-R SAYS: {text}"); // prints out the text parameter to Godot's console
 		EmitSignal(nameof(SpeechEventHandler), text); // sends the inputted text to the environment script, which should send this to the dialogue box script
-		dialogue.SetGlobalPosition(GlobalPosition + OverheadOffset);
 		dialogue.Visible = true;
 		_ = HideOverheadMessageAfterDelay();
 	}
@@ -184,5 +219,34 @@ public partial class play_r : CharacterBody2D
 		{
 			dialogue.Visible = false;
 		}
+	}
+
+	private object ParseValue(string value)
+	{
+		// Try parsing as integer
+		if (int.TryParse(value, out int intResult))
+		{
+			return intResult;
+		}
+		// Try parsing as float
+		else if (float.TryParse(value, out float floatResult))
+		{
+			return floatResult;
+		}
+		// Check for math expressions
+		else if (value.Contains("+") || value.Contains("-") || value.Contains("*") || value.Contains("/"))
+		{
+			try
+			{
+				return EvaluateExpression(value);
+			}
+			catch
+			{
+				GD.Print("ERROR WITH MATH!!!!");
+				return null;
+			}
+		}
+		// Otherwise, treat it as a string and remove quotation marks
+		return value.Trim('"');
 	}
 }

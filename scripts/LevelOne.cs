@@ -12,14 +12,15 @@ public partial class LevelOne : Node2D
 {
 		CodeUI code;
 		play_r player;
-		DialogueBox dialogue;
+		PlayrText dialogue;
 		Qwerty qwerty;
 		QwertyText qwertext;
+		movingplat plat;
 		string savedScript;
 
 		[Signal]
 		public delegate void CutsceneStartEventHandler(); // custom signal for cutscene
-
+		private Dictionary<string, object> variables = new Dictionary<string, object>();
 		private bool FirstTime = true;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -27,18 +28,20 @@ public partial class LevelOne : Node2D
 		savedScript = "res://scripts/output.txt"; // saves the script of the player's input as a string
 		code = GetNode<CodeUI>("CodeUI"); //defines canvaslayer
 		player = GetNode<play_r>("PLAY-R"); //defines player
-		dialogue = GetNode<DialogueBox>("PLAY-R/DialogueBox"); //defines dialoguebox
+		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); //defines PlayrText
 		qwerty = GetNode<Qwerty>("QWERTY");
 		qwertext = GetNode<QwertyText>("QWERTY/QwertyText");
+		plat = GetNode<movingplat>("movingplat");
 		GD.Print($"CodeUI: {code}");
 		GD.Print($"CharacterBody2D: {player}");
-		GD.Print($"DialogueBox: {dialogue}");
+		GD.Print($"PlayrText: {dialogue}");
 		GD.Print($"Qwerty: {qwerty}");
 		GD.Print($"QwertyText: {qwertext}");
 		// The code below simply exists to connect the signal to the child node
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
+		player.Connect(nameof(play_r.VariableUpdatedEventHandler), new Callable(this, nameof(VariableChanged)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		/* Check and see if this is the first time this level has been loaded
 		   and if it is, then we can run the cutscene */
@@ -50,6 +53,27 @@ public partial class LevelOne : Node2D
 			code.Visible = false;
 			player.CanDoAnything = false;
 			qwerty.Tutorial();
+		}
+		player.SetVariable("movingplat", plat.Speed);
+		GD.Print($"Added moving plat to PLAY-R's dictionary with a speed of {plat.Speed}");
+	}
+
+	public void AddToDict(string key, object value)
+	{
+		variables[key] = value;
+	}
+
+	public void VariableChanged(string name, string value)
+	{
+		if(name == "movingplat"){
+			
+			float realvalue;
+			if (float.TryParse(value, out realvalue)){
+				plat.ChangePlatformSpeed(realvalue);
+			}
+			else{
+				GD.Print($"ERROR!!! Could not parse '{value}'");
+			}
 		}
 	}
 

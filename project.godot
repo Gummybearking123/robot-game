@@ -15,9 +15,18 @@ run/main_scene="res://scenes/Big Boy Scenes/Main_Menu.tscn"
 config/features=PackedStringArray("4.3", "C#", "Forward Plus")
 config/icon="res://PLAY-R icon.png"
 
+[display]
+
+mouse_cursor/custom_image="res://assets/Buttons and Boxes/Mouse Cursor.png"
+mouse_cursor/custom_image_hotspot=Vector2(32, 32)
+
 [dotnet]
 
 project/assembly_name="Robot Game"
+
+[editor]
+
+version_control/autoload_on_startup=true
 
 [input]
 

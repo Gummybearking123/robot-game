@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://3l5wc1m78pbc"]
+[gd_scene load_steps=15 format=3 uid="uid://3l5wc1m78pbc"]
 
 [ext_resource type="Script" path="res://scripts/play_r.cs" id="1_iokxu"]
 [ext_resource type="Texture2D" uid="uid://dt31d1oa74amw" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle00.png" id="2_1si41"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://btaooj1t2chws" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle07.png" id="9_rflwo"]
 [ext_resource type="Texture2D" uid="uid://dgmed1p1swswx" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle08.png" id="10_ityww"]
 [ext_resource type="Texture2D" uid="uid://dbjvh0tcmtvqn" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle09.png" id="11_l1fe0"]
+[ext_resource type="PackedScene" uid="uid://3vpj8ejmk5p5" path="res://scenes/playr_text.tscn" id="12_ydp7x"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kvosy"]
 animations = [{
@@ -51,7 +52,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o68qg"]
-size = Vector2(23, 66.6667)
+size = Vector2(30, 66.6667)
 
 [node name="PLAY-R" type="CharacterBody2D"]
 collision_layer = 2
@@ -62,13 +63,17 @@ position = Vector2(3, -42)
 sprite_frames = SubResource("SpriteFrames_kvosy")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.713247
+frame = 1
+frame_progress = 0.833507
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-1.5, -29)
+position = Vector2(2, -29)
 scale = Vector2(1, 0.839999)
 shape = SubResource("RectangleShape2D_o68qg")
 
 [node name="Timer" type="Timer" parent="CollisionShape2D"]
 wait_time = 0.15
 one_shot = true
+
+[node name="PlayrText" parent="." instance=ExtResource("12_ydp7x")]
+position = Vector2(113, -107)
