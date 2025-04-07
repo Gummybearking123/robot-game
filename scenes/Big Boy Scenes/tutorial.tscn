@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://ceh2dwd3pnt5l"]
+[gd_scene load_steps=21 format=3 uid="uid://ceh2dwd3pnt5l"]
 
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_jb0tt"]
 [ext_resource type="Script" path="res://scripts/LevelOne.cs" id="1_jmauo"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bk5kckique8f5" path="res://assets/Tiles and Platforms/TileMap Cont.png" id="6_cd40x"]
 [ext_resource type="PackedScene" uid="uid://cyhlwirdeagai" path="res://scenes/killzone.tscn" id="7_qa418"]
 [ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="8_pwktx"]
+[ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="10_df025"]
 [ext_resource type="Script" path="res://scripts/movingplat.cs" id="10_drqsj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n1fja"]
@@ -480,6 +481,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="movingplat/PanelContainer/MarginContainer"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("10_df025")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8lecf")
 text = "movingplat
 "

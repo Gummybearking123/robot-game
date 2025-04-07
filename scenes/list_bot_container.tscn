@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://diyspny6gy5k7"]
+
+[ext_resource type="Script" path="res://scripts/ListBotContainer.cs" id="1_7o3nx"]
+[ext_resource type="Texture2D" uid="uid://b8f1ii6ochfbe" path="res://assets/NPC/List Bot Container.png" id="1_i7gpw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vo1w2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i7gpw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_br0gi"]
+size = Vector2(178, 20)
+
+[node name="ListBotContainer" type="CharacterBody2D"]
+script = ExtResource("1_7o3nx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vo1w2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 72)
+shape = SubResource("RectangleShape2D_br0gi")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://3vpj8ejmk5p5"]
+[gd_scene load_steps=11 format=3 uid="uid://3vpj8ejmk5p5"]
 
 [ext_resource type="Script" path="res://scripts/PlayrText.cs" id="1_xta1t"]
 [ext_resource type="Texture2D" uid="uid://cboq3y3l2qse" path="res://assets/Buttons and Boxes/PLAY-R TextBox.png" id="2_r6420"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bjn0x5yhyor15" path="res://assets/Buttons and Boxes/PLAY-R TextBox4.png" id="6_jrsf5"]
 [ext_resource type="Texture2D" uid="uid://5w4ikpqjgn8y" path="res://assets/Buttons and Boxes/PLAY-R TextBox5.png" id="7_yrlbp"]
 [ext_resource type="Texture2D" uid="uid://bqwdti37ck0at" path="res://assets/Buttons and Boxes/PLAY-R TextBox6.png" id="8_5y657"]
+[ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="9_wsoje"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nvt1m"]
 animations = [{
@@ -45,12 +46,14 @@ script = ExtResource("1_xta1t")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_nvt1m")
 autoplay = "default"
-frame_progress = 0.892105
+frame = 2
+frame_progress = 0.752776
 
 [node name="Dialogue" type="RichTextLabel" parent="."]
 offset_left = -96.0
 offset_top = -16.0
 offset_right = 80.0
 offset_bottom = 32.0
+theme_override_fonts/normal_font = ExtResource("9_wsoje")
 text = "Hello World"
 metadata/_edit_use_anchors_ = true

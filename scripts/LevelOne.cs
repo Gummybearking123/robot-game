@@ -3,7 +3,7 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 using System.Collections;
-using System.Collections.Generic;
+using System.Collections.Generic; //NEEDED FOR LISTS AND STUFF
 using System.IO;
 using System.Threading.Tasks.Dataflow;
 using System.Text.RegularExpressions;

@@ -7,12 +7,14 @@ public partial class Playground : Node2D
 		CodeUI code;
 		play_r player;
 		PlayrText dialogue;
+		ListBot listbot;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		code = GetNode<CodeUI>("CodeUI"); //defines canvaslayer
 		player = GetNode<play_r>("PLAY-R"); //defines player
 		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); //defines PlayrText
+		listbot = GetNode<ListBot>("ListBot"); // Well, what do YOU think this defines?
 		GD.Print($"CodeUI: {code}");
 		GD.Print($"CharacterBody2D: {player}");
 		GD.Print($"PlayrText: {dialogue}");
@@ -20,7 +22,17 @@ public partial class Playground : Node2D
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
+		player.Connect(nameof(play_r.ListBotAddBallEventHandler), new Callable(this, nameof(ListBotChecker)));
+		player.SetVariable("listbot", listbot.listeroonie);
 		//poo poo
+	}
+
+
+	public void ListBotChecker(string name, string value){
+		if(name == "listbot"){
+			listbot.PrintList();
+			listbot.AddBall(value);
+		}
 	}
 
 	public void SignalReceieved(string message){

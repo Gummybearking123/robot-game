@@ -1,1 +1,1 @@
-print("IGGY WALK FREAKIN SLAPS")
+listbot.add(white)

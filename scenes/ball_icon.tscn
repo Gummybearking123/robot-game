@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://b6ps2f5pqay74"]
+
+[ext_resource type="Script" path="res://scripts/BallIcon.cs" id="1_1qbg1"]
+[ext_resource type="Texture2D" uid="uid://y2510clcykji" path="res://assets/NPC/ball_blue.png" id="1_16pq3"]
+[ext_resource type="Texture2D" uid="uid://bvnjoj5xk4mw7" path="res://assets/NPC/Balls.png" id="1_jlsux"]
+[ext_resource type="Texture2D" uid="uid://vps1ire6w6f7" path="res://assets/NPC/ball_red.png" id="2_b1247"]
+[ext_resource type="Texture2D" uid="uid://bpeemlhujmc28" path="res://assets/NPC/ball_yellow.png" id="4_vv1a6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u5460"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_16pq3")
+}],
+"loop": true,
+"name": &"blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b1247")
+}],
+"loop": true,
+"name": &"red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jlsux")
+}],
+"loop": true,
+"name": &"white",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_vv1a6")
+}],
+"loop": true,
+"name": &"yellow",
+"speed": 5.0
+}]
+
+[node name="Balls" type="Node2D"]
+script = ExtResource("1_1qbg1")
+
+[node name="Sprites" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_u5460")
+animation = &"red"

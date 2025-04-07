@@ -1,8 +1,9 @@
 using System.Data;
 using System;
 using System.Collections;
-using System.Collections.Generic;
+using System.Collections.Generic; //NEEDED FOR LISTS AND STUFF
 using System.IO;
+using System.Linq; // NEEDED FOR REGULAR LISTS
 using System.Threading.Tasks.Dataflow;
 using System.Threading.Tasks;
 using System.Text.RegularExpressions;
@@ -10,6 +11,7 @@ using Godot;
 
 public partial class play_r : CharacterBody2D
 {
+	string[] allowedColors = { "red", "blue", "green", "yellow", "purple", "orange", "white"};
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -400.0f;
 	public const float Gravity = 980.0f;
@@ -29,6 +31,11 @@ public partial class play_r : CharacterBody2D
 	public delegate void SpeechEventHandler(string text); // this signal is used when the character speaks to send the dialogue to the dialogue box code
 	[Signal]
 	public delegate void VariableUpdatedEventHandler(string one, string two); // this signal is used when the value of a variable has been updated.
+	[Signal]
+	public delegate void ListBotEventHandler(string name);
+	[Signal]
+	public delegate void ListBotAddBallEventHandler(string name, string colour);
+
 	private GDScript _loadedscript;
 	private float _coyoteTimer = 0.0f;
 	
@@ -44,6 +51,14 @@ public partial class play_r : CharacterBody2D
 		if (!HasSignal(nameof(VariableUpdatedEventHandler)))
 		{
 			AddUserSignal(nameof(VariableUpdatedEventHandler));
+		}
+		if (!HasSignal(nameof(ListBotEventHandler)))
+		{
+			AddUserSignal(nameof(ListBotEventHandler));
+		}
+		if (!HasSignal(nameof(ListBotAddBallEventHandler)))
+		{
+			AddUserSignal(nameof(ListBotAddBallEventHandler));
 		}
 
 
@@ -105,7 +120,7 @@ public partial class play_r : CharacterBody2D
 		GD.Print("RunScript() called in PLAY-R!");
 		string savedScript = "res://scripts/output.txt"; // saves the script of the player's input as a string
 		string realscript = ProjectSettings.GlobalizePath(savedScript);
-		GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
+		// GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
 		if(!File.Exists(realscript)){
 			GD.Print("PLAY-R cannot find saved script: " + realscript);
 			return;
@@ -128,7 +143,69 @@ public partial class play_r : CharacterBody2D
 		string[] lines = content.Split("\n");
 		foreach(string line in lines){
 			string trimmedLine = line.Trim(); // removes whitespace (the weird empty spaces you see in text)
-			if(trimmedLine.StartsWith("var"))
+			if (trimmedLine.StartsWith("listy")) // checks if player is making a new list
+			{
+				GD.Print("Sunnuva");
+			}
+			// Did the user say that they wanted to add sumthin????? Is this a list???
+			else if (Regex.IsMatch(trimmedLine, @"(\w+)\.add\((.+)\)")) 
+			{
+				Match addmatch = Regex.Match(trimmedLine, @"(\w+)\.add\((.+)\)"); // checks for the syntax to add stuff to a list
+				if(addmatch.Success)
+				{
+					string listname = addmatch.Groups[1].Value;
+					string valueadded = addmatch.Groups[2].Value.Trim('"'); //removes potential quotes
+					if(variables.ContainsKey(listname) && variables[listname] is List<string> list) // checks if this is an actual list
+					{
+						if(list.Count <= 5){ // makes sure list isn't at capacity
+							if(allowedColors.Contains(valueadded)){
+								list.Add(valueadded);
+								GD.Print($"Added the value {valueadded} to {listname}");
+								EmitSignal(nameof(ListBotAddBallEventHandler), listname, valueadded);
+							}
+							else{
+								GD.Print("That is not a colour");
+							}	
+						}
+						else{
+							GD.Print("There ain't enough space broski"); //
+						}
+						
+						
+					}
+					else{
+						GD.Print("ERROR!! FIND THIS LIST!!!!");
+					}
+				}
+
+			}
+			// Did the user say that they wanted to remove sumthin????? Can't be a list?? Right?
+			else if(Regex.IsMatch(trimmedLine,@"(\w+)\.remove\((.+)\)"))
+			{
+				Match removematchy = Regex.Match(trimmedLine,@"(\w+)\.remove\((.+)\)");
+				if(removematchy.Success)
+				{
+					// this makes the first part of the user input the lists name
+					string nameoflist = removematchy.Groups[1].Value;
+					string valuename = removematchy.Groups[2].Value.Trim('"');
+					if(variables.ContainsKey(nameoflist) && variables[nameoflist] is List<string> list) // checks if this is an actual list
+					{
+						if (list.Remove(valuename))
+						{
+							GD.Print($"Removed {valuename} from {nameoflist}");
+							EmitSignal(nameof(ListBotEventHandler), nameoflist);
+						}
+						else{
+							GD.Print($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
+						}
+					}
+					else{
+						GD.Print("ERRORR!!!! WE CAN'T FIND THE LIST!!!!");
+					}
+				}
+
+			}
+			else if(trimmedLine.StartsWith("var"))
 			{
 				Match varMatch = Regex.Match(trimmedLine,@"var\s+(\w+)\s*=\s*(.+)");
 				if (varMatch.Success) // if it finds the rest of the syntax after var
