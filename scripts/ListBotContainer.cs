@@ -6,7 +6,7 @@ public partial class ListBotContainer : CharacterBody2D
 {
 	PackedScene Baller; // this will be what references the ball
 	private int ballCount = 0; // Keeps track of how many balls have been spawned
-	private float spacing = 20f; // Adjust this value to control spacing between balls
+	private float spacing = 30f; // Adjust this value to control spacing between balls
 	public string Colourz;
 	private const int capacity = 5;
 	private List<BallIcon> ballList = new();
@@ -31,7 +31,7 @@ public partial class ListBotContainer : CharacterBody2D
 		}
 		BallIcon ball = (BallIcon)Baller.Instantiate();
 		AddChild(ball);
-		ball.GlobalPosition = GlobalPosition + new Vector2(-60, 50);
+		ball.GlobalPosition = position;
 		ballList.Add(ball);
 		ball.Colouring(Colourz);
 		UpdateBallPositions();
@@ -39,11 +39,27 @@ public partial class ListBotContainer : CharacterBody2D
 		ballCount++; // Increase count for next spawn
 	}
 
+	public void DespawnBall(){
+		for (int i = ballList.Count - 1; i >= 0; i--){ // Makes sure to remove the most recent ball
+			//checks to see if the ball in target position has the colour its looking for
+			if(ballList[i].colouroftheball == Colourz)
+			{
+				//the ball at the correct position can now be referenced as deadball
+				BallIcon deadball = ballList[i];
+				ballList.RemoveAt(i);
+				deadball.QueueFree();
+				UpdateBallPositions();
+				GD.Print("The Ball is now dead");
+				return; 
+			}
+		}
+		GD.Print("Errm, What the Sigma?!!?!");
+	}
+
 	private void UpdateBallPositions(){
-		float space = 40f; // this is the space between the balls
 		for (int i = 0; i < ballList.Count; i++)
 		{
-			Vector2 localOffset = new Vector2(i * spacing, 0);
+			Vector2 localOffset = new Vector2(i * spacing - 60, 40);
 			ballList[i].Position = localOffset;
 		}
 

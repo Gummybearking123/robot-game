@@ -11,7 +11,7 @@
 [ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="10_df025"]
 [ext_resource type="Script" path="res://scripts/movingplat.cs" id="10_drqsj"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n1fja"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5obfv"]
 texture = ExtResource("3_47x63")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -280,9 +280,9 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_gsw0x"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_n1fja")
+sources/0 = SubResource("TileSetAtlasSource_5obfv")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mrggr"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wkk7q"]
 texture = ExtResource("6_cd40x")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -361,7 +361,7 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_xi5fu"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_mrggr")
+sources/0 = SubResource("TileSetAtlasSource_wkk7q")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_878h8"]
 

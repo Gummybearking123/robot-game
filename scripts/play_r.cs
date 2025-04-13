@@ -11,7 +11,11 @@ using Godot;
 
 public partial class play_r : CharacterBody2D
 {
-	string[] allowedColors = { "red", "blue", "green", "yellow", "purple", "orange", "white"};
+	bool isCrouching = false;
+
+
+
+	string[] allowedColors = { "red", "blue", "green", "yellow", "purple", "pink", "orange", "white", "black"};
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -400.0f;
 	public const float Gravity = 980.0f;
@@ -26,15 +30,22 @@ public partial class play_r : CharacterBody2D
 
 
 	PlayrText dialogue;
+	ErrorText failure;
 
 	[Signal]
 	public delegate void SpeechEventHandler(string text); // this signal is used when the character speaks to send the dialogue to the dialogue box code
+	[Signal]
+	public delegate void ErrorEventHandler(string text); //  this signal is used when the character speaks to send the dialogue to the dialogue box code
 	[Signal]
 	public delegate void VariableUpdatedEventHandler(string one, string two); // this signal is used when the value of a variable has been updated.
 	[Signal]
 	public delegate void ListBotEventHandler(string name);
 	[Signal]
 	public delegate void ListBotAddBallEventHandler(string name, string colour);
+	[Signal]
+	public delegate void ListBotRemoveBallEventHandler(string name, string colour);
+	[Signal]
+	public delegate void BoolChangeEventHandler(string letter, bool newbool);
 
 	private GDScript _loadedscript;
 	private float _coyoteTimer = 0.0f;
@@ -43,10 +54,17 @@ public partial class play_r : CharacterBody2D
 	public override void _Ready()
 	{
 		dialogue = GetNode<PlayrText>("PlayrText"); //defines dialoguebox
+		failure = GetNode<ErrorText>("ErrorText"); //defines errortext
 		dialogue.Visible = false;
+		failure.Visible = false;
+		AddUserSignal(nameof(BoolChangeEventHandler));
 		if (!HasSignal(nameof(SpeechEventHandler)))
 		{
 			AddUserSignal(nameof(SpeechEventHandler)); 
+		}
+		if (!HasSignal(nameof(ErrorEventHandler)))
+		{
+			AddUserSignal(nameof(ErrorEventHandler)); 
 		}
 		if (!HasSignal(nameof(VariableUpdatedEventHandler)))
 		{
@@ -59,6 +77,10 @@ public partial class play_r : CharacterBody2D
 		if (!HasSignal(nameof(ListBotAddBallEventHandler)))
 		{
 			AddUserSignal(nameof(ListBotAddBallEventHandler));
+		}
+		if (!HasSignal(nameof(ListBotRemoveBallEventHandler)))
+		{
+			AddUserSignal(nameof(ListBotRemoveBallEventHandler));
 		}
 
 
@@ -123,12 +145,14 @@ public partial class play_r : CharacterBody2D
 		// GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
 		if(!File.Exists(realscript)){
 			GD.Print("PLAY-R cannot find saved script: " + realscript);
+			ErrorMessage("PLAY-R cannot find saved script: " + realscript);
 			return;
 		}
 		 // the aim of fileaccess in this case is the read the output file.
 		Godot.FileAccess file = Godot.FileAccess.Open(realscript,Godot.FileAccess.ModeFlags.Read); 
 		if(file == null){ // check if the script actually exists
 			GD.Print("PLAY-R FAILED TO LOAD SCRIPT"); // it doesn't exist
+			ErrorMessage("PLAY-R FAILED TO LOAD SCRIPT");
 			return; // return to monke
 		}
 		// the blueprint is the file read as text
@@ -136,9 +160,11 @@ public partial class play_r : CharacterBody2D
 		file.Close(); // dont need you no more. so you can close the
 
 		GD.Print("PLAY-R File Contents: " + blueprint);
-		ProcessTextContent(blueprint); // runs a new method
+		ProcessTextContent(blueprint); // runs a new method that reads the text file to identify relevant syntax
 	}
 
+
+	// This big method is the reason PLAY-R is able to read your code. It uses Regex to read the text file and identify keywords and phrases.
 	public void ProcessTextContent(string content){
 		string[] lines = content.Split("\n");
 		foreach(string line in lines){
@@ -146,6 +172,34 @@ public partial class play_r : CharacterBody2D
 			if (trimmedLine.StartsWith("listy")) // checks if player is making a new list
 			{
 				GD.Print("Sunnuva");
+			}
+			else if (Regex.IsMatch(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"))
+			{
+				Match boolmatch = Regex.Match(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"); // checks for bool syntax
+				if(boolmatch.Success){
+					string boolletter = boolmatch.Groups[1].Value; // the initial (\w+) will now be saved as boolletter
+					string trueorfalse = boolmatch.Groups[2].Value; // whether boolletter is true or false
+					// checks list of variables for a boolean of the given letter and makes sure it is a boolean
+					if (variables.ContainsKey($"bool {boolletter}") && variables[$"bool {boolletter}"] is bool)
+					{
+						try{
+							bool fool = bool.Parse(trueorfalse); // attempt to parse the input
+							variables[$"bool {boolletter}"] = fool; // gives the bool its new value
+							EmitSignal(nameof(BoolChangeEventHandler), boolletter, fool);
+						}
+						catch{
+							ErrorMessage($"{trueorfalse} IS NOT A BOOLEAN!!!"); // displays an error message
+							return;
+						}
+						
+					}
+					else{
+						ErrorMessage($" BOOL {boolletter} DOES NOT EXIST!!!"); // displays an error message
+						return;
+					}
+
+				}
+
 			}
 			// Did the user say that they wanted to add sumthin????? Is this a list???
 			else if (Regex.IsMatch(trimmedLine, @"(\w+)\.add\((.+)\)")) 
@@ -165,16 +219,19 @@ public partial class play_r : CharacterBody2D
 							}
 							else{
 								GD.Print("That is not a colour");
+								ErrorMessage("INVALID COLOUR!!!");
 							}	
 						}
 						else{
 							GD.Print("There ain't enough space broski"); //
+							ErrorMessage("NOT ENOUGH SPACE!!!!");
 						}
 						
 						
 					}
 					else{
 						GD.Print("ERROR!! FIND THIS LIST!!!!");
+						ErrorMessage("Invalid List Detected!!!!");
 					}
 				}
 
@@ -182,25 +239,28 @@ public partial class play_r : CharacterBody2D
 			// Did the user say that they wanted to remove sumthin????? Can't be a list?? Right?
 			else if(Regex.IsMatch(trimmedLine,@"(\w+)\.remove\((.+)\)"))
 			{
-				Match removematchy = Regex.Match(trimmedLine,@"(\w+)\.remove\((.+)\)");
+				Match removematchy = Regex.Match(trimmedLine,@"(\w+)\.remove\((.+)\)"); // Looks for the correct list remove syntax
 				if(removematchy.Success)
 				{
 					// this makes the first part of the user input the lists name
 					string nameoflist = removematchy.Groups[1].Value;
+					// makes the second part of the user input the value they want to remove
 					string valuename = removematchy.Groups[2].Value.Trim('"');
 					if(variables.ContainsKey(nameoflist) && variables[nameoflist] is List<string> list) // checks if this is an actual list
 					{
 						if (list.Remove(valuename))
 						{
 							GD.Print($"Removed {valuename} from {nameoflist}");
-							EmitSignal(nameof(ListBotEventHandler), nameoflist);
+							EmitSignal(nameof(ListBotRemoveBallEventHandler), nameoflist, valuename);
 						}
 						else{
 							GD.Print($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
+							ErrorMessage($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
 						}
 					}
 					else{
 						GD.Print("ERRORR!!!! WE CAN'T FIND THE LIST!!!!");
+						ErrorMessage("ERRORR!!!! WE CAN'T FIND THE LIST!!!!");
 					}
 				}
 
@@ -223,11 +283,14 @@ public partial class play_r : CharacterBody2D
 					else
 					{
 						GD.Print($"Error: Variable {varName} not found.");
+						ErrorMessage($"Error: Variable {varName} not found.");
 					}
 				}
 				else
 				{
 					GD.Print("Invalid variable assignment syntax.");
+					ErrorMessage("Invalid variable assignment syntax.");
+					
 				}
 			}
 			else if (trimmedLine.StartsWith("print"))
@@ -250,13 +313,53 @@ public partial class play_r : CharacterBody2D
 	}
 
 	private void ReviewSpeak(string speak){
-		//checks if the dictionary variables contains the stuf you inputted in the print statement
-		if(variables.ContainsKey(speak))
-		{
-			// outputs the value assign to the defined variable
-			Speak(variables[speak].ToString());
+		//checks to see if the list is being indexed
+		Match matcho = Regex.Match(speak,@"(\w+)\[(\d+)\]");
+		if(matcho.Success){
+			string lista = matcho.Groups[1].Value;
+			string index = matcho.Groups[2].Value;
+			try{
+				if(variables[lista] is List<string> list){
+					int intdex = int.Parse(index);
+					string printme = list[intdex];
+					Speak(printme);
+					return;
+				}
+				else{
+					GD.Print("INVALID LIST DETECTED");
+					ErrorMessage("INVALID LIST DETECTED");
+					return;
+				}
+			}
+			catch
+			{
+				GD.Print($"{lista} does not have an index of {index}");
+				ErrorMessage($"{lista} does not have an index of {index}");
+				return;
+			}
 		}
-		// if the value the user inputted after print was an integer
+		//checks if the dictionary variables contains the stuf you inputted in the print statement
+		if(variables.ContainsKey(speak)) 
+		{
+			string varString = variables[speak].ToString();
+
+			//Outputs the contents of the list as a string
+			if(variables[speak] is List<string> list){
+				string output = "";
+				for (int i = 0; i < list.Count; i++){
+					output += list[i];
+					if (i < list.Count - 1)
+					{
+						output += ", ";
+					}
+				}
+				varString = output;
+				GD.Print(output);
+			}
+			// outputs the value assign to the defined variable
+			Speak(varString);
+		}
+		// if the value the user inputted after print was an integer 
 		else if(int.TryParse(speak, out int result)){
 			Speak(result.ToString());
 		}
@@ -270,6 +373,8 @@ public partial class play_r : CharacterBody2D
 			}
 			catch{
 				GD.Print("ERROR WITH MATH!!!!");
+				ErrorMessage("ERROR WITH MATH!!!!");
+				return;
 			}
 		}
 		else{
@@ -289,12 +394,21 @@ public partial class play_r : CharacterBody2D
 		dialogue.Visible = true;
 		_ = HideOverheadMessageAfterDelay();
 	}
+
+	public void ErrorMessage(string text){ // takses the text it will be saying as input
+		GD.Print($"PLAY-R ERROR: {text}"); // prints out the text parameter to Godot's console
+		EmitSignal(nameof(ErrorEventHandler), text); // sends the inputted text to the environment script, which should send this to the dialogue box script
+		failure.Visible = true;
+		_ = HideOverheadMessageAfterDelay();
+	}
+
 	private async Task HideOverheadMessageAfterDelay()
 	{
 		await Task.Delay((int)(DisplayDurationSeconds * 1000));
-		if (dialogue != null)
+		if (dialogue != null || failure != null)
 		{
 			dialogue.Visible = false;
+			failure.Visible = false;
 		}
 	}
 
@@ -320,6 +434,7 @@ public partial class play_r : CharacterBody2D
 			catch
 			{
 				GD.Print("ERROR WITH MATH!!!!");
+				ErrorMessage("ERROR WITH MATH!!!!");
 				return null;
 			}
 		}

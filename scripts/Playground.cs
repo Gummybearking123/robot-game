@@ -7,6 +7,7 @@ public partial class Playground : Node2D
 		CodeUI code;
 		play_r player;
 		PlayrText dialogue;
+		ErrorText failure;
 		ListBot listbot;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -14,6 +15,7 @@ public partial class Playground : Node2D
 		code = GetNode<CodeUI>("CodeUI"); //defines canvaslayer
 		player = GetNode<play_r>("PLAY-R"); //defines player
 		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); //defines PlayrText
+		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); //defines Err rorText
 		listbot = GetNode<ListBot>("ListBot"); // Well, what do YOU think this defines?
 		GD.Print($"CodeUI: {code}");
 		GD.Print($"CharacterBody2D: {player}");
@@ -22,16 +24,24 @@ public partial class Playground : Node2D
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
-		player.Connect(nameof(play_r.ListBotAddBallEventHandler), new Callable(this, nameof(ListBotChecker)));
+		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
+		player.Connect(nameof(play_r.ListBotAddBallEventHandler), new Callable(this, nameof(ListBotAdder)));
+		player.Connect(nameof(play_r.ListBotRemoveBallEventHandler), new Callable(this, nameof(ListBotRemover)));
 		player.SetVariable("listbot", listbot.listeroonie);
 		//poo poo
 	}
 
 
-	public void ListBotChecker(string name, string value){
+	public void ListBotAdder(string name, string value){
 		if(name == "listbot"){
 			listbot.PrintList();
 			listbot.AddBall(value);
+		}
+	}
+	public void ListBotRemover(string name, string value){
+		if(name == "listbot"){
+			listbot.PrintList();
+			listbot.RemoveBall(value);
 		}
 	}
 
@@ -54,6 +64,13 @@ public partial class Playground : Node2D
 		dialogue.MakeText(text);
 
 	}
+
+	public void ErrorReceived(string text){
+		GD.Print("Received Error!!");
+		failure.MakeText(text);
+
+	}
+ 
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)

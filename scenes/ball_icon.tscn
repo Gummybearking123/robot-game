@@ -1,19 +1,64 @@
-[gd_scene load_steps=7 format=3 uid="uid://b6ps2f5pqay74"]
+[gd_scene load_steps=12 format=3 uid="uid://b6ps2f5pqay74"]
 
 [ext_resource type="Script" path="res://scripts/BallIcon.cs" id="1_1qbg1"]
 [ext_resource type="Texture2D" uid="uid://y2510clcykji" path="res://assets/NPC/ball_blue.png" id="1_16pq3"]
 [ext_resource type="Texture2D" uid="uid://bvnjoj5xk4mw7" path="res://assets/NPC/Balls.png" id="1_jlsux"]
 [ext_resource type="Texture2D" uid="uid://vps1ire6w6f7" path="res://assets/NPC/ball_red.png" id="2_b1247"]
+[ext_resource type="Texture2D" uid="uid://dasmwf2r7at2s" path="res://assets/NPC/ball_black.png" id="2_m23ge"]
+[ext_resource type="Texture2D" uid="uid://cr30whca5f5nj" path="res://assets/NPC/ball_green.png" id="4_bjm1p"]
 [ext_resource type="Texture2D" uid="uid://bpeemlhujmc28" path="res://assets/NPC/ball_yellow.png" id="4_vv1a6"]
+[ext_resource type="Texture2D" uid="uid://blms5sm3xm0s5" path="res://assets/NPC/ball_orange.png" id="5_hs1n8"]
+[ext_resource type="Texture2D" uid="uid://0dejakrgksna" path="res://assets/NPC/ball_pink.png" id="6_3fwwc"]
+[ext_resource type="Texture2D" uid="uid://djrlscyxws5ad" path="res://assets/NPC/ball_purple.png" id="7_g23mu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u5460"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_m23ge")
+}],
+"loop": true,
+"name": &"black",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_16pq3")
 }],
 "loop": true,
 "name": &"blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_bjm1p")
+}],
+"loop": true,
+"name": &"green",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_hs1n8")
+}],
+"loop": true,
+"name": &"orange",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_3fwwc")
+}],
+"loop": true,
+"name": &"pink",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_g23mu")
+}],
+"loop": true,
+"name": &"purple",
 "speed": 5.0
 }, {
 "frames": [{
@@ -47,4 +92,4 @@ script = ExtResource("1_1qbg1")
 [node name="Sprites" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_u5460")
-animation = &"red"
+animation = &"purple"

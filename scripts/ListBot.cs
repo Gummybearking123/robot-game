@@ -27,11 +27,11 @@ public partial class ListBot : AnimatableBody2D
 		detect.MouseExited += OnMouseExited;
 		panel = GetNode<PanelContainer>("PanelContainer");
 		panel.Visible = false;
-		listeroonie.Add("cheeseburger");
+		
 
 	}
 
-	public void PrintList(){
+	public void PrintList(){ 
 		output = "[ ";
 		for (int i = 0; i < listeroonie.Count; i++){
 			output += listeroonie[i];
@@ -48,7 +48,14 @@ public partial class ListBot : AnimatableBody2D
 	public void AddBall(string colour)
 	{
 		container.Colourz = colour; //Adds the colour to the container
-		container.SpawnBall(new Vector2(0,0)); // creates the ball in the first place
+		container.SpawnBall(new Vector2(0,500)); // creates the ball in the first place
+		container.Colourz = null;
+	}
+
+	public void RemoveBall(string colour)
+	{
+		container.Colourz = colour; //Adds the colour to the container
+		container.DespawnBall(); // creates the ball in the first place
 		container.Colourz = null;
 	}
 

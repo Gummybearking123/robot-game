@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://3l5wc1m78pbc"]
+[gd_scene load_steps=21 format=3 uid="uid://3l5wc1m78pbc"]
 
 [ext_resource type="Script" path="res://scripts/play_r.cs" id="1_iokxu"]
 [ext_resource type="Texture2D" uid="uid://dt31d1oa74amw" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle00.png" id="2_1si41"]
@@ -11,7 +11,13 @@
 [ext_resource type="Texture2D" uid="uid://btaooj1t2chws" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle07.png" id="9_rflwo"]
 [ext_resource type="Texture2D" uid="uid://dgmed1p1swswx" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle08.png" id="10_ityww"]
 [ext_resource type="Texture2D" uid="uid://dbjvh0tcmtvqn" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle09.png" id="11_l1fe0"]
+[ext_resource type="Texture2D" uid="uid://p7n44agh2kfl" path="res://assets/PLAY-R Sprites/Jump/PLAY-R Jump-0.png" id="12_6dh52"]
 [ext_resource type="PackedScene" uid="uid://3vpj8ejmk5p5" path="res://scenes/playr_text.tscn" id="12_ydp7x"]
+[ext_resource type="Texture2D" uid="uid://c2416yvqkippj" path="res://assets/PLAY-R Sprites/Jump/PLAY-R Jump-1.png" id="13_depl4"]
+[ext_resource type="PackedScene" uid="uid://05u4lp14jbk1" path="res://scenes/error_text.tscn" id="13_t2i2f"]
+[ext_resource type="Texture2D" uid="uid://cmteu15533a23" path="res://assets/PLAY-R Sprites/Jump/PLAY-R Jump-2.png" id="14_70fq2"]
+[ext_resource type="Texture2D" uid="uid://j0q5doj6jvp2" path="res://assets/PLAY-R Sprites/Jump/PLAY-R Jump-3.png" id="15_eat2d"]
+[ext_resource type="Texture2D" uid="uid://cmm47qfunggk1" path="res://assets/PLAY-R Sprites/Jump/PLAY-R Jump-4.png" id="16_ucefu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kvosy"]
 animations = [{
@@ -49,6 +55,26 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_6dh52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_depl4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_70fq2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_eat2d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ucefu")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o68qg"]
@@ -58,13 +84,11 @@ size = Vector2(30, 66.6667)
 collision_layer = 2
 script = ExtResource("1_iokxu")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Animations" type="AnimatedSprite2D" parent="."]
 position = Vector2(3, -42)
 sprite_frames = SubResource("SpriteFrames_kvosy")
 animation = &"idle"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.833507
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(2, -29)
@@ -76,4 +100,8 @@ wait_time = 0.15
 one_shot = true
 
 [node name="PlayrText" parent="." instance=ExtResource("12_ydp7x")]
+visible = false
 position = Vector2(113, -107)
+
+[node name="ErrorText" parent="." instance=ExtResource("13_t2i2f")]
+position = Vector2(36, -137)

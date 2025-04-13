@@ -1,1 +1,1 @@
-listbot.add(white)
+bool A = false

@@ -1,0 +1,62 @@
+[gd_scene load_steps=12 format=3 uid="uid://05u4lp14jbk1"]
+
+[ext_resource type="Script" path="res://scripts/ErrorText.cs" id="1_fvbmf"]
+[ext_resource type="Texture2D" uid="uid://e14i3yrsb1ue" path="res://assets/Buttons and Boxes/Error Bubble/Error Bubble0.png" id="2_rt5dv"]
+[ext_resource type="Texture2D" uid="uid://bwhroduvriboo" path="res://assets/Buttons and Boxes/Error Bubble/Error Bubble1.png" id="3_8tocq"]
+[ext_resource type="Texture2D" uid="uid://dpx023b722nab" path="res://assets/Buttons and Boxes/Error Bubble/Error Bubble2.png" id="4_24nyr"]
+[ext_resource type="Texture2D" uid="uid://d20f85vqth7wy" path="res://assets/Buttons and Boxes/Error Bubble/Error Bubble3.png" id="5_by7f3"]
+[ext_resource type="Texture2D" uid="uid://uforcb1u72ei" path="res://assets/Buttons and Boxes/Error Bubble/Error Bubble4.png" id="6_nfhg1"]
+[ext_resource type="Texture2D" uid="uid://bpe7x4ialdi60" path="res://assets/Buttons and Boxes/Error Bubble/Error Bubble5.png" id="7_ae2y8"]
+[ext_resource type="Texture2D" uid="uid://ff3g1m0a38j2" path="res://assets/Buttons and Boxes/Error Bubble/Error Bubble6.png" id="8_egti0"]
+[ext_resource type="Texture2D" uid="uid://csw8lh2av4wrj" path="res://assets/Buttons and Boxes/Error Bubble/Error Bubble7.png" id="9_adpft"]
+[ext_resource type="FontFile" uid="uid://c6pv1njnxhmrg" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="10_8bsn2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wc5mh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rt5dv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8tocq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_24nyr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_by7f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nfhg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ae2y8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_egti0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_adpft")
+}],
+"loop": true,
+"name": &"error",
+"speed": 10.0
+}]
+
+[node name="ErrorText" type="Node2D"]
+position = Vector2(113, -107)
+script = ExtResource("1_fvbmf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_wc5mh")
+animation = &"error"
+autoplay = "error"
+frame_progress = 0.946438
+
+[node name="Dialogue" type="RichTextLabel" parent="."]
+offset_left = -80.0
+offset_top = -33.0
+offset_right = 107.0
+offset_bottom = 37.0
+theme_override_fonts/normal_font = ExtResource("10_8bsn2")
+text = "Erm Actually..."
