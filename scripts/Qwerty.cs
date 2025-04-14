@@ -26,4 +26,9 @@ public partial class Qwerty : Node2D
 	public void ContTutorial(){
 		qwertyText.ContinueTutorial();
 	}
+
+	public void BoolTutorial(){
+		qwertyText.Visible = true;
+		qwertyText.BoolLessonStart();
+	}
 }

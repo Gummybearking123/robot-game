@@ -17,6 +17,8 @@ public partial class QwertyText : Node2D
 	private bool textfinished = false;
 
 	public string scene;
+	
+	public string tutorialText = "";
 	public string tutorialScript = "res://scripts/TutorialScript.txt"; // saves the script of the player's input as a string
 	[Signal]
 	public delegate void AwaitCommandsEventHandler(string text); // this signal is used for idk tbh
@@ -57,7 +59,7 @@ public partial class QwertyText : Node2D
 		Drumroll, please... Hello World!
 		To print this masterpiece of programming, type exactly: print(""Hello World"").
 		Yes, with the parentheses. Yes, with the quotes. No, you can't freestyle it. Now, try not to mess this up! print(""Hello World"")"; */
-		string tutorialText =@"Skipped the tutorial";
+		tutorialText =@"Skipped the tutorial";
 		try
 		{
 			File.WriteAllText(realscript, tutorialText);
@@ -95,16 +97,34 @@ public partial class QwertyText : Node2D
 		GD.Print("Continuing to read Tutorial Data");
 		string realscript = ProjectSettings.GlobalizePath(tutorialScript);
 		GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
-		/*string tutorialText = @"Ok, so you are capable of basic speech.
+		tutorialText = @"Ok, so you are capable of basic speech.
 		Now let's see if you movement systems are functioning correctly.
-		Try moving around this area."; */
-		string tutorialText = "Skipped";
+		Try moving around this area."; 
+		// tutorialText = "Skipped";
 
 
 		//Read(output); not just reading the whole text file
 		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
 		GD.Print("CONT TUTORIAL DIALOGUE CHUNKS!!!!!!");
 		DisplayDaNextChunk();
+	}
+
+	public void BoolLessonStart()
+	{
+		scene = "boolstart";
+		currentChunkIndex = 0;
+		GD.Print("Starting new text for boolean lesson");
+		texty.Text = "";
+
+		
+		tutorialText = @"This tutorial will be centered around booleans. A boolean is a data type with only two possible values.
+		These are read by computers as 1s and 0s. Though you humans will typically refer to the two options as true or false.
+		Above me, you should notice an insect shaped robot. This is known as boolbot. They are little creatures that light up or dim down whether or not its value is true or false. 
+		Try seeing if you are able to change its value. Remember that you can see find the name of entity in the game by hovering the mouse cursor over them.";
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("CONT TUTORIAL DIALOGUE CHUNKS!!!!!!");
+		DisplayDaNextChunk();
+
 	}
 
 	private List<string> SplitTextIntoLittleChunks(string texo){
@@ -122,9 +142,10 @@ public partial class QwertyText : Node2D
 
 	private async void DisplayDaNextChunk()
 	{
+		//checks to make sure that the current chunk is less than the total amount of chunks
 		if (currentChunkIndex < dialogueChunks.Count){
 			string chunk = dialogueChunks[currentChunkIndex];
-			currentChunkIndex++;
+			currentChunkIndex++; // increases chunk index
 			await Read(chunk);
 			isWaiting = true;
 		}
@@ -135,6 +156,9 @@ public partial class QwertyText : Node2D
 			}
 			else if(scene == "conttutorial"){
 				EmitSignal(nameof(AwaitCommandsEventHandler), "move");
+			}
+			else if(scene == "boolstart"){
+				EmitSignal(nameof(AwaitCommandsEventHandler), "boolone");
 			}
 		}
 

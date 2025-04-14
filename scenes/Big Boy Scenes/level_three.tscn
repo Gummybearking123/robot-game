@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://br20vqdmmpy3n"]
+[gd_scene load_steps=15 format=3 uid="uid://br20vqdmmpy3n"]
 
 [ext_resource type="Script" path="res://scripts/LevelThree.cs" id="1_qxx6t"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_rwmw4"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b5wfoq5vl40g8" path="res://scenes/bool_bot_a.tscn" id="6_qtt35"]
 [ext_resource type="PackedScene" uid="uid://b4lyvv86wdb7n" path="res://scenes/canvas_layer.tscn" id="7_ag0pv"]
 [ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="8_o18ag"]
+[ext_resource type="PackedScene" uid="uid://dxf2ta00bhsh5" path="res://scenes/bot_barria.tscn" id="9_76dbl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xq1uj"]
 texture = ExtResource("2_ymmjb")
@@ -372,7 +373,7 @@ boolA = NodePath("BoolBotA")
 
 [node name="PLAY-R" parent="." instance=ExtResource("1_rwmw4")]
 z_index = 5
-position = Vector2(0, 120)
+position = Vector2(216, 128)
 
 [node name="Camera2D" type="Camera2D" parent="PLAY-R"]
 position = Vector2(0, -110)
@@ -383,7 +384,7 @@ position_smoothing_enabled = true
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_nuaoo")
 format = 2
-layer_0/tile_data = PackedInt32Array(327672, 0, 2, 393208, 0, 3, 327673, 65536, 2, 393209, 65536, 3, 327674, 65536, 2, 393210, 65536, 3, 327675, 65536, 2, 393211, 65536, 3, 327676, 65536, 2, 393212, 65536, 3, 327677, 65536, 2, 393213, 65536, 3, 327678, 65536, 2, 393214, 65536, 3, 327679, 65536, 2, 393215, 65536, 3, 262144, 65536, 2, 327680, 65536, 3, 262145, 65536, 2, 327681, 65536, 3, 262146, 65536, 2, 327682, 65536, 3, 262147, 65536, 2, 327683, 65536, 3, 262148, 65536, 2, 327684, 65536, 3, 262149, 65536, 2, 327685, 65536, 3, 262150, 65536, 2, 327686, 65536, 3, 262151, 65536, 2, 327687, 65536, 3, 262152, 65536, 2, 327688, 65536, 3, 262153, 65536, 2, 327689, 65536, 3, 262154, 65536, 2, 327690, 65536, 3, 262155, 65536, 2, 327691, 65536, 3, 262156, 65536, 2, 327692, 65536, 3, 262157, 65536, 2, 327693, 65536, 3, 262158, 65536, 2, 327694, 65536, 3, 262159, 65536, 2, 327695, 65536, 3, 262160, 65536, 2, 327696, 65536, 3, 262161, 65536, 2, 327697, 65536, 3, 262162, 65536, 2, 327698, 65536, 3, 262163, 65536, 2, 327699, 65536, 3, 262164, 65536, 2, 327700, 65536, 3, 262165, 65536, 2, 327701, 65536, 3, 262166, 131072, 2, 327702, 131072, 3)
+layer_0/tile_data = PackedInt32Array(327672, 0, 2, 393208, 0, 3, 327673, 65536, 2, 393209, 65536, 3, 327674, 65536, 2, 393210, 65536, 3, 327675, 65536, 2, 393211, 65536, 3, 327676, 65536, 2, 393212, 65536, 3, 327677, 65536, 2, 393213, 65536, 3, 327678, 65536, 2, 393214, 65536, 3, 327679, 65536, 2, 393215, 65536, 3, 262144, 65536, 2, 327680, 65536, 3, 262145, 65536, 2, 327681, 65536, 3, 262146, 65536, 2, 327682, 65536, 3, 262147, 65536, 2, 327683, 65536, 3, 262148, 65536, 2, 327684, 65536, 3, 262149, 65536, 2, 327685, 65536, 3, 262150, 65536, 2, 327686, 65536, 3, 262151, 65536, 2, 327687, 65536, 3, 262152, 65536, 2, 327688, 65536, 3, 262153, 65536, 2, 327689, 65536, 3, 262154, 65536, 2, 327690, 65536, 3, 262155, 65536, 2, 327691, 65536, 3, 262156, 65536, 2, 327692, 65536, 3, 262157, 65536, 2, 327693, 65536, 3, 262158, 65536, 2, 327694, 65536, 3, 262159, 65536, 2, 327695, 65536, 3, 262160, 65536, 2, 327696, 65536, 3, 262161, 65536, 2, 327697, 65536, 3, 262162, 65536, 2, 327698, 65536, 3, 262163, 65536, 2, 327699, 65536, 3, 262164, 65536, 2, 327700, 65536, 3, 262165, 65536, 2, 327701, 65536, 3, 262166, 65536, 2, 327702, 65536, 3, 262167, 65536, 2, 327703, 65536, 3, 262168, 65536, 2, 327704, 65536, 3, 262169, 65536, 2, 327705, 65536, 3, 262170, 65536, 2, 327706, 65536, 3, 262171, 65536, 2, 327707, 65536, 3, 262172, 65536, 2, 327708, 65536, 3, 262173, 65536, 2, 327709, 65536, 3, 262174, 131072, 2, 327710, 131072, 3)
 
 [node name="TileMapLayers" type="TileMap" parent="TileMap"]
 tile_set = SubResource("TileSet_pxtl4")
@@ -405,11 +406,14 @@ one_way_collision_margin = 0.0
 debug_color = Color(0.677827, 0, 0.0570132, 0.42)
 
 [node name="BoolBotA" parent="." instance=ExtResource("6_qtt35")]
-position = Vector2(520, -8)
+position = Vector2(488, -64)
 
 [node name="CodeUI" parent="." instance=ExtResource("7_ag0pv")]
 
 [node name="QWERTY" parent="." instance=ExtResource("8_o18ag")]
 position = Vector2(464, 96)
+
+[node name="BotBarria" parent="." instance=ExtResource("9_76dbl")]
+position = Vector2(568, 80)
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

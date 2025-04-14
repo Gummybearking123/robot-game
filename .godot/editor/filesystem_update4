@@ -1,14 +1,11 @@
-res://scenes/Big Boy Scenes/level_three.tscn
 res://scenes/Big Boy Scenes/playground.tscn
 res://scenes/qwerty.tscn
 res://scenes/Big Boy Scenes/tutorial.tscn
 res://scenes/qwerty_text.tscn
-res://scenes/playr_text.tscn
-res://scenes/error_text.tscn
-res://scenes/play_r.tscn
+res://scenes/Big Boy Scenes/level_three.tscn
 res://scenes/bool_bot_a.tscn
-res://scenes/list_bot.tscn
-res://scenes/platform.tscn
+res://scenes/play_r.tscn
+res://scenes/bot_barria.tscn
 res://addons/dialogue_manager/example_balloon/ExampleBalloon.cs
 res://scripts/Playground.cs
 res://scripts/DialogueBox.cs
@@ -31,3 +28,4 @@ res://scripts/BoolBotA.cs
 res://scripts/PlayrText.cs
 res://scripts/play_r.cs
 res://scripts/Killzone.cs
+res://scenes/list_bot.tscn

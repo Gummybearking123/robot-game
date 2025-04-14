@@ -426,7 +426,7 @@ position = Vector2(-274, 160)
 
 [node name="Camera2D" type="Camera2D" parent="PLAY-R"]
 position = Vector2(0, -110)
-zoom = Vector2(1.75, 1.75)
+zoom = Vector2(1.5, 1.5)
 limit_bottom = 365
 position_smoothing_enabled = true
 

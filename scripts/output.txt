@@ -1,1 +1,1 @@
-bool A = false
+print("Hello World")

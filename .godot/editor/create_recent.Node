@@ -1,13 +1,13 @@
-Area2D
+CollisionShape2D
 AnimatedSprite2D
-AnimatedSprite3D
 AnimatableBody2D
+Area2D
+AnimatedSprite3D
 TileMap
 RichTextLabel
 FileDialog
 Node2D
 Sprite2D
-CollisionShape2D
 CharacterBody2D
 RigidBody2D
 PanelContainer

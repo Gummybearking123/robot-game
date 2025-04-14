@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3 uid="uid://dxf2ta00bhsh5"]
+
+[ext_resource type="Texture2D" uid="uid://bofpm65olsjhx" path="res://assets/NPC/BotBarria/Active/BotBarriaActive-0.png" id="1_2dg8y"]
+[ext_resource type="Texture2D" uid="uid://b5mmwhi0x033y" path="res://assets/NPC/BotBarria/Active/BotBarriaActive-1.png" id="2_odtpk"]
+[ext_resource type="Texture2D" uid="uid://gatt07b6dsn1" path="res://assets/NPC/BotBarria/Active/BotBarriaActive-2.png" id="3_5syns"]
+[ext_resource type="Texture2D" uid="uid://iur0l6kko487" path="res://assets/NPC/BotBarria/Active/BotBarriaActive-3.png" id="4_xllix"]
+[ext_resource type="Texture2D" uid="uid://c463ao5d3nor5" path="res://assets/NPC/BotBarria/Active/BotBarriaActive-4.png" id="5_etwkd"]
+[ext_resource type="Texture2D" uid="uid://cvd64ahry6l3e" path="res://assets/NPC/BotBarria/Active/BotBarriaActive-5.png" id="6_8gf8j"]
+[ext_resource type="Texture2D" uid="uid://1nppqd8lk7hg" path="res://assets/NPC/BotBarria/botbarria.png" id="7_gc75b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4eu11"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2dg8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_odtpk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5syns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xllix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_etwkd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8gf8j")
+}],
+"loop": true,
+"name": &"active",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_gc75b")
+}],
+"loop": true,
+"name": &"disabled",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6nwue"]
+size = Vector2(37, 125)
+
+[node name="BotBarria" type="AnimatableBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4eu11")
+animation = &"active"
+autoplay = "active"
+frame_progress = 0.195234
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.5, 22.5)
+shape = SubResource("RectangleShape2D_6nwue")
+debug_color = Color(1, 0, 0, 0.419608)

@@ -11,18 +11,29 @@ public partial class LevelThree : Node2D
 	[Export]	Qwerty qwerty;
 	[Export]	QwertyText qwertext;
 	[Export]	BoolBotA boolA;
-
+	private bool FirstTime = true;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); //defines PlayrText
 		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); //defines Err rorText
+		qwertext = GetNode<QwertyText>("QWERTY/QwertyText");
+		GD.Print($"QwertyText: {qwertext}");
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
 		player.SetVariable("bool A", boolA.booly);
+		if(FirstTime)
+		{
+			FirstTime = false;
+			GD.Print("FirstTime has been set to false!!!");
+			player.CanMove = false;
+			code.Visible = false;
+			player.CanDoAnything = false;
+			qwerty.BoolTutorial();
+		}
 	}
 
 		public void SignalReceieved(string message){
