@@ -3,29 +3,37 @@ res://scenes/qwerty.tscn
 res://scenes/Big Boy Scenes/tutorial.tscn
 res://scenes/qwerty_text.tscn
 res://scenes/Big Boy Scenes/level_three.tscn
+res://scenes/Big Boy Scenes/level_two.tscn
+res://scenes/bot_barria.tscn
 res://scenes/bool_bot_a.tscn
 res://scenes/play_r.tscn
-res://scenes/bot_barria.tscn
+res://scenes/list_bot.tscn
+res://scenes/arrow.tscn
 res://addons/dialogue_manager/example_balloon/ExampleBalloon.cs
 res://scripts/Playground.cs
 res://scripts/DialogueBox.cs
 res://addons/dialogue_manager/DialogueManager.cs
-res://scripts/ListBotContainer.cs
-res://scripts/CodeUI.cs
 res://scripts/ListBot.cs
+res://scripts/CodeUI.cs
+res://scripts/LevelTwo.cs
 res://scripts/ErrorText.cs
 res://scripts/LevelOne.cs
-res://scripts/Playcoin.cs
-res://scripts/QwertyText.cs
 res://scripts/movingplat.cs
-res://scripts/Qwerty.cs
-res://scripts/BallIcon.cs
-res://scripts/LevelThree.cs
+res://scripts/QwertyText.cs
 res://scripts/MainMenu.cs
-res://scripts/LevelSelection.cs
+res://scripts/Qwerty.cs
 res://scripts/Ball.cs
-res://scripts/BoolBotA.cs
+res://scripts/LevelThree.cs
+res://scripts/ListBotContainer.cs
+res://scripts/LevelSelection.cs
+res://scripts/Arrow.cs
+res://scripts/BallIcon.cs
 res://scripts/PlayrText.cs
 res://scripts/play_r.cs
 res://scripts/Killzone.cs
-res://scenes/list_bot.tscn
+res://scripts/BotBarria1.cs
+res://scripts/BotBarria.cs
+res://scripts/BoolBotA.cs
+res://scripts/Playcoin.cs
+res://scenes/ball_icon.tscn
+res://scenes/Big Boy Scenes/level_selection.tscn

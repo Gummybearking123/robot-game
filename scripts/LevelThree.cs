@@ -1,5 +1,13 @@
+using System.Reflection.PortableExecutable;
 using Godot;
 using System;
+using System.Threading.Tasks; // NEEDED FOR TASKS
+using System.Collections;
+using System.Collections.Generic; //NEEDED FOR LISTS AND STUFF
+using System.IO;
+using System.Threading.Tasks.Dataflow; //NEEDED FOR ASYNC STUFF
+using System.Text.RegularExpressions;
+using System.Threading; // Add this line
 
 public partial class LevelThree : Node2D
 {
@@ -11,19 +19,22 @@ public partial class LevelThree : Node2D
 	[Export]	Qwerty qwerty;
 	[Export]	QwertyText qwertext;
 	[Export]	BoolBotA boolA;
+
+	[Export] BotBarria barria1;
 	private bool FirstTime = true;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); //defines PlayrText
-		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); //defines Err rorText
-		qwertext = GetNode<QwertyText>("QWERTY/QwertyText");
+		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); // defines PlayrText
+		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); // defines ErrorText
+		qwertext = GetNode<QwertyText>("QWERTY/QwertyText"); // defines QwertyText
 		GD.Print($"QwertyText: {qwertext}");
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
+		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		player.SetVariable("bool A", boolA.booly);
 		if(FirstTime)
 		{
@@ -58,6 +69,50 @@ public partial class LevelThree : Node2D
 		player.MoveAndSlide(); // Apply the stopped velocity to prevent sliding.
 	}
 
+	public void ReceivedTextCommand(string command){
+		GD.Print($"Received command : {command}");
+		code.PlayerCanCode = true;
+		code.Visible = true;
+		GD.Print("IT WENT THROUGH!!!!!! ITS COOOOMING HOME!!!!!!");
+		player.CanDoAnything = true;
+		if(command == "print"){
+			GD.Print("Wait for User to input print");
+		}
+		else if(command == "boolstart"){
+			GD.Print("WAITING FOR THE USER TO CONTINUE THE SCENE!!!");
+			WaitBool();
+		}
+		else if(command == "boolcont")
+		{
+			GD.Print("WE ARE FINISHING THE CUTSCENE");
+			code.PlayerCanCode = true;
+			code.Visible = true;
+			player.CanDoAnything = true;
+			player.CanMove = true;
+
+
+		}
+	}
+
+	public async Task WaitBool()
+	{
+		while (true)
+		{
+			if (boolA.booly)
+			{
+				GD.Print("The bool is being waited for");
+				break; // Exit the loop when the content matches
+			}
+			await Task.Delay(100); // Check every 100 milliseconds
+		}
+		GD.Print("THE BOOL IS TRUE, FOOL!!!");
+		code.Visible = false;
+		player.CanDoAnything = false;
+		qwerty.BoolTutorialCont();
+		barria1.OpenSesame();
+	}
+
+		
 	public void SpeechReceived(string text){
 		GD.Print("Received Speech!!");
 		dialogue.MakeText(text);

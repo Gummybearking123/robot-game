@@ -22,6 +22,6 @@ public partial class LevelSelection : Control
 	}
 	private void OnLevelTwoButtonPressed()
 	{
-		GetTree().Quit();
+		GetTree().ChangeSceneToFile("res://scenes/Big Boy Scenes/level_two.tscn");
 	}
 }

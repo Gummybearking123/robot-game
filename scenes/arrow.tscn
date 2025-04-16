@@ -1,0 +1,121 @@
+[gd_scene load_steps=17 format=3 uid="uid://mx04rie8uv7q"]
+
+[ext_resource type="Texture2D" uid="uid://d3lwtteuqgm64" path="res://assets/Buttons and Boxes/Arrow/Arrow-0.png" id="1_pt3a5"]
+[ext_resource type="Texture2D" uid="uid://2iv55kisv807" path="res://assets/Buttons and Boxes/Arrow/Arrow-1.png" id="2_p6504"]
+[ext_resource type="Texture2D" uid="uid://cm0o07givoe1q" path="res://assets/Buttons and Boxes/Arrow/Arrow-2.png" id="3_08wui"]
+[ext_resource type="Texture2D" uid="uid://urr2e3pgf8gb" path="res://assets/Buttons and Boxes/Arrow/Arrow-3.png" id="4_ogmlb"]
+[ext_resource type="Texture2D" uid="uid://ft108mo2wbst" path="res://assets/Buttons and Boxes/Arrow/Arrow-4.png" id="5_lxd7h"]
+[ext_resource type="Texture2D" uid="uid://ck0ol4atghdpp" path="res://assets/Buttons and Boxes/Arrow/Arrow-5.png" id="6_vdu3f"]
+[ext_resource type="Texture2D" uid="uid://koo844rn65li" path="res://assets/Buttons and Boxes/Arrow/Arrow-6.png" id="7_g50pn"]
+[ext_resource type="Texture2D" uid="uid://dit8lgo5vfxy3" path="res://assets/Buttons and Boxes/Arrow/Arrow-7.png" id="8_mg0k2"]
+[ext_resource type="Texture2D" uid="uid://dd1qo30f7fnc8" path="res://assets/Buttons and Boxes/Arrow/Arrow-8.png" id="9_4h6ir"]
+[ext_resource type="Texture2D" uid="uid://7q50rjvyyovl" path="res://assets/Buttons and Boxes/Arrow/Arrow-9.png" id="10_1o4iy"]
+[ext_resource type="Texture2D" uid="uid://tn6dvvgsw5yi" path="res://assets/Buttons and Boxes/Arrow/Arrow-10.png" id="11_kqyi2"]
+[ext_resource type="Texture2D" uid="uid://db3a2ktuiy20h" path="res://assets/Buttons and Boxes/Arrow/Arrow-11.png" id="12_swqau"]
+[ext_resource type="Texture2D" uid="uid://7ksjrcbgs7vv" path="res://assets/Buttons and Boxes/Arrow/Arrow-12.png" id="13_6tydu"]
+[ext_resource type="Texture2D" uid="uid://cocd4v0mtni1e" path="res://assets/Buttons and Boxes/Arrow/Arrow-13.png" id="14_e6w6n"]
+[ext_resource type="Script" path="res://scripts/Arrow.cs" id="15_da7ni"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fwr7w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pt3a5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_p6504")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_08wui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ogmlb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lxd7h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vdu3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g50pn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_mg0k2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4h6ir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_1o4iy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_kqyi2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_swqau")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_6tydu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_e6w6n")
+}],
+"loop": true,
+"name": &"down",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pt3a5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_p6504")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_08wui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ogmlb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lxd7h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vdu3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g50pn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_mg0k2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_4h6ir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_1o4iy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_kqyi2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_swqau")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_6tydu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_e6w6n")
+}],
+"loop": true,
+"name": &"up",
+"speed": 15.0
+}]
+
+[node name="Arrow" type="AnimatedSprite2D"]
+scale = Vector2(-1, -1)
+sprite_frames = SubResource("SpriteFrames_fwr7w")
+animation = &"down"
+frame_progress = 0.600657
+script = ExtResource("15_da7ni")

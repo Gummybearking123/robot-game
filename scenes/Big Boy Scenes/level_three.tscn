@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://br20vqdmmpy3n"]
+[gd_scene load_steps=16 format=3 uid="uid://br20vqdmmpy3n"]
 
 [ext_resource type="Script" path="res://scripts/LevelThree.cs" id="1_qxx6t"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_rwmw4"]
@@ -9,8 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://b4lyvv86wdb7n" path="res://scenes/canvas_layer.tscn" id="7_ag0pv"]
 [ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="8_o18ag"]
 [ext_resource type="PackedScene" uid="uid://dxf2ta00bhsh5" path="res://scenes/bot_barria.tscn" id="9_76dbl"]
+[ext_resource type="Script" path="res://scripts/BotBarria1.cs" id="10_pnpe1"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xq1uj"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8hxkd"]
 texture = ExtResource("2_ymmjb")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -279,9 +280,9 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_nuaoo"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_xq1uj")
+sources/0 = SubResource("TileSetAtlasSource_8hxkd")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6tiko"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gsfd0"]
 texture = ExtResource("3_but0t")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -360,16 +361,17 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_pxtl4"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_6tiko")
+sources/0 = SubResource("TileSetAtlasSource_gsfd0")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bi5ct"]
 
-[node name="LevelThree" type="Node2D" node_paths=PackedStringArray("code", "player", "qwerty", "boolA")]
+[node name="LevelThree" type="Node2D" node_paths=PackedStringArray("code", "player", "qwerty", "boolA", "barria1")]
 script = ExtResource("1_qxx6t")
 code = NodePath("CodeUI")
 player = NodePath("PLAY-R")
 qwerty = NodePath("QWERTY")
 boolA = NodePath("BoolBotA")
+barria1 = NodePath("BotBarria1")
 
 [node name="PLAY-R" parent="." instance=ExtResource("1_rwmw4")]
 z_index = 5
@@ -413,7 +415,8 @@ position = Vector2(488, -64)
 [node name="QWERTY" parent="." instance=ExtResource("8_o18ag")]
 position = Vector2(464, 96)
 
-[node name="BotBarria" parent="." instance=ExtResource("9_76dbl")]
+[node name="BotBarria1" parent="." instance=ExtResource("9_76dbl")]
 position = Vector2(568, 80)
+script = ExtResource("10_pnpe1")
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

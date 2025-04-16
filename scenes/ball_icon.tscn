@@ -90,6 +90,5 @@ animations = [{
 script = ExtResource("1_1qbg1")
 
 [node name="Sprites" type="AnimatedSprite2D" parent="."]
-texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_u5460")
 animation = &"purple"

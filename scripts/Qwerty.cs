@@ -27,8 +27,35 @@ public partial class Qwerty : Node2D
 		qwertyText.ContinueTutorial();
 	}
 
+	public void ListTutorial()
+	{
+		qwertyText.Visible = true;
+		qwertyText.ListBotIntro();
+	}
+	public void ListContinue()
+	{
+		qwertyText.ListBotCont();
+	}
+	public void ListFill()
+	{
+		qwertyText.ListBotFill();
+	}
+
+	public void ListEnd()
+	{
+		qwertyText.ListBotEnd();
+	}
+	public void ListFull()
+	{
+		qwertyText.ListBotFull();
+	}
 	public void BoolTutorial(){
 		qwertyText.Visible = true;
 		qwertyText.BoolLessonStart();
+	}
+
+	public void BoolTutorialCont()
+	{
+		qwertyText.MoreBoolLessons();
 	}
 }

@@ -1,11 +1,11 @@
 using System.Reflection.PortableExecutable;
 using Godot;
 using System;
-using System.Threading.Tasks;
+using System.Threading.Tasks; // NEEDED FOR TASKS
 using System.Collections;
 using System.Collections.Generic; //NEEDED FOR LISTS AND STUFF
 using System.IO;
-using System.Threading.Tasks.Dataflow;
+using System.Threading.Tasks.Dataflow; //NEEDED FOR ASYNC STUFF
 using System.Text.RegularExpressions;
 using System.Threading; // Add this line
 public partial class LevelOne : Node2D
@@ -151,7 +151,7 @@ public partial class LevelOne : Node2D
 		// Do other stuff after the file content changes
 		GD.Print("Doing other stuff...");
 		qwerty.ContTutorial();
-	// ... your other code here ...
+	// .....
 
 	}
 

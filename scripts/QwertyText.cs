@@ -22,6 +22,7 @@ public partial class QwertyText : Node2D
 	public string tutorialScript = "res://scripts/TutorialScript.txt"; // saves the script of the player's input as a string
 	[Signal]
 	public delegate void AwaitCommandsEventHandler(string text); // this signal is used for idk tbh
+	private Dictionary<string, Action<string>> sceneHandler;
 	public override void _Ready()
 	{
 		texty = GetNode<RichTextLabel>("Text");
@@ -33,6 +34,23 @@ public partial class QwertyText : Node2D
 		{
 			GD.Print("Signal AwaitCommandsEventHandler does not exist!");
 		}
+		//This dictionary handles every cutscene end and start scenario
+
+		sceneHandler = new Dictionary<string, Action<string>>
+		{
+			// the first string refers to the 'scene' value
+			// the second string at the end refers to the message it sends to the level
+			{"tutorial", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "print")},
+            {"conttutorial", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "move")},
+            {"boolstart", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "boolstart")},
+            {"boolcont", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "boolcont")},
+            {"listintro", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listintro")},
+			{"listcont", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listcont")},
+			{"listfill", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listfill")},
+			{"listfull", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listfull")},
+			{"listend", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listend")},
+
+		};
 
 	}
 
@@ -109,6 +127,74 @@ public partial class QwertyText : Node2D
 		DisplayDaNextChunk();
 	}
 
+	public void ListBotIntro()
+	{
+		scene = "listintro";
+		currentChunkIndex = 0;
+		GD.Print("Starting new text for boolean lesson");
+		texty.Text = "";
+
+		
+		tutorialText = @"Welcome to the List tutorial. Here we will explain what lists and tuples are and how to use them.";
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("listbotintro");
+		DisplayDaNextChunk();
+
+	}
+
+	public void ListBotCont()
+	{
+		scene = "listcont";
+		currentChunkIndex = 0;
+		GD.Print("starting list continue");
+		texty.Text = "";
+		tutorialText = @"This robot is called a 'ListBot'. They can display the contents of a list so that you can better understand how they work.
+		This version of the ListBot contains strings; more specifically colours. Try adding a colour to the list.
+		To do this, you would need to type listbot then a dot and in brackets the colour you want.";
+
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("listbotintro");
+		DisplayDaNextChunk();
+	}
+
+	public void ListBotFill()
+	{
+		scene = "listfill";
+		currentChunkIndex = 0;
+		GD.Print("Time to fill the list"); texty.Text = "";
+		tutorialText = @"Amazing! Now, continue adding colours to the list.";
+
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("listbotintro");
+		DisplayDaNextChunk();
+	}
+
+	public void ListBotFull()
+	{
+		scene = "listfull";
+		currentChunkIndex = 0;
+		GD.Print("List now full"); texty.Text = "";
+		tutorialText = @"Normally there is no limit to lists and the programmer is able to add as many strings as they like!
+		For the purposes of this lesson the capacity of the ListBots have been set to 5! 
+		In order to add more colours to the list you must first remove some of the existing colours!
+		Try removing a colour by typing listbot.remove(colour)!";
+
+		dialogueChunks = SplitTextIntoSlightlySmallerChunks(tutorialText);
+		GD.Print("listbotintro");
+		DisplayDaNextChunk();
+	}
+
+	public void ListBotEnd(){
+		scene = "listend";
+		GD.Print("Moving on with level"); texty.Text = "";
+		texty.Text = "";
+		tutorialText = @" Excellent, you really catch on quickly!
+		You seem to understand the basics of how to interact with lists so I will let you continue on your own for now."; 
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("Ending the basic tutorial section now!"); 
+		DisplayDaNextChunk();
+	}
+
 	public void BoolLessonStart()
 	{
 		scene = "boolstart";
@@ -120,9 +206,26 @@ public partial class QwertyText : Node2D
 		tutorialText = @"This tutorial will be centered around booleans. A boolean is a data type with only two possible values.
 		These are read by computers as 1s and 0s. Though you humans will typically refer to the two options as true or false.
 		Above me, you should notice an insect shaped robot. This is known as boolbot. They are little creatures that light up or dim down whether or not its value is true or false. 
-		Try seeing if you are able to change its value. Remember that you can see find the name of entity in the game by hovering the mouse cursor over them.";
+		Try seeing if you are able to change its value. Remember that you can see find the name of entity in the game by hovering the mouse cursor over them.
+		Set 'bool A' to true";
 		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
 		GD.Print("CONT TUTORIAL DIALOGUE CHUNKS!!!!!!");
+		DisplayDaNextChunk();
+
+	}
+
+	public void MoreBoolLessons()
+	{
+		scene = "boolcont";
+		currentChunkIndex = 0;
+		GD.Print("Continue the text for boolean lesson");
+		texty.Text = "";
+
+		
+		tutorialText = @"Very Good! These boolbots are linked to laser barriers. You will need to correctly change the values of booleans to progress.
+		By the end of this level you should have a pretty good understanding of booleans and how to use them.";
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("MORE TUTORIAL DIALOGUE CHUNKS!!!!!!");
 		DisplayDaNextChunk();
 
 	}
@@ -131,6 +234,20 @@ public partial class QwertyText : Node2D
 		List<string> chunks = new List<string>(); // creates a new instance of a list to store stuff
 		// splits up the text file into different chunks when it sees the displayed characters below
 		string[] sentences = texo.Split(new char[] {'.','?','!','*'}, System.StringSplitOptions.RemoveEmptyEntries);
+		GD.Print("Split Text works!");
+		foreach (string sentence in sentences)
+		{
+			chunks.Add(sentence.Trim()); //Goodbye Whitespace
+		}
+		GD.Print("returning chunks!");
+		return chunks;
+	}
+
+	// A version of split into little chunks that allows fullstops and stuff
+	private List<string> SplitTextIntoSlightlySmallerChunks(string texo){
+		List<string> chunks = new List<string>(); // creates a new instance of a list to store stuff
+		// splits up the text file into different chunks when it sees the displayed characters below
+		string[] sentences = texo.Split(new char[] {'?','!','*'}, System.StringSplitOptions.RemoveEmptyEntries);
 		GD.Print("Split Text works!");
 		foreach (string sentence in sentences)
 		{
@@ -151,25 +268,27 @@ public partial class QwertyText : Node2D
 		}
 		else{
 			GD.Print("Dialogue finished");
-			if(scene == "tutorial"){
-				EmitSignal(nameof(AwaitCommandsEventHandler), "print");
+			if(sceneHandler.TryGetValue(scene, out var action))
+			{
+				action(scene);
+				currentChunkIndex = 0;
 			}
-			else if(scene == "conttutorial"){
-				EmitSignal(nameof(AwaitCommandsEventHandler), "move");
-			}
-			else if(scene == "boolstart"){
-				EmitSignal(nameof(AwaitCommandsEventHandler), "boolone");
+			else{
+				GD.Print("AWW HELL NAW!!!");
 			}
 		}
 
 	}
 
+
+    //The code that creates the scrolling text effect. It is because every indiviual char in the text string is added on at a time
+	// with a timer of 0.5 frames via a for loop
 	public async Task Read(string text)
 	{
 		texty.Text = "";
 		float appeartime = 0.5f;	// time it takes for each char to appear
 		float speed = appeartime / (float)(text.Length - 1);
-		foreach(char c in text){
+		foreach(char c in text){ // the forloop in question
 			texty.Text += c;
 			await ToSignal(GetTree().CreateTimer(speed), Timer.SignalName.Timeout);
 		}

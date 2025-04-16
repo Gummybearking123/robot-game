@@ -211,7 +211,7 @@ public partial class play_r : CharacterBody2D
 					string valueadded = addmatch.Groups[2].Value.Trim('"'); //removes potential quotes
 					if(variables.ContainsKey(listname) && variables[listname] is List<string> list) // checks if this is an actual list
 					{
-						if(list.Count <= 5){ // makes sure list isn't at capacity
+						if(list.Count < 5){ // makes sure list isn't at capacity
 							if(allowedColors.Contains(valueadded)){
 								list.Add(valueadded);
 								GD.Print($"Added the value {valueadded} to {listname}");
@@ -255,12 +255,12 @@ public partial class play_r : CharacterBody2D
 						}
 						else{
 							GD.Print($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
-							ErrorMessage($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
+							ErrorMessage($"NO VALUE NAMED {valuename} IN {nameoflist}!!!!!!!");
 						}
 					}
 					else{
 						GD.Print("ERRORR!!!! WE CAN'T FIND THE LIST!!!!");
-						ErrorMessage("ERRORR!!!! WE CAN'T FIND THE LIST!!!!");
+						ErrorMessage("ERRORR!! WE CAN'T FIND THE LIST!!!!");
 					}
 				}
 
