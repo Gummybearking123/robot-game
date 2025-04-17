@@ -10,6 +10,7 @@ res://scenes/list_bot.tscn
 res://scenes/arrow.tscn
 res://scenes/ball_icon.tscn
 res://scenes/Big Boy Scenes/level_selection.tscn
+res://scenes/playr_text.tscn
 res://addons/dialogue_manager/example_balloon/ExampleBalloon.cs
 res://scripts/Playground.cs
 res://scripts/DialogueBox.cs
@@ -36,4 +37,3 @@ res://scripts/BotBarria1.cs
 res://scripts/BotBarria.cs
 res://scripts/BoolBotA.cs
 res://scripts/Playcoin.cs
-res://scenes/playr_text.tscn

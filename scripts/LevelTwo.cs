@@ -20,6 +20,8 @@ public partial class LevelTwo : Node2D
 	[Export] 	ListBot listbot;
 	[Export]	Arrow arrowhead;
 	private bool FirstTime = true;
+
+	private Dictionary<string, ListBot> ListBots = new Dictionary<string, ListBot>();
 	private Dictionary<string, Action<string>> sceneHandler;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -34,7 +36,9 @@ public partial class LevelTwo : Node2D
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.ListBotAddBallEventHandler), new Callable(this, nameof(ListBotAdder)));
 		player.Connect(nameof(play_r.ListBotRemoveBallEventHandler), new Callable(this, nameof(ListBotRemover)));
+		player.Connect(nameof(play_r.ListBotUpdateBallEventHandler), new Callable(this, nameof(ListBotUpdater)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
+		ListBots.Add("listbot", listbot);
 		player.SetVariable("listbot", listbot.listeroonie); // adds this listbot to the player's dictionary
 		if(FirstTime)
 		{
@@ -63,6 +67,14 @@ public partial class LevelTwo : Node2D
 			listbot.PrintList();
 			listbot.RemoveBall(value);
 		}
+	}
+
+	public void ListBotUpdater(string name, int index, string value)
+	{
+		if(ListBots.ContainsKey(name) && ListBots[name] is ListBot listo){
+			listo.UpdateBallz(index, value);
+		}
+
 	}
 
 	public void CanPlayerCode(bool canthey)
@@ -146,10 +158,11 @@ public partial class LevelTwo : Node2D
 	}
 	public async Task WaitListFull(){
 		while(true){
-			if(listbot.listeroonie.Count == 4)
+			if(listbot.listeroonie.Count < 5)
 			{
 				GD.Print("PLAY-R removed a colour");
 				break;
+				
 			}
 			await Task.Delay(100); // Every 100 milliseconds
 		}

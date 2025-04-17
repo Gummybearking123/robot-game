@@ -42,6 +42,7 @@ public partial class ListBot : AnimatableBody2D
 		}
 		output += "]";
 		GD.Print(output);
+		container.PrintyDaListy();
 		
 	}
 
@@ -57,6 +58,10 @@ public partial class ListBot : AnimatableBody2D
 		container.Colourz = colour; //Adds the colour to the container
 		container.DespawnBall(); // creates the ball in the first place
 		container.Colourz = null;
+	}
+
+	public void UpdateBallz(int index, string value){
+		container.UpdateBallColours(index, value);
 	}
 
 	private void OnMouseEntered(){

@@ -9,6 +9,8 @@ public partial class ListBotContainer : CharacterBody2D
 	private float spacing = 30f; // Adjust this value to control spacing between balls
 	public string Colourz;
 	private const int capacity = 5;
+
+	public List<string> copylist = new List<string>();
 	private List<BallIcon> ballList = new();
 	[Export] public PackedScene BallScene;
 	// Called when the node enters the scene tree for the first time.
@@ -39,6 +41,20 @@ public partial class ListBotContainer : CharacterBody2D
 		ballCount++; // Increase count for next spawn
 	}
 
+	public void PrintyDaListy()
+	{
+		string output = "[ ";
+		for (int i = 0; i < ballList.Count; i++){
+			output += ballList[i];
+			if (i < ballList.Count - 1)
+			{
+				output += ", ";
+			}
+		}
+		output += "]";
+		GD.Print(output);
+	}
+
 	public void DespawnBall(){
 		for (int i = ballList.Count - 1; i >= 0; i--){ // Makes sure to remove the most recent ball
 			//checks to see if the ball in target position has the colour its looking for
@@ -54,6 +70,12 @@ public partial class ListBotContainer : CharacterBody2D
 			}
 		}
 		GD.Print("Errm, What the Sigma?!!?!");
+	}
+
+	public void UpdateBallColours(int index, string colour)
+	{
+		BallIcon updatedball = ballList[index];
+		updatedball.Colouring(colour);
 	}
 
 	private void UpdateBallPositions(){

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://3l5wc1m78pbc"]
+[gd_scene load_steps=26 format=3 uid="uid://3l5wc1m78pbc"]
 
 [ext_resource type="Script" path="res://scripts/play_r.cs" id="1_iokxu"]
 [ext_resource type="Texture2D" uid="uid://dt31d1oa74amw" path="res://assets/PLAY-R Sprites/PLAY-R Idle/PLAY-R Idle00.png" id="2_1si41"]
@@ -18,6 +18,11 @@
 [ext_resource type="Texture2D" uid="uid://cmteu15533a23" path="res://assets/PLAY-R Sprites/Jump/PLAY-R Jump-2.png" id="14_70fq2"]
 [ext_resource type="Texture2D" uid="uid://j0q5doj6jvp2" path="res://assets/PLAY-R Sprites/Jump/PLAY-R Jump-3.png" id="15_eat2d"]
 [ext_resource type="Texture2D" uid="uid://cmm47qfunggk1" path="res://assets/PLAY-R Sprites/Jump/PLAY-R Jump-4.png" id="16_ucefu"]
+[ext_resource type="Texture2D" uid="uid://wp0otbar5m2f" path="res://assets/PLAY-R Sprites/Walk/PLAY-R Walk-0.png" id="17_4xiew"]
+[ext_resource type="Texture2D" uid="uid://b5fq3ciwd5dv5" path="res://assets/PLAY-R Sprites/Walk/PLAY-R Walk-1.png" id="18_qf2xf"]
+[ext_resource type="Texture2D" uid="uid://bm7e7jwoh68ci" path="res://assets/PLAY-R Sprites/Walk/PLAY-R Walk-2.png" id="19_72mbw"]
+[ext_resource type="Texture2D" uid="uid://kka78a1p44d2" path="res://assets/PLAY-R Sprites/Walk/PLAY-R Walk-3.png" id="20_jls3e"]
+[ext_resource type="Texture2D" uid="uid://cr8q2h5tnwo8w" path="res://assets/PLAY-R Sprites/Walk/PLAY-R Walk-4.png" id="21_kqgc0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_kvosy"]
 animations = [{
@@ -72,23 +77,46 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("16_ucefu")
 }],
-"loop": true,
+"loop": false,
 "name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_4xiew")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_qf2xf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_72mbw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_jls3e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_kqgc0")
+}],
+"loop": true,
+"name": &"walk",
 "speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o68qg"]
 size = Vector2(30, 66.6667)
 
-[node name="PLAY-R" type="CharacterBody2D"]
+[node name="PLAY-R" type="CharacterBody2D" node_paths=PackedStringArray("animations")]
 collision_layer = 2
 script = ExtResource("1_iokxu")
+animations = NodePath("Animations")
 
 [node name="Animations" type="AnimatedSprite2D" parent="."]
 position = Vector2(3, -42)
 sprite_frames = SubResource("SpriteFrames_kvosy")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
+frame = 4
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(2, -29)

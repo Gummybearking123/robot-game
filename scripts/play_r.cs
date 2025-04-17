@@ -1,3 +1,6 @@
+using System.Reflection;
+using System.Runtime.Intrinsics.X86;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Threading;
 using System.Data;
 using System;
@@ -15,7 +18,8 @@ public partial class play_r : CharacterBody2D
 	bool isCrouching = false;
 
 
-
+	[Export]
+	private AnimatedSprite2D animations;
 	string[] allowedColors = { "red", "blue", "green", "yellow", "purple", "pink", "orange", "white", "black"};
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -400.0f;
@@ -47,6 +51,8 @@ public partial class play_r : CharacterBody2D
 	[Signal]
 	public delegate void ListBotAddBallEventHandler(string name, string colour);
 	[Signal]
+	public delegate void ListBotUpdateBallEventHandler(string name, int index, string colour);
+	[Signal]
 	public delegate void ListBotRemoveBallEventHandler(string name, string colour);
 	[Signal]
 	public delegate void BoolChangeEventHandler(string letter, bool newbool);
@@ -62,25 +68,17 @@ public partial class play_r : CharacterBody2D
 		dialogue.Visible = false;
 		failure.Visible = false;
 		AddUserSignal(nameof(BoolChangeEventHandler));
+		AddUserSignal(nameof(ErrorEventHandler));
+		AddUserSignal(nameof(VariableUpdatedEventHandler));
+		AddUserSignal(nameof(ListBotAddBallEventHandler));
+		AddUserSignal(nameof(ListBotUpdateBallEventHandler));
 		if (!HasSignal(nameof(SpeechEventHandler)))
 		{
 			AddUserSignal(nameof(SpeechEventHandler)); 
 		}
-		if (!HasSignal(nameof(ErrorEventHandler)))
-		{
-			AddUserSignal(nameof(ErrorEventHandler)); 
-		}
-		if (!HasSignal(nameof(VariableUpdatedEventHandler)))
-		{
-			AddUserSignal(nameof(VariableUpdatedEventHandler));
-		}
 		if (!HasSignal(nameof(ListBotEventHandler)))
 		{
 			AddUserSignal(nameof(ListBotEventHandler));
-		}
-		if (!HasSignal(nameof(ListBotAddBallEventHandler)))
-		{
-			AddUserSignal(nameof(ListBotAddBallEventHandler));
 		}
 		if (!HasSignal(nameof(ListBotRemoveBallEventHandler)))
 		{
@@ -108,36 +106,57 @@ public partial class play_r : CharacterBody2D
 		else
 		{
 			_coyoteTimer = CoyoteTime; // Reset coyote time when on the floor
+			// Play "idle" when landing and not moving horizontally
+			if (Mathf.Abs(velocity.X) < Mathf.Epsilon && CanMove && CanDoAnything)
+			{
+				animations.Play("idle");
+			}
 		}
 
 		// Handle jump with coyote time
 		if (Input.IsActionJustPressed("ui_accept") && _coyoteTimer > 0 && CanMove && CanDoAnything)
 		{
+			animations.Play("jump");
 			velocity.Y = JumpVelocity;
 			_coyoteTimer = 0; // Disable coyote time after jump
 		}
 
-		// Handle movement
-		// Handle horizontal movement only if CanMove is true
+		// Handle movement and sprite flipping
 		if (CanMove && CanDoAnything)
 		{
 			float direction = Input.GetAxis("ui_left", "ui_right");
+
+
 			if (direction != 0)
 			{
+				// Play "walk" animation whenever there's intended horizontal movement
+				animations.Play("walk");
+				animations.FlipH = direction < 0; // Set flip based on direction
 				velocity.X = direction * Speed;
 			}
-			else
+			else // Not moving horizontally
 			{
-				velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
+				if(Input.IsActionJustPressed("ui_left") || Input.IsActionJustPressed("ui_right") && direction == 0){
+					animations.Play("walk");
+				}
+				else{
+					velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
+					if (IsOnFloor())
+					{
+						animations.Play("idle");
+					}
+				}
+
 			}
+		}
+		else if (IsOnFloor()) // Play "idle" if not allowed to move and on the ground
+		{
+			animations.Play("idle");
 		}
 
 		Velocity = velocity;
 		MoveAndSlide();
-
-
 	}
-
 	// WARNING: EVERY LINE OF CODE BELOW IS ALL ABOUT THE ROBOT'S ABILITY TO HAVE ITS CODE EDITED FROM WITHIN THE GAME!!!!!!! 
 	// TURN BACK NOW!!!!!
 
@@ -165,6 +184,12 @@ public partial class play_r : CharacterBody2D
 
 		GD.Print("PLAY-R File Contents: " + blueprint);
 		ProcessTextContent(blueprint); // runs a new method that reads the text file to identify relevant syntax
+	}
+
+	public static bool TryMatch(string input, string pattern, out Match match)
+	{
+		match = Regex.Match(input, pattern);
+		return match.Success;
 	}
 
 
@@ -205,6 +230,73 @@ public partial class play_r : CharacterBody2D
 				}
 
 			}
+			//Code in case the user wants to set a variable in the list at a certain index to something else
+			else if(Regex.IsMatch(trimmedLine, @"(\w+)\[(\d+)\]\s*=\s*(.+)")){
+				Match indexmatch = Regex.Match(trimmedLine, @"(\w+)\[(\d+)\]\s*=\s*(.+)", RegexOptions.IgnoreCase);
+				if(indexmatch.Success)
+				{
+					string listname  = indexmatch.Groups[1].Value;
+					// The number of the index of the list
+					string indexnumber = indexmatch.Groups[2].Value;
+					// The new value they want to add to the list
+					string newvalue = indexmatch.Groups[3].Value;
+					//checks if variables list contains the entered listname and if the entered exists but is actually a list
+					if(variables.ContainsKey(listname) && variables[listname] is List<string> list)
+					{
+						//checks if indexnumber is a really number and if it isn't negative, nor bigger than the list itself
+						if (int.TryParse(indexnumber, out int index) && index >= 0 && index < list.Count)
+						{
+							//checks if the new value is actually valid
+							if(allowedColors.Contains(newvalue)){
+								list[index] = newvalue;
+								Speak($"Updated List");
+								EmitSignal(nameof(ListBotUpdateBallEventHandler), listname, index, newvalue);
+							}else if(TryMatch(newvalue, @"(\w+)\[(\d+)\]", out Match theresult)){
+								string newlistname = theresult.Groups[1].Value;
+								string newindexnumber = theresult.Groups[2].Value;
+								if(variables.ContainsKey(newlistname) && variables[newlistname] is List<string> listtwo){
+									//rest of code
+									if(int.TryParse(newindexnumber, out int number) && number >= 0 && number < listtwo.Count){
+										if(allowedColors.Contains(listtwo[number])){
+											newvalue = listtwo[number];
+											GD.Print($"And the new value is {newvalue}");
+											list[index] = newvalue;
+											Speak($"NEW VALUE IS {newvalue}");
+											EmitSignal(nameof(ListBotUpdateBallEventHandler), listname, index, newvalue);
+
+										}
+										else{
+											ErrorMessage($"{newvalue} is not a valid colour.");
+										}
+									}
+									else{
+										ErrorMessage($"'number' {newindexnumber} is not a valid index for {listtwo}.");
+
+									}
+
+								}
+								else{
+
+									ErrorMessage($"list {newlistname} does not exist.");
+								}
+							}
+							else
+							{
+								ErrorMessage($"{newvalue} is not a valid colour.");
+							}
+	
+
+						}else{
+							ErrorMessage($"'number' {indexnumber} is not a valid index for {list}.");
+						}
+						
+
+					}else{
+						ErrorMessage($"list {listname} does not exist.");
+					}
+				}
+
+			}
 			// Did the user say that they wanted to add sumthin????? Is this a list???
 			else if (Regex.IsMatch(trimmedLine, @"(\w+)\.add\((.+)\)")) 
 			{
@@ -222,19 +314,16 @@ public partial class play_r : CharacterBody2D
 								EmitSignal(nameof(ListBotAddBallEventHandler), listname, valueadded);
 							}
 							else{
-								GD.Print("That is not a colour");
 								ErrorMessage("INVALID COLOUR!!!");
 							}	
 						}
 						else{
-							GD.Print("There ain't enough space broski"); //
 							ErrorMessage("NOT ENOUGH SPACE!!!!");
 						}
 						
 						
 					}
 					else{
-						GD.Print("ERROR!! FIND THIS LIST!!!!");
 						ErrorMessage("Invalid List Detected!!!!");
 					}
 				}

@@ -1,2 +1,1 @@
-print("Do as I say")
-print("Do as I say")
+listbot[2] = listbot[1] 
