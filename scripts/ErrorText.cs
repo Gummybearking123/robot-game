@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 public partial class ErrorText : Node2D
 {
-	private RichTextLabel dialogue;
+	public RichTextLabel dialogue;
 	private AnimatedSprite2D sprite;
 	string fulltext;
 	// Called when the node enters the scene tree for the first time.

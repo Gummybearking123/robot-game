@@ -1,17 +1,50 @@
-[gd_scene load_steps=11 format=3 uid="uid://3vpj8ejmk5p5"]
+[gd_scene load_steps=18 format=3 uid="uid://3vpj8ejmk5p5"]
 
 [ext_resource type="Script" path="res://scripts/PlayrText.cs" id="1_xta1t"]
 [ext_resource type="Texture2D" uid="uid://cboq3y3l2qse" path="res://assets/Buttons and Boxes/PLAY-R TextBox.png" id="2_r6420"]
+[ext_resource type="Texture2D" uid="uid://bw618b1ikwe2x" path="res://assets/Buttons and Boxes/Big Text Box/Big Text Box-0.png" id="2_sds2e"]
 [ext_resource type="Texture2D" uid="uid://cp5e42yfik5ry" path="res://assets/Buttons and Boxes/PLAY-R TextBox1.png" id="3_6n8om"]
+[ext_resource type="Texture2D" uid="uid://btqfo5jqgq6et" path="res://assets/Buttons and Boxes/Big Text Box/Big Text Box-1.png" id="3_o1104"]
+[ext_resource type="Texture2D" uid="uid://cffmih8vbcq12" path="res://assets/Buttons and Boxes/Big Text Box/Big Text Box-2.png" id="4_lmd6o"]
 [ext_resource type="Texture2D" uid="uid://bfup0dn616qs4" path="res://assets/Buttons and Boxes/PLAY-R TextBox2.png" id="4_qwria"]
 [ext_resource type="Texture2D" uid="uid://djlp8k71hbd8y" path="res://assets/Buttons and Boxes/PLAY-R TextBox3.png" id="5_5xai8"]
+[ext_resource type="Texture2D" uid="uid://c48yh712q0p7j" path="res://assets/Buttons and Boxes/Big Text Box/Big Text Box-3.png" id="5_u73ri"]
+[ext_resource type="Texture2D" uid="uid://ci62c52dbaquv" path="res://assets/Buttons and Boxes/Big Text Box/Big Text Box-4.png" id="6_gu0lu"]
 [ext_resource type="Texture2D" uid="uid://bjn0x5yhyor15" path="res://assets/Buttons and Boxes/PLAY-R TextBox4.png" id="6_jrsf5"]
+[ext_resource type="Texture2D" uid="uid://dtadoahaoqt88" path="res://assets/Buttons and Boxes/Big Text Box/Big Text Box-5.png" id="7_rd8eo"]
 [ext_resource type="Texture2D" uid="uid://5w4ikpqjgn8y" path="res://assets/Buttons and Boxes/PLAY-R TextBox5.png" id="7_yrlbp"]
 [ext_resource type="Texture2D" uid="uid://bqwdti37ck0at" path="res://assets/Buttons and Boxes/PLAY-R TextBox6.png" id="8_5y657"]
+[ext_resource type="Texture2D" uid="uid://dyhnwduo518h" path="res://assets/Buttons and Boxes/Big Text Box/Big Text Box-6.png" id="8_aqkkv"]
 [ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="9_wsoje"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nvt1m"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sds2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_o1104")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_lmd6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_u73ri")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gu0lu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rd8eo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_aqkkv")
+}],
+"loop": true,
+"name": &"big text",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_r6420")
@@ -46,8 +79,7 @@ script = ExtResource("1_xta1t")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_nvt1m")
 autoplay = "default"
-frame = 2
-frame_progress = 0.752776
+frame_progress = 0.665523
 
 [node name="Dialogue" type="RichTextLabel" parent="."]
 offset_left = -96.0
@@ -56,4 +88,17 @@ offset_right = 80.0
 offset_bottom = 32.0
 theme_override_fonts/normal_font = ExtResource("9_wsoje")
 text = "Hello World"
+metadata/_edit_use_anchors_ = true
+
+[node name="BigDialogue" type="RichTextLabel" parent="."]
+visible = false
+offset_left = -88.0
+offset_top = -80.0
+offset_right = 88.0
+offset_bottom = 32.0
+theme_override_fonts/normal_font = ExtResource("9_wsoje")
+text = "Hello World
+
+
+"
 metadata/_edit_use_anchors_ = true

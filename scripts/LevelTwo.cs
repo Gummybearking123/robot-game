@@ -161,13 +161,12 @@ public partial class LevelTwo : Node2D
 	
 	public void SpeechReceived(string text){
 		GD.Print("Received Speech!!");
-		dialogue.MakeText(text);
 
 	}
 
 	public void ErrorReceived(string text){
 		GD.Print("Received Error!!");
-		failure.MakeText(text);
+		dialogue.Visible = false;
 
 	}
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

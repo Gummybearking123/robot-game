@@ -19,6 +19,7 @@ public partial class LevelThree : Node2D
 	[Export]	Qwerty qwerty;
 	[Export]	QwertyText qwertext;
 	[Export]	BoolBotA boolA;
+	[Export]	Arrow awwow;
 
 	[Export] BotBarria barria1;
 	private bool FirstTime = true;
@@ -115,13 +116,12 @@ public partial class LevelThree : Node2D
 		
 	public void SpeechReceived(string text){
 		GD.Print("Received Speech!!");
-		dialogue.MakeText(text);
 
 	}
 
 	public void ErrorReceived(string text){
 		GD.Print("Received Error!!");
-		failure.MakeText(text);
+		dialogue.Visible = false;
 
 	}
 

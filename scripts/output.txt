@@ -1,1 +1,2 @@
-listbot.remove(yellow)
+print("Do as I say")
+print("Do as I say")

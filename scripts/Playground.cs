@@ -61,13 +61,11 @@ public partial class Playground : Node2D
 
 	public void SpeechReceived(string text){
 		GD.Print("Received Speech!!");
-		dialogue.MakeText(text);
 
 	}
 
 	public void ErrorReceived(string text){
 		GD.Print("Received Error!!");
-		failure.MakeText(text);
 
 	}
  

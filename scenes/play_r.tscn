@@ -100,8 +100,8 @@ wait_time = 0.15
 one_shot = true
 
 [node name="PlayrText" parent="." instance=ExtResource("12_ydp7x")]
-visible = false
 position = Vector2(113, -107)
 
 [node name="ErrorText" parent="." instance=ExtResource("13_t2i2f")]
+visible = false
 position = Vector2(36, -137)

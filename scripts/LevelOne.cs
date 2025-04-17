@@ -13,6 +13,8 @@ public partial class LevelOne : Node2D
 		CodeUI code;
 		play_r player;
 		PlayrText dialogue;
+
+		ErrorText failure;
 		Qwerty qwerty;
 		QwertyText qwertext;
 		movingplat plat;
@@ -29,6 +31,7 @@ public partial class LevelOne : Node2D
 		code = GetNode<CodeUI>("CodeUI"); //defines canvaslayer
 		player = GetNode<play_r>("PLAY-R"); //defines player
 		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); //defines PlayrText
+		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); //defines PlayrText
 		qwerty = GetNode<Qwerty>("QWERTY");
 		qwertext = GetNode<QwertyText>("QWERTY/QwertyText");
 		plat = GetNode<movingplat>("movingplat");
@@ -41,6 +44,7 @@ public partial class LevelOne : Node2D
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
+		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.VariableUpdatedEventHandler), new Callable(this, nameof(VariableChanged)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		/* Check and see if this is the first time this level has been loaded
@@ -83,11 +87,18 @@ public partial class LevelOne : Node2D
 
 	}
 
+	//displays the text the player entered
 	public void SpeechReceived(string text){
 		GD.Print("Received Speech!!");
-		dialogue.MakeText(text);
 
 	}
+	//displays the error the player received
+	public void ErrorReceived(string text){
+		GD.Print("Received Error!!");
+		dialogue.Visible = false;
+
+	}
+
 
 	//checks to see if the player is able to code right now.
 	public void CanPlayerCode(bool canthey)

@@ -1,3 +1,4 @@
+using System.Threading;
 using System.Data;
 using System;
 using System.Collections;
@@ -22,7 +23,10 @@ public partial class play_r : CharacterBody2D
 	public double mathy;
 	public const float CoyoteTime = 0.15f; // 150ms of coyote time
 	public bool CanMove = true;
+
+	public bool IsAnError = false; //checks if there is an error message appearing
 	public bool CanDoAnything = true;
+	public CancellationTokenSource canceldamessage = new CancellationTokenSource();
 
 	public float DisplayDurationSeconds { get; set; } = 2.0f;
 	private Dictionary<string, object> variables = new Dictionary<string, object>();
@@ -326,7 +330,6 @@ public partial class play_r : CharacterBody2D
 					return;
 				}
 				else{
-					GD.Print("INVALID LIST DETECTED");
 					ErrorMessage("INVALID LIST DETECTED");
 					return;
 				}
@@ -389,26 +392,61 @@ public partial class play_r : CharacterBody2D
 	}
 
 	public void Speak(string text){ // takses the text it will be saying as input
+		if(IsAnError){ // Error Messages take priority over speech
+			return;
+		}
+		PurgeDialogue();
 		GD.Print($"PLAY-R SAYS: {text}"); // prints out the text parameter to Godot's console
-		EmitSignal(nameof(SpeechEventHandler), text); // sends the inputted text to the environment script, which should send this to the dialogue box script
 		dialogue.Visible = true;
-		_ = HideOverheadMessageAfterDelay();
+		EmitSignal(nameof(SpeechEventHandler), text); // sends the inputted text to the environment script, which should send this to the dialogue box script
+		dialogue.MakeText(text);
+		//If an error message is going to appear, it will take priority
+		canceldamessage.Cancel();
+		canceldamessage = new CancellationTokenSource(); //reset token
+		_ = HideOverheadMessageAfterDelay(canceldamessage.Token);
 	}
 
+	public void PurgeDialogue(){ // Clears any existing nonsense the player may be saying
+		dialogue.dialogue.Text = "";
+		dialogue.Visible = false;
+	}
 	public void ErrorMessage(string text){ // takses the text it will be saying as input
 		GD.Print($"PLAY-R ERROR: {text}"); // prints out the text parameter to Godot's console
-		EmitSignal(nameof(ErrorEventHandler), text); // sends the inputted text to the environment script, which should send this to the dialogue box script
-		failure.Visible = true;
-		_ = HideOverheadMessageAfterDelay();
+		if(!IsAnError){ // Makes sure there isn't an error message being displayed at the same time
+			IsAnError = true; // An error has occured
+			BrutallyMurderError();
+			EmitSignal(nameof(ErrorEventHandler), text); // sends the inputted text to the environment script, which should send this to the dialogue box script
+			failure.Visible = true;
+			failure.MakeText(text);
+			canceldamessage.Cancel();
+			canceldamessage = new CancellationTokenSource(); //reset token
+			_ = HideOverheadMessageAfterDelay(canceldamessage.Token);
+		}
+
 	}
 
-	private async Task HideOverheadMessageAfterDelay()
+	public void BrutallyMurderError(){ // Clears any existing errors that could have been displayed
+		failure.dialogue.Text = "";
+		failure.Visible = false;
+	}
+
+	private async Task HideOverheadMessageAfterDelay(CancellationToken token)
 	{
-		await Task.Delay((int)(DisplayDurationSeconds * 1000));
+		try{
+			await Task.Delay((int)(DisplayDurationSeconds * 1000), token);
+		}
+		catch
+		{
+			return;
+		}
 		if (dialogue != null || failure != null)
 		{
 			dialogue.Visible = false;
 			failure.Visible = false;
+			IsAnError = false;
+		}
+		else{
+			GD.Print("Error Message and speech bubble not found!!!");
 		}
 	}
 

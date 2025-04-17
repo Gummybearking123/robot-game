@@ -1,23 +1,42 @@
-[gd_scene load_steps=5 format=3 uid="uid://klx8y68nqeh3"]
+[gd_scene load_steps=11 format=3 uid="uid://klx8y68nqeh3"]
 
 [ext_resource type="Script" path="res://scripts/Qwerty.cs" id="1_32636"]
-[ext_resource type="Texture2D" uid="uid://c8wdlr512i7so" path="res://assets/QWERTY/QWERTY.png" id="2_iwdwb"]
+[ext_resource type="Texture2D" uid="uid://3rt2vt50qi0q" path="res://assets/QWERTY/QWERTY Talk/QWERTY Yapping-0.png" id="2_1q640"]
 [ext_resource type="PackedScene" uid="uid://b1v14sq48p4tr" path="res://scenes/qwerty_text.tscn" id="3_gc77t"]
+[ext_resource type="Texture2D" uid="uid://bn2jubmisf3ta" path="res://assets/QWERTY/QWERTY Talk/QWERTY Yapping-1.png" id="3_n07nh"]
+[ext_resource type="Texture2D" uid="uid://8dgertqfpihl" path="res://assets/QWERTY/QWERTY Talk/QWERTY Yapping-2.png" id="4_ijvik"]
+[ext_resource type="Texture2D" uid="uid://btkgq3bw6qrxy" path="res://assets/QWERTY/QWERTY Talk/QWERTY Yapping-3.png" id="5_bakic"]
+[ext_resource type="Texture2D" uid="uid://cm1lu4k0kpbed" path="res://assets/QWERTY/QWERTY Talk/QWERTY Yapping-4.png" id="6_igm1u"]
+[ext_resource type="Texture2D" uid="uid://ckst3b14nk4qx" path="res://assets/QWERTY/QWERTY Talk/QWERTY Yapping-5.png" id="7_053f4"]
+[ext_resource type="Texture2D" uid="uid://br0oygw0mwp0k" path="res://assets/QWERTY/QWERTY Talk/QWERTY Yapping-6.png" id="8_byatt"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vg06f"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_iwdwb")
+"texture": ExtResource("2_1q640")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n07nh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ijvik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bakic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_igm1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_053f4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_byatt")
 }],
 "loop": true,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": true,
-"name": &"new_animation",
-"speed": 5.0
+"name": &"yappin",
+"speed": 10.0
 }]
 
 [node name="QWERTY" type="Node2D"]
@@ -25,6 +44,10 @@ script = ExtResource("1_32636")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_vg06f")
+animation = &"yappin"
+autoplay = "yappin"
+frame = 4
+frame_progress = 0.913808
 
 [node name="QwertyText" parent="." instance=ExtResource("3_gc77t")]
 position = Vector2(-192, -96)

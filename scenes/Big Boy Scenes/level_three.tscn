@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://br20vqdmmpy3n"]
+[gd_scene load_steps=17 format=3 uid="uid://br20vqdmmpy3n"]
 
 [ext_resource type="Script" path="res://scripts/LevelThree.cs" id="1_qxx6t"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_rwmw4"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="8_o18ag"]
 [ext_resource type="PackedScene" uid="uid://dxf2ta00bhsh5" path="res://scenes/bot_barria.tscn" id="9_76dbl"]
 [ext_resource type="Script" path="res://scripts/BotBarria1.cs" id="10_pnpe1"]
+[ext_resource type="PackedScene" uid="uid://mx04rie8uv7q" path="res://scenes/arrow.tscn" id="11_efa0o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8hxkd"]
 texture = ExtResource("2_ymmjb")
@@ -418,5 +419,11 @@ position = Vector2(464, 96)
 [node name="BotBarria1" parent="." instance=ExtResource("9_76dbl")]
 position = Vector2(568, 80)
 script = ExtResource("10_pnpe1")
+
+[node name="Arrow" parent="." instance=ExtResource("11_efa0o")]
+position = Vector2(480, 8)
+scale = Vector2(1, 1)
+autoplay = "up"
+frame_progress = 0.0973562
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
