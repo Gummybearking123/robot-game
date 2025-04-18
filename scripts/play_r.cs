@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using System.Runtime.Intrinsics.X86;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -34,6 +35,8 @@ public partial class play_r : CharacterBody2D
 
 	public float DisplayDurationSeconds { get; set; } = 2.0f;
 	private Dictionary<string, object> variables = new Dictionary<string, object>();
+	//This is a variable that will temporarily store information like variables
+	private Dictionary<string, object> tempStorage = new Dictionary<string, object>();
 	public Vector2 OverheadOffset = new Vector2(0, -50); // Offset above the player
 
 
@@ -93,6 +96,10 @@ public partial class play_r : CharacterBody2D
 		variables[key] = value;
 	}
 
+	public void SetTempStorage(string storee, object type)
+	{
+		tempStorage[storee] = type;
+	}
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity;
@@ -191,6 +198,8 @@ public partial class play_r : CharacterBody2D
 		match = Regex.Match(input, pattern);
 		return match.Success;
 	}
+
+
 
 
 	// This big method is the reason PLAY-R is able to read your code. It uses Regex to read the text file and identify keywords and phrases.
@@ -386,24 +395,58 @@ public partial class play_r : CharacterBody2D
 					
 				}
 			}
-			else if (trimmedLine.StartsWith("print"))
+			else if (Regex.IsMatch(trimmedLine,@"(\w+)\s+(\w+)\s*=\s*(.+)"))
 			{
-				/*below Regex is used. It stands for regular expression used to match patterns in text
-				this kind of functionality is vitally important to the project as it allows the PLAY-R
-				script to easily identify keywords of this 'psuedocode esque language that will be used
-				in this project*/
+				Match newmatch = Regex.Match(trimmedLine,@"(\w+)\s+(\w+)\s*=\s*(.+)");
+				if (newmatch.Success)
+				{
+					string variabletype = newmatch.Groups[1].Value;
+					string variablename = newmatch.Groups[2].Value;
+					string variablevalue = newmatch.Groups[3].Value;
+					if(variables.ContainsKey(variablename)){
+						
+					}
+					else{
+						if(variabletype == "string"){
+							SetTempStorage(variablename, variablevalue);
+							GD.Print($"Setting variablename {variablename} to variablevalue {variablevalue}");
+						}
 
-				// Here Regex is looking for a print function that matches the description below which includes brackets and quotes
-				Match match = Regex.Match(trimmedLine,@"print\((.+?)\)");
-				if (match.Success){ // In this case, it was able to match its target within the text
-					string text = match.Groups[1].Value; //This should remove the actual text from the print function and save it as a string
-					ReviewSpeak(text); // runs the speak method
+					}
 				}
 
 			}
+			else if (trimmedLine.StartsWith("print"))
+			{
+				Match match = Regex.Match(trimmedLine, @"print\((.+?)\)");
+				if (match.Success)
+				{
+					string printcontent = match.Groups[1].Value.Trim();
+					{
+						// Otherwise, treat it as a variable name
+						if (variables.ContainsKey(printcontent))
+						{
+							object value = variables[printcontent];
+							ReviewSpeak(value.ToString());
+						}
+						else if (tempStorage.ContainsKey(printcontent))
+						{
+							object value = tempStorage[printcontent];
+							ReviewSpeak(value.ToString());
+						}
+						else
+						{
+							ErrorMessage($"Variable {printcontent} not found.");
+						}
+					}
+				}
+			}
+
 
 		}
 	}
+
+	
 
 	private void ReviewSpeak(string speak){
 		//checks to see if the list is being indexed
@@ -415,6 +458,12 @@ public partial class play_r : CharacterBody2D
 				if(variables[lista] is List<string> list){
 					int intdex = int.Parse(index);
 					string printme = list[intdex];
+					Speak(printme);
+					return;
+				}
+				else if(tempStorage[lista] is List<string> list2){
+					int intdex = int.Parse(index);
+					string printme = list2[intdex];
 					Speak(printme);
 					return;
 				}
@@ -437,6 +486,26 @@ public partial class play_r : CharacterBody2D
 
 			//Outputs the contents of the list as a string
 			if(variables[speak] is List<string> list){
+				string output = "";
+				for (int i = 0; i < list.Count; i++){
+					output += list[i];
+					if (i < list.Count - 1)
+					{
+						output += ", ";
+					}
+				}
+				varString = output;
+				GD.Print(output);
+			}
+			// outputs the value assign to the defined variable
+			Speak(varString);
+		}
+		else if(tempStorage.ContainsKey(speak)) 
+		{
+			string varString = tempStorage[speak].ToString();
+
+			//Outputs the contents of the list as a string
+			if(tempStorage[speak] is List<string> list){
 				string output = "";
 				for (int i = 0; i < list.Count; i++){
 					output += list[i];

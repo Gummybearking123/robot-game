@@ -1,1 +1,2 @@
-listbot[2] = listbot[1] 
+string test = cheese
+print(test)
