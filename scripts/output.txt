@@ -1,2 +1,4 @@
-string test = cheese
-print(test)
+string c = "c"
+repeat 5 {
+print("Hello World")
+}

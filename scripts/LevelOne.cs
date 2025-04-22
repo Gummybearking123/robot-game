@@ -125,47 +125,66 @@ public partial class LevelOne : Node2D
 			player.CanMove = true;
 		}
 	}
-	public async Task WaitPrint(){
-		string realscript = ProjectSettings.GlobalizePath(savedScript);
-		GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
-		if(!File.Exists(realscript)){
-			GD.Print("PLAY-R cannot find saved script: " + realscript);
-			return;
-		}
-		Godot.FileAccess file = Godot.FileAccess.Open(realscript,Godot.FileAccess.ModeFlags.Read); 
-		if(file == null){ // check if the script actually exists
-			GD.Print("PLAY-R FAILED TO LOAD SCRIPT"); // it doesn't exist
-			return; // return to monke
-		}
-		string textfile = file.GetAsText();
-		File.WriteAllText(realscript, "nothing"); //Simulate file write.
-		while (true)
-		{
-			if (File.Exists(realscript))
-			{
-				file = Godot.FileAccess.Open(realscript, Godot.FileAccess.ModeFlags.Read);
-				if(file != null)
-				{
-					string currentText = file.GetAsText();
-					file.Close();
+	// public async Task WaitPrint(){
+	// 	string realscript = ProjectSettings.GlobalizePath(savedScript);
+	// 	GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
+	// 	if(!File.Exists(realscript)){
+	// 		GD.Print("PLAY-R cannot find saved script: " + realscript);
+	// 		return;
+	// 	}
+	// 	Godot.FileAccess file = Godot.FileAccess.Open(realscript,Godot.FileAccess.ModeFlags.Read); 
+	// 	if(file == null){ // check if the script actually exists
+	// 		GD.Print("PLAY-R FAILED TO LOAD SCRIPT"); // it doesn't exist
+	// 		return; // return to monke
+	// 	}
+	// 	string textfile = file.GetAsText();
+	// 	File.WriteAllText(realscript, "nothing"); //Simulate file write.
+	// 	while (true)
+	// 	{
+	// 		if (File.Exists(realscript))
+	// 		{
+	// 			file = Godot.FileAccess.Open(realscript, Godot.FileAccess.ModeFlags.Read);
+	// 			if(file != null)
+	// 			{
+	// 				string currentText = file.GetAsText();
+	// 				file.Close();
 
-					if (currentText == "print(\"Hello World\")")
-					{
-						GD.Print("File content changed to 'print(\"Hello World\")'");
-						break; // Exit the loop when the content matches
-					}
+	// 				if (currentText == "print(\"Hello World\")")
+	// 				{
+	// 					GD.Print("File content changed to 'print(\"Hello World\")'");
+	// 					break; // Exit the loop when the content matches
+	// 				}
+	// 			}
+	// 		}
+	// 		await Task.Delay(100); // Check every 100 milliseconds
+	// 	}
+
+	// 	// Do other stuff after the file content changes
+	// 	GD.Print("Doing other stuff...");
+	// 	qwerty.ContTutorial();
+	// // .....
+
+	// }
+
+		public async Task WaitPrint(){
+			while (!player.CanMove){
+				if (dialogue.fulltext == "Hello World")
+				{
+					GD.Print("File content changed to 'print(\"Hello World\")'");
+					break; // Exit the loop when the content matches
 				}
-			}
 			await Task.Delay(100); // Check every 100 milliseconds
-		}
+			}
 
 		// Do other stuff after the file content changes
 		GD.Print("Doing other stuff...");
 		qwerty.ContTutorial();
+		}
+
+
 	// .....
 
-	}
-
+	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{

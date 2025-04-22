@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 public partial class PlayrText : Node2D
 {
 	public RichTextLabel dialogue;
-	string fulltext;
+	public string fulltext;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{

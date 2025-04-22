@@ -199,11 +199,43 @@ public partial class play_r : CharacterBody2D
 		return match.Success;
 	}
 
+	public void ProcessTextContent(string content)
+	{
+		string[] lines = content.Split("\n");
+		for (int i = 0; i < lines.Length; i++)
+		{
+			string trimmedLine = lines[i].Trim();
 
+			// Loop detection
+			if (Regex.IsMatch(trimmedLine, @"repeat\s+(\d+)\s*\{"))
+			{
+				int loopCount = int.Parse(Regex.Match(trimmedLine, @"repeat\s+(\d+)").Groups[1].Value);
+				List<string> loopBlock = new List<string>();
 
+				i++; // Move past the "repeat" line
+				while (i < lines.Length && !lines[i].Contains("}"))
+				{
+					loopBlock.Add(lines[i].Trim());
+					i++;
+				}
 
+				// Now repeat the block
+				for (int w = 0; w < loopCount; w++)
+				{
+					foreach (string loopLine in loopBlock)
+					{
+						ProcessCommand(loopLine);
+					}
+				}
+				continue; // Skip further processing for loop block lines
+			}
+
+			// Everything else uses: ProcessCommand(trimmedLine);
+			ProcessCommand(trimmedLine);
+		}
+	}
 	// This big method is the reason PLAY-R is able to read your code. It uses Regex to read the text file and identify keywords and phrases.
-	public void ProcessTextContent(string content){
+	public void ProcessCommand(string content){
 		string[] lines = content.Split("\n");
 		foreach(string line in lines){
 			string trimmedLine = line.Trim(); // removes whitespace (the weird empty spaces you see in text)
@@ -211,6 +243,7 @@ public partial class play_r : CharacterBody2D
 			{
 				GD.Print("Sunnuva");
 			}
+			// Code for changing boolean values
 			else if (Regex.IsMatch(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"))
 			{
 				Match boolmatch = Regex.Match(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"); // checks for bool syntax
@@ -223,6 +256,7 @@ public partial class play_r : CharacterBody2D
 						try{
 							bool fool = bool.Parse(trueorfalse); // attempt to parse the input
 							variables[$"bool {boolletter}"] = fool; // gives the bool its new value
+							//sends signal to update value of the boolean
 							EmitSignal(nameof(BoolChangeEventHandler), boolletter, fool);
 						}
 						catch{
@@ -271,6 +305,7 @@ public partial class play_r : CharacterBody2D
 											GD.Print($"And the new value is {newvalue}");
 											list[index] = newvalue;
 											Speak($"NEW VALUE IS {newvalue}");
+											// Sends signal to listbot to change values inside of listbot
 											EmitSignal(nameof(ListBotUpdateBallEventHandler), listname, index, newvalue);
 
 										}
@@ -318,9 +353,20 @@ public partial class play_r : CharacterBody2D
 					{
 						if(list.Count < 5){ // makes sure list isn't at capacity
 							if(allowedColors.Contains(valueadded)){
+								// adds the colour to the listbot's internal list
 								list.Add(valueadded);
 								GD.Print($"Added the value {valueadded} to {listname}");
+								//Emits signal to visually add ball to the listbot
 								EmitSignal(nameof(ListBotAddBallEventHandler), listname, valueadded);
+							}
+							// checks if temps storage contains the value, then checks if it is a string and if the string is a colour
+							else if(tempStorage.ContainsKey(valueadded) && tempStorage[valueadded] is string && allowedColors.Contains(tempStorage[valueadded])){
+								string colouradded = (tempStorage[valueadded].ToString());
+								// adds the colour to the listbot's internal list
+								list.Add(colouradded);
+								GD.Print($"Added {colouradded} to {listname}");
+								//Emits signal to visually add ball to the listbot
+								EmitSignal(nameof(ListBotAddBallEventHandler), listname, colouradded);
 							}
 							else{
 								ErrorMessage("INVALID COLOUR!!!");
@@ -350,10 +396,18 @@ public partial class play_r : CharacterBody2D
 					string valuename = removematchy.Groups[2].Value.Trim('"');
 					if(variables.ContainsKey(nameoflist) && variables[nameoflist] is List<string> list) // checks if this is an actual list
 					{
+						// if listbot's internal list contains the user input valuename, then remove it
 						if (list.Remove(valuename))
 						{
 							GD.Print($"Removed {valuename} from {nameoflist}");
+							// signal that tells listbot to remove the selected ball
 							EmitSignal(nameof(ListBotRemoveBallEventHandler), nameoflist, valuename);
+						}
+						// checks if the ball the user wants to remove is in temp storage
+						else if(tempStorage.ContainsKey(valuename) && tempStorage[valuename] is string && allowedColors.Contains(tempStorage[valuename])){
+							string colourremoved = (tempStorage[valuename].ToString());
+							GD.Print($"Removed {colourremoved} from {nameoflist}");
+							EmitSignal(nameof(ListBotRemoveBallEventHandler), nameoflist, colourremoved);
 						}
 						else{
 							GD.Print($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
@@ -408,20 +462,35 @@ public partial class play_r : CharacterBody2D
 					}
 					else{
 						if(variabletype == "string"){
-							SetTempStorage(variablename, variablevalue);
-							GD.Print($"Setting variablename {variablename} to variablevalue {variablevalue}");
+							//checks that the newly defined variable to make sure that it isn't in the variables list
+							if(!variables.ContainsKey(variablename))
+							{
+								SetTempStorage(variablename, variablevalue);
+								GD.Print($"Setting variablename {variablename} to variablevalue {variablevalue}");
+							}
+							else{
+								ErrorMessage($"Variable {variablename} already exists");
+							}
 						}
 
 					}
 				}
 
 			}
+			// Handles print statements
 			else if (trimmedLine.StartsWith("print"))
 			{
 				Match match = Regex.Match(trimmedLine, @"print\((.+?)\)");
 				if (match.Success)
 				{
 					string printcontent = match.Groups[1].Value.Trim();
+					if (printcontent.StartsWith('"') && printcontent.EndsWith('"'))
+					{
+						// Remove quotes and print
+						string literalText = printcontent.Substring(1, printcontent.Length - 2);
+						ReviewSpeak(literalText);
+					}
+					else
 					{
 						// Otherwise, treat it as a variable name
 						if (variables.ContainsKey(printcontent))

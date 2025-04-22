@@ -1,0 +1,65 @@
+[gd_scene load_steps=12 format=3 uid="uid://mp4dgmx0phn1"]
+
+[ext_resource type="Script" path="res://scripts/FlagPole.cs" id="1_072qt"]
+[ext_resource type="Texture2D" uid="uid://cg1vj8l7nbyn6" path="res://assets/NPC/FlagPole/FlagPole-0.png" id="2_yv3bv"]
+[ext_resource type="Texture2D" uid="uid://dqh73ghbaoyq3" path="res://assets/NPC/FlagPole/FlagPole-1.png" id="3_xooy7"]
+[ext_resource type="Texture2D" uid="uid://cqx5oj5a37eeb" path="res://assets/NPC/FlagPole/FlagPole-2.png" id="4_dy8bf"]
+[ext_resource type="Texture2D" uid="uid://bybqqvufgr54t" path="res://assets/NPC/FlagPole/FlagPole-3.png" id="5_40577"]
+[ext_resource type="Texture2D" uid="uid://b87uoevixo4qo" path="res://assets/NPC/FlagPole/FlagPole-4.png" id="6_sdxtj"]
+[ext_resource type="Texture2D" uid="uid://bagr32mo7w41k" path="res://assets/NPC/FlagPole/FlagPole-5.png" id="7_ag1cn"]
+[ext_resource type="Texture2D" uid="uid://cgecf0aqwtgvh" path="res://assets/NPC/FlagPole/FlagPole-6.png" id="8_pslve"]
+[ext_resource type="Texture2D" uid="uid://cv0b1gtncr0d2" path="res://assets/NPC/FlagPole/FlagPole-7.png" id="9_jlb7x"]
+[ext_resource type="Texture2D" uid="uid://cf6endpvay8cu" path="res://assets/NPC/FlagPole/FlagPole-8.png" id="10_0bt1w"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yj6l8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yv3bv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xooy7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dy8bf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_40577")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sdxtj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ag1cn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pslve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jlb7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0bt1w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0bt1w")
+}],
+"loop": true,
+"name": &"boing",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_0bt1w")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="FlagPole" type="Node2D"]
+script = ExtResource("1_072qt")
+
+[node name="Sprites" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_yj6l8")
+animation = &"idle"
