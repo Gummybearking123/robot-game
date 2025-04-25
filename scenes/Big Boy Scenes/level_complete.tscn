@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3 uid="uid://c8fyognp42tgc"]
+
+[ext_resource type="Texture2D" uid="uid://dv4emv3mmgidq" path="res://assets/Buttons and Boxes/Level Complete Screen.png" id="1_2jytg"]
+[ext_resource type="Script" path="res://scripts/LevelComplete.cs" id="1_7ckbr"]
+[ext_resource type="Texture2D" uid="uid://bb5eyxfw5badb" path="res://assets/Buttons and Boxes/Level Complete Buttons/Level Complete Buttons-0.png" id="2_4tnvf"]
+[ext_resource type="Texture2D" uid="uid://b5j241554ul16" path="res://assets/Buttons and Boxes/Level Complete Buttons/Level Complete Buttons-1.png" id="3_fpe86"]
+[ext_resource type="Texture2D" uid="uid://dfdpkg7kqhtlg" path="res://assets/Buttons and Boxes/Level Complete Buttons/Level Complete Buttons-2.png" id="4_er3vf"]
+[ext_resource type="Texture2D" uid="uid://jiluctms53mq" path="res://assets/Buttons and Boxes/Level Complete Buttons/Level Complete Buttons-3.png" id="5_5npoh"]
+[ext_resource type="Texture2D" uid="uid://bhirrhbymanlq" path="res://assets/Buttons and Boxes/Level Complete Buttons/Level Complete Buttons-4.png" id="6_vcw68"]
+[ext_resource type="Texture2D" uid="uid://bsp4aud36tiff" path="res://assets/Buttons and Boxes/Level Complete Buttons/Level Complete Buttons-5.png" id="7_0i26g"]
+
+[node name="LevelComplete" type="Control" node_paths=PackedStringArray("retry", "nextlevel", "levelselect")]
+z_index = 10
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7ckbr")
+retry = NodePath("RedoLevel")
+nextlevel = NodePath("NextLevel")
+levelselect = NodePath("LevelSelect")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -16)
+texture = ExtResource("1_2jytg")
+
+[node name="NextLevel" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 72.0
+offset_right = 264.0
+offset_bottom = 200.0
+texture_normal = ExtResource("2_4tnvf")
+texture_hover = ExtResource("3_fpe86")
+
+[node name="LevelSelect" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -336.0
+offset_top = 72.0
+offset_right = -208.0
+offset_bottom = 200.0
+texture_normal = ExtResource("4_er3vf")
+texture_hover = ExtResource("5_5npoh")
+
+[node name="RedoLevel" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = -88.0
+offset_top = 72.0
+offset_right = 40.0
+offset_bottom = 200.0
+texture_normal = ExtResource("6_vcw68")
+texture_hover = ExtResource("7_0i26g")

@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://dm0v7r3alf027"]
+
+[ext_resource type="Script" path="res://scripts/TupleBot.cs" id="1_738jt"]
+[ext_resource type="Texture2D" uid="uid://bg5aj53vxxybl" path="res://assets/NPC/TupleBot/Bot/TupleBot.png" id="1_k2afk"]
+[ext_resource type="PackedScene" uid="uid://bs5vehb6tptub" path="res://scenes/tuple_bot_container.tscn" id="2_w3yry"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mtowt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k2afk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rp8a0"]
+size = Vector2(159, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drxpa"]
+size = Vector2(154.75, 72)
+
+[node name="TupleBot" type="AnimatableBody2D"]
+script = ExtResource("1_738jt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 96)
+sprite_frames = SubResource("SpriteFrames_mtowt")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+light_mask = 2
+position = Vector2(1.5, 35)
+shape = SubResource("RectangleShape2D_rp8a0")
+one_way_collision = true
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 4
+
+[node name="DetectBox" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(0, 22)
+shape = SubResource("RectangleShape2D_drxpa")
+debug_color = Color(0, 0.6, 0.219608, 0.419608)
+
+[node name="TupleBotContainer" parent="." instance=ExtResource("2_w3yry")]
+position = Vector2(0, 80)

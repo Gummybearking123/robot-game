@@ -19,8 +19,12 @@ public partial class LevelTwo : Node2D
 	QwertyText qwertext;
 	[Export] 	ListBot listbot;
 	[Export]	Arrow arrowhead;
+	[Export] FlagPole flagpole;
+	[Export] LevelComplete lvlcomplete;
 	private bool FirstTime = true;
 
+	private bool LevelFinished = false;
+	private bool GameEnded = false;
 	private Dictionary<string, ListBot> ListBots = new Dictionary<string, ListBot>();
 	private Dictionary<string, Action<string>> sceneHandler;
 	// Called when the node enters the scene tree for the first time.
@@ -38,6 +42,9 @@ public partial class LevelTwo : Node2D
 		player.Connect(nameof(play_r.ListBotRemoveBallEventHandler), new Callable(this, nameof(ListBotRemover)));
 		player.Connect(nameof(play_r.ListBotUpdateBallEventHandler), new Callable(this, nameof(ListBotUpdater)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
+		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
+		lvlcomplete.Visible = false;
+		lvlcomplete.level = "2_1";
 		ListBots.Add("listbot", listbot);
 		player.SetVariable("listbot", listbot.listeroonie); // adds this listbot to the player's dictionary
 		if(FirstTime)
@@ -127,6 +134,10 @@ public partial class LevelTwo : Node2D
 		}
 	}
 
+	public void EndLevel(bool ghoul)
+	{
+		LevelFinished = true;
+	}
 	public async Task WaitList(){
 		while(true){
 			if(listbot.listeroonie.Count > 0)
@@ -185,6 +196,21 @@ public partial class LevelTwo : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if(LevelFinished){
+			if(!GameEnded){
+				FinishedLevel() ;
+			}
+		}
+	}
 
+	public void FinishedLevel()
+	{
+		GameEnded = true;
+		code.PlayerCanCode = false;
+		code.Visible = false;
+		player.CanDoAnything = false;
+		player.CanMove = false;
+		player.StopMovement();
+		lvlcomplete.Visible = true;
 	}
 }

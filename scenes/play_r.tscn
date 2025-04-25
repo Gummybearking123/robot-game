@@ -131,5 +131,4 @@ one_shot = true
 position = Vector2(113, -107)
 
 [node name="ErrorText" parent="." instance=ExtResource("13_t2i2f")]
-visible = false
 position = Vector2(36, -137)

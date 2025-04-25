@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://cv260etlqk57e"]
+[gd_scene load_steps=19 format=3 uid="uid://b660f74b82mn"]
 
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_6gi16"]
 [ext_resource type="Script" path="res://scripts/LevelTwo.cs" id="1_ox0jt"]
@@ -10,8 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://brfle5oa2ueou" path="res://scenes/list_bot.tscn" id="7_n51jp"]
 [ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="8_qyfbs"]
 [ext_resource type="PackedScene" uid="uid://mx04rie8uv7q" path="res://scenes/arrow.tscn" id="10_og4ed"]
+[ext_resource type="PackedScene" uid="uid://mp4dgmx0phn1" path="res://scenes/flag_pole.tscn" id="11_g42vy"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ow7sx"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wk7qw"]
 texture = ExtResource("2_tav5d")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -280,9 +281,9 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_1h2i4"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_ow7sx")
+sources/0 = SubResource("TileSetAtlasSource_wk7qw")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x3u6v"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yhysw"]
 texture = ExtResource("3_sqyia")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
@@ -361,7 +362,7 @@ texture_region_size = Vector2i(32, 32)
 [sub_resource type="TileSet" id="TileSet_fd1nh"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_x3u6v")
+sources/0 = SubResource("TileSetAtlasSource_yhysw")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kvtve"]
 
@@ -397,7 +398,7 @@ position_smoothing_enabled = true
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_1h2i4")
 format = 2
-layer_0/tile_data = PackedInt32Array(327676, 393216, 2, 393212, 393216, 3, 327677, 458752, 2, 393213, 458752, 3, 327678, 458752, 2, 393214, 458752, 3, 327679, 458752, 2, 393215, 458752, 3, 262144, 458752, 2, 327680, 458752, 3, 262145, 458752, 2, 327681, 458752, 3, 262146, 458752, 2, 327682, 458752, 3, 262147, 458752, 2, 327683, 458752, 3, 262148, 458752, 2, 327684, 458752, 3, 262149, 458752, 2, 327685, 458752, 3, 262150, 458752, 2, 327686, 458752, 3, 262151, 458752, 2, 327687, 458752, 3, 262152, 458752, 2, 327688, 458752, 3, 262153, 458752, 2, 327689, 458752, 3, 262154, 458752, 2, 327690, 458752, 3, 262155, 458752, 2, 327691, 458752, 3, 262156, 458752, 2, 327692, 458752, 3, 262157, 458752, 2, 327693, 458752, 3, 262174, 458752, 2, 327710, 458752, 3, 262175, 458752, 2, 327711, 458752, 3, 262176, 524288, 2, 327712, 524288, 3, 262158, 458752, 2, 327694, 458752, 3, 262159, 524288, 2, 327695, 524288, 3)
+layer_0/tile_data = PackedInt32Array(327676, 393216, 2, 393212, 393216, 3, 327677, 458752, 2, 393213, 458752, 3, 327678, 458752, 2, 393214, 458752, 3, 327679, 458752, 2, 393215, 458752, 3, 262144, 458752, 2, 327680, 458752, 3, 262145, 458752, 2, 327681, 458752, 3, 262146, 458752, 2, 327682, 458752, 3, 262147, 458752, 2, 327683, 458752, 3, 262148, 458752, 2, 327684, 458752, 3, 262149, 458752, 2, 327685, 458752, 3, 262150, 458752, 2, 327686, 458752, 3, 262151, 458752, 2, 327687, 458752, 3, 262152, 458752, 2, 327688, 458752, 3, 262153, 458752, 2, 327689, 458752, 3, 262154, 458752, 2, 327690, 458752, 3, 262155, 458752, 2, 327691, 458752, 3, 262156, 458752, 2, 327692, 458752, 3, 262157, 458752, 2, 327693, 458752, 3, 262174, 458752, 2, 327710, 458752, 3, 262175, 458752, 2, 327711, 458752, 3, 262176, 524288, 2, 327712, 524288, 3, 262158, 458752, 2, 327694, 458752, 3, 262159, 524288, 2, 327695, 524288, 3, 262173, 458752, 2, 327709, 458752, 3, 262170, 393216, 2, 327706, 393216, 3, 262171, 458752, 2, 327707, 458752, 3, 262172, 458752, 2, 327708, 458752, 3)
 
 [node name="TileMapLayers" type="TileMap" parent="TileMap"]
 tile_set = SubResource("TileSet_fd1nh")
@@ -448,5 +449,8 @@ text = "listbot
 position = Vector2(688, 40)
 autoplay = "down"
 frame_progress = 0.773552
+
+[node name="FlagPole" parent="." instance=ExtResource("11_g42vy")]
+position = Vector2(1008, 112)
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

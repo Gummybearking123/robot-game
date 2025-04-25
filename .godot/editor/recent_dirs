@@ -1,10 +1,13 @@
-res://scenes
+res://scenes/Big Boy Scenes
 res://scripts
+res://assets/Buttons and Boxes
+res://scenes
+res://assets/NPC/TupleBot/Container
+res://assets/NPC/TupleBot/Bot
 res://assets/NPC/FlagPole
 res://assets/PLAY-R Sprites/Walk
 res://assets/Buttons and Boxes/Big Text Box
 res://assets/QWERTY/QWERTY Talk
-res://scenes/Big Boy Scenes
 res://assets/Buttons and Boxes/Arrow
 res://assets/NPC/BotBarria
 res://assets/NPC/BotBarria/Active
@@ -14,10 +17,8 @@ res://assets/PLAY-R Sprites/Jump
 res://assets/Buttons and Boxes/Error Bubble
 res://assets/NPC
 res://assets/PLAY-R Sprites
-res://assets/Buttons and Boxes
 res://assets/QWERTY/qwertytextbox
 res://assets/QWERTY
 res://assets/PLAY-R Sprites/PLAY-R Idle
-res://assets/PLAY-R Sprites/Spritesheets
 C:/Users/nnamd/OneDrive/Documents/Projects I'm Working on/robot-game/scripts
 C:/Users/nnamd/OneDrive/Documents/Projects I'm Working on/robot-game

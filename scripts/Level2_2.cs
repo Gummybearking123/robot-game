@@ -1,0 +1,156 @@
+using System.Reflection.PortableExecutable;
+using Godot;
+using System;
+using System.Threading.Tasks; // NEEDED FOR TASKS
+using System.Collections;
+using System.Collections.Generic; //NEEDED FOR LISTS AND STUFF
+using System.IO;
+using System.Threading.Tasks.Dataflow; //NEEDED FOR ASYNC STUFF
+using System.Text.RegularExpressions;
+using System.Threading; // Add this line
+public partial class Level2_2 : Node2D
+{
+	[Export]	CodeUI code;
+	[Export]	play_r player;
+	[Export]	PlayrText dialogue;
+	[Export]	ErrorText failure;
+	[Export]	Qwerty qwerty;
+	[Export]	QwertyText qwertext;
+	[Export]	ListBot listbot;
+	[Export] 	FlagPole flagpole;
+	[Export]	LevelComplete lvlcomplete;
+ 
+	private bool LevelFinished = false;
+	private bool GameEnded = false;
+	private Dictionary<string, object> variables = new Dictionary<string, object>();
+	// Called when the node enters the scene tree for the first time.
+	public override void _Ready()
+	{
+		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); // defines PlayrText
+		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); // defines ErrorText
+		qwertext = GetNode<QwertyText>("QWERTY/QwertyText"); // defines QwertyText
+		GD.Print($"QwertyText: {qwertext}");
+		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
+		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
+		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
+		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
+		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
+		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
+		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
+		lvlcomplete.Visible = false;
+		lvlcomplete.level = "2_2";
+	}
+
+	public void AddToDict(string key, object value)
+	{
+		variables[key] = value;
+	}
+
+	public void VariableChanged(string name, string value)
+	{
+		if(name == "movingplat"){
+			
+			// float realvalue;
+			// if (float.TryParse(value, out realvalue)){
+			// 	plat.ChangePlatformSpeed(realvalue);
+			// }
+			// else{
+			// 	GD.Print($"ERROR!!! Could not parse '{value}'");
+			// }
+		}
+	}
+
+	public void SignalReceieved(string message){
+		GD.Print($"Sending message: {message} to PLAY-R");	
+		player.RunScript();
+
+	}
+
+	//displays the text the player entered
+	public void SpeechReceived(string text){
+		GD.Print("Received Speech!!");
+
+	}
+	//displays the error the player received
+	public void ErrorReceived(string text){
+		GD.Print("Received Error!!");
+		dialogue.Visible = false;
+
+	}
+
+	public void BoolAssign(string letter, bool value)
+	{
+		// if(letter == "A")
+		// {
+		// 	boolA.booly = value;
+		// }
+	}
+
+
+	//checks to see if the player is able to code right now.
+	public void CanPlayerCode(bool canthey)
+	{
+		GD.Print("WE RECEIVED IT!!!!!");
+		GD.Print($"canthey value: {canthey}"); //added for debugging.
+		player.CanDoAnything = canthey; //use PLAY-R ain't doin nuthin!
+		player.Velocity = Vector2.Zero; // Stop all movement immediately.
+		player.MoveAndSlide(); // Apply the stopped velocity to prevent sliding.
+	}
+
+	public void ReceivedTextCommand(string command){
+		GD.Print($"Received command : {command}");
+		code.PlayerCanCode = true;
+		code.Visible = true;
+		GD.Print("IT WENT THROUGH!!!!!! ITS COOOOMING HOME!!!!!!");
+		player.CanDoAnything = true;
+		if(command == "print"){
+			GD.Print("Wait for User to input print");
+			WaitPrint();
+		}
+		else if(command == "move"){
+			GD.Print("Wait for User to move");
+			player.CanMove = true;
+		}
+	}
+
+	public void EndLevel(bool ghoul)
+	{
+		LevelFinished = true;
+	}
+
+	public async Task WaitPrint(){
+		while (!player.CanMove){
+		if (dialogue.fulltext == "Hello World")
+		{
+			GD.Print("File content changed to 'print(\"Hello World\")'");
+			break; // Exit the loop when the content matches
+		}
+		await Task.Delay(100); // Check every 100 milliseconds
+	}
+	// Do other stuff after the file content changes
+		GD.Print("Doing other stuff...");
+		qwerty.ContTutorial();
+		}
+
+
+	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	public override void _Process(double delta)
+	{
+		if(LevelFinished){
+			if(!GameEnded){
+				FinishedLevel() ;
+			}
+		}
+	}
+
+	public void FinishedLevel()
+	{
+		GameEnded = true;
+		code.PlayerCanCode = false;
+		code.Visible = false;
+		player.CanDoAnything = false;
+		player.CanMove = false;
+		player.StopMovement();
+		lvlcomplete.Visible = true;
+	}
+}

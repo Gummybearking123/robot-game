@@ -1,41 +1,51 @@
-res://scenes/qwerty.tscn
-res://scenes/Big Boy Scenes/tutorial.tscn
+res://scenes/Big Boy Scenes/level_1_1.tscn
 res://scenes/qwerty_text.tscn
-res://scenes/Big Boy Scenes/level_three.tscn
-res://scenes/Big Boy Scenes/level_two.tscn
-res://scenes/bot_barria.tscn
-res://scenes/bool_bot_a.tscn
-res://scenes/play_r.tscn
-res://scenes/list_bot.tscn
-res://scenes/arrow.tscn
-res://scenes/ball_icon.tscn
 res://scenes/Big Boy Scenes/level_selection.tscn
-res://scenes/playr_text.tscn
+res://scenes/Big Boy Scenes/Main_Menu.tscn
+res://scenes/Big Boy Scenes/level_1_2.tscn
+res://scenes/Big Boy Scenes/level_complete.tscn
+res://scenes/canvas_layer.tscn
 res://scenes/flag_pole.tscn
-res://addons/dialogue_manager/example_balloon/ExampleBalloon.cs
+res://scenes/Big Boy Scenes/level_2_1.tscn
+res://scenes/Big Boy Scenes/level_3_1.tscn
+res://scenes/Big Boy Scenes/level_2_3.tscn
+res://scripts/Arrow.cs
 res://scripts/Playcoin.cs
+res://scripts/FlagPole.cs
+res://addons/dialogue_manager/example_balloon/ExampleBalloon.cs
+res://scripts/LevelOne.cs
 res://scripts/DialogueBox.cs
-res://addons/dialogue_manager/DialogueManager.cs
-res://scripts/LevelTwo.cs
-res://scripts/CodeUI.cs
-res://scripts/LevelThree.cs
-res://scripts/ErrorText.cs
+res://scripts/LevelComplete.cs
 res://scripts/Killzone.cs
+res://scripts/Level1_4.cs
 res://scripts/MainMenu.cs
 res://scripts/QwertyText.cs
-res://scripts/ListBotContainer.cs
+res://scripts/LevelTwo.cs
 res://scripts/Qwerty.cs
-res://scripts/Ball.cs
-res://scripts/LevelSelection.cs
-res://scripts/ListBot.cs
-res://scripts/LevelOne.cs
-res://scripts/Arrow.cs
 res://scripts/BallIcon.cs
+res://scripts/Level2_3.cs
+res://scripts/LevelSelection.cs
+res://scripts/Level2_2.cs
+res://scripts/Ball.cs
+res://scripts/BoolBotA.cs
 res://scripts/PlayrText.cs
 res://scripts/play_r.cs
-res://scripts/FlagPole.cs
+res://scripts/Level1_3.cs
+res://scripts/CodeUI.cs
 res://scripts/BotBarria1.cs
 res://scripts/BotBarria.cs
-res://scripts/BoolBotA.cs
 res://scripts/movingplat.cs
 res://scripts/Playground.cs
+res://scripts/ListBotContainer.cs
+res://scripts/LevelThree.cs
+res://scripts/ListBot.cs
+res://scripts/TupleBot.cs
+res://scripts/Level1_2.cs
+res://scripts/ErrorText.cs
+res://addons/dialogue_manager/DialogueManager.cs
+res://scripts/TupleBotContainer.cs
+res://scenes/Big Boy Scenes/level_2_2.tscn
+res://scenes/Big Boy Scenes/level_3_2.tscn
+res://scripts/Level3_2.cs
+res://scenes/play_r.tscn
+res://scenes/Big Boy Scenes/level_1_3.tscn

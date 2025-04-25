@@ -1,8 +1,9 @@
+using System.Threading.Tasks.Dataflow;
 using Godot;
 using System;
 using System.Collections.Generic; //NEEDED FOR LISTS AND STUFF
 
-public partial class ListBotContainer : CharacterBody2D
+public partial class ListBotContainer : Node2D
 {
 	PackedScene Baller; // this will be what references the ball
 	private int ballCount = 0; // Keeps track of how many balls have been spawned
@@ -69,12 +70,13 @@ public partial class ListBotContainer : CharacterBody2D
 				return; 
 			}
 		}
-		GD.Print("Errm, What the Sigma?!!?!");
+		GD.Print("Something has gone horribly wrong?!!?!");
 	}
 
 	public void UpdateBallColours(int index, string colour)
 	{
 		BallIcon updatedball = ballList[index];
+		GD.Print($"Colour {colour} will now be given to ball at index {index}");
 		updatedball.Colouring(colour);
 	}
 

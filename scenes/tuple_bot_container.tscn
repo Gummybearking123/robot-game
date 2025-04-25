@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bs5vehb6tptub"]
+
+[ext_resource type="Script" path="res://scripts/TupleBotContainer.cs" id="1_b2n80"]
+[ext_resource type="Texture2D" uid="uid://cvblwojy1rwrw" path="res://assets/NPC/TupleBot/Container/TupleBotContainer.png" id="1_xcnkw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gg8hp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xcnkw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="TupleBotContainer" type="Node2D"]
+script = ExtResource("1_b2n80")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_gg8hp")

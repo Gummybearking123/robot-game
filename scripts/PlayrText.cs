@@ -1,3 +1,4 @@
+using System.Threading;
 using Godot;
 using System;
 using System.Threading.Tasks;
@@ -12,14 +13,17 @@ public partial class PlayrText : Node2D
 		dialogue = GetNode<RichTextLabel>("Dialogue");
 	}
 
-	public async Task MakeText(string text){
+	public async Task MakeText(string text, CancellationToken token){
 		dialogue.Text = "";
 		fulltext = text;
 		float appeartime = 0.5f;	// time it takes for each char to appear
 		float speed = appeartime / (float)(text.Length - 1);
 		foreach(char c in text){
+			if(token.IsCancellationRequested){
+				break;
+			}
 			dialogue.Text += c;
-			await ToSignal(GetTree().CreateTimer(speed), Timer.SignalName.Timeout);
+			await ToSignal(GetTree().CreateTimer(speed), Godot.Timer.SignalName.Timeout);
 		}
 
 		

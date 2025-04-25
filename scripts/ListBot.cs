@@ -62,6 +62,7 @@ public partial class ListBot : AnimatableBody2D
 
 	public void UpdateBallz(int index, string value){
 		container.UpdateBallColours(index, value);
+		GD.Print($"We are now updating the ball at index {index} to have a value of {value}");
 	}
 
 	private void OnMouseEntered(){

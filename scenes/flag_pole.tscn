@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://mp4dgmx0phn1"]
+[gd_scene load_steps=13 format=3 uid="uid://mp4dgmx0phn1"]
 
 [ext_resource type="Script" path="res://scripts/FlagPole.cs" id="1_072qt"]
 [ext_resource type="Texture2D" uid="uid://cg1vj8l7nbyn6" path="res://assets/NPC/FlagPole/FlagPole-0.png" id="2_yv3bv"]
@@ -44,7 +44,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("10_0bt1w")
 }],
-"loop": true,
+"loop": false,
 "name": &"boing",
 "speed": 10.0
 }, {
@@ -57,9 +57,19 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="FlagPole" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqak6"]
+size = Vector2(24, 64)
+
+[node name="FlagPole" type="Area2D" node_paths=PackedStringArray("sprite")]
+collision_mask = 2
 script = ExtResource("1_072qt")
+sprite = NodePath("Sprites")
 
 [node name="Sprites" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_yj6l8")
-animation = &"idle"
+animation = &"boing"
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(-4, 8)
+shape = SubResource("RectangleShape2D_hqak6")
+debug_color = Color(0.988235, 1, 0, 0.419608)

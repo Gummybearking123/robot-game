@@ -22,7 +22,12 @@ public partial class LevelThree : Node2D
 	[Export]	Arrow awwow;
 
 	[Export] BotBarria barria1;
+	[Export] 	FlagPole flagpole;
+	[Export]	LevelComplete lvlcomplete;
 	private bool FirstTime = true;
+	private bool LevelFinished = false;
+	private bool GameEnded = false;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -36,6 +41,9 @@ public partial class LevelThree : Node2D
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
+		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
+		lvlcomplete.Visible = false;
+		lvlcomplete.level = "3_1";
 		player.SetVariable("bool A", boolA.booly);
 		if(FirstTime)
 		{
@@ -54,6 +62,10 @@ public partial class LevelThree : Node2D
 
 	}
 
+	public void EndLevel(bool ghoul)
+	{
+		LevelFinished = true;
+	}
 	public void BoolAssign(string letter, bool value)
 	{
 		if(letter == "A")
@@ -128,5 +140,21 @@ public partial class LevelThree : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if(LevelFinished){
+			if(!GameEnded){
+				FinishedLevel() ;
+			}
+		}
+	}
+
+	public void FinishedLevel()
+	{
+		GameEnded = true;
+		code.PlayerCanCode = false;
+		code.Visible = false;
+		player.CanDoAnything = false;
+		player.CanMove = false;
+		player.StopMovement();
+		lvlcomplete.Visible = true;
 	}
 }

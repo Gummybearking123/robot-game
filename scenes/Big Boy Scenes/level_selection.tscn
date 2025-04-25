@@ -1,17 +1,47 @@
-[gd_scene load_steps=2 format=3 uid="uid://ffl5opy4ewha"]
+[gd_scene load_steps=20 format=3 uid="uid://ffl5opy4ewha"]
 
 [ext_resource type="Script" path="res://scripts/LevelSelection.cs" id="1_eefk7"]
+[ext_resource type="Texture2D" uid="uid://gcn1vp4mtd51" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-0.png" id="2_inhy6"]
+[ext_resource type="Texture2D" uid="uid://2nob58vxkcfs" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-1.png" id="3_5rp58"]
+[ext_resource type="Texture2D" uid="uid://2vcylsj03lty" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-2.png" id="4_5f70b"]
+[ext_resource type="Texture2D" uid="uid://cllkq0th38ems" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-3.png" id="5_rua76"]
+[ext_resource type="Texture2D" uid="uid://5onm5wxe5dps" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-4.png" id="6_f2rjd"]
+[ext_resource type="Texture2D" uid="uid://dgs4042qp73bg" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-5.png" id="7_x035v"]
+[ext_resource type="Texture2D" uid="uid://bhkcyy6hhnox0" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-6.png" id="8_0o2cq"]
+[ext_resource type="Texture2D" uid="uid://dn2o4u5l8x6co" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-7.png" id="9_3ak14"]
+[ext_resource type="Texture2D" uid="uid://cykyn47a7kfpj" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-8.png" id="10_snup7"]
+[ext_resource type="Texture2D" uid="uid://df6uoo6s4tgy0" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-9.png" id="11_05m1l"]
+[ext_resource type="Texture2D" uid="uid://dagxfj36pjqcc" path="res://assets/Buttons and Boxes/Level Select Buttons-9.png" id="11_vcigj"]
+[ext_resource type="Texture2D" uid="uid://twl6821ykrel" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-10.png" id="12_bwq85"]
+[ext_resource type="Texture2D" uid="uid://dwf6oogqohvs7" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-11.png" id="13_y33ny"]
+[ext_resource type="Texture2D" uid="uid://dih1cto7bidyt" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-12.png" id="14_6kme7"]
+[ext_resource type="Texture2D" uid="uid://bm3kr47nw8twf" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-13.png" id="15_qvrnq"]
+[ext_resource type="Texture2D" uid="uid://dfj7kwcrh4u0u" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-14.png" id="16_wxlbi"]
+[ext_resource type="Texture2D" uid="uid://cqx4j62g2xhhb" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-15.png" id="17_dacst"]
+[ext_resource type="Texture2D" uid="uid://c8ovioudh3fl0" path="res://assets/Buttons and Boxes/Level Select Buttons/Level Select Buttons-16.png" id="18_hbiyl"]
 
-[node name="Level Selection" type="Control"]
+[node name="Level Selection" type="Control" node_paths=PackedStringArray("level1_1", "level1_2", "level1_3", "level2_1", "level2_2", "level2_3", "level3_1", "level3_2", "level3_3")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 178.0
+offset_right = 178.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_eefk7")
+level1_1 = NodePath("Level Select Buttons/1-1")
+level1_2 = NodePath("Level Select Buttons/1-2")
+level1_3 = NodePath("Level Select Buttons/1-3")
+level2_1 = NodePath("Level Select Buttons/2-1")
+level2_2 = NodePath("Level Select Buttons/2-2")
+level2_3 = NodePath("Level Select Buttons/2-3")
+level3_1 = NodePath("Level Select Buttons/3-1")
+level3_2 = NodePath("Level Select Buttons/3-2")
+level3_3 = NodePath("Level Select Buttons/3-3")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -26,19 +56,96 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Level1" type="Button" parent="VBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 30
 text = "Level One"
 
 [node name="Level2" type="Button" parent="VBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 30
 text = "Level Two"
 
 [node name="Playground" type="Button" parent="VBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 30
 text = "Playground"
+
+[node name="Level Select Buttons" type="Node" parent="."]
+
+[node name="1-1" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 178.0
+offset_top = -26.0
+offset_right = 434.0
+offset_bottom = 230.0
+texture_normal = ExtResource("2_inhy6")
+texture_hover = ExtResource("3_5rp58")
+
+[node name="1-2" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 443.0
+offset_top = -24.0
+offset_right = 699.0
+offset_bottom = 232.0
+texture_normal = ExtResource("4_5f70b")
+texture_hover = ExtResource("5_rua76")
+
+[node name="1-3" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 693.0
+offset_top = -24.0
+offset_right = 949.0
+offset_bottom = 232.0
+texture_normal = ExtResource("6_f2rjd")
+texture_hover = ExtResource("7_x035v")
+
+[node name="2-1" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 176.0
+offset_top = 204.0
+offset_right = 432.0
+offset_bottom = 460.0
+texture_normal = ExtResource("8_0o2cq")
+texture_hover = ExtResource("9_3ak14")
+
+[node name="2-2" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 441.0
+offset_top = 202.0
+offset_right = 697.0
+offset_bottom = 458.0
+texture_normal = ExtResource("10_snup7")
+texture_hover = ExtResource("11_vcigj")
+
+[node name="2-3" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 691.0
+offset_top = 206.0
+offset_right = 947.0
+offset_bottom = 462.0
+texture_normal = ExtResource("11_05m1l")
+texture_hover = ExtResource("12_bwq85")
+
+[node name="3-1" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 172.0
+offset_top = 426.0
+offset_right = 428.0
+offset_bottom = 682.0
+texture_normal = ExtResource("13_y33ny")
+texture_hover = ExtResource("14_6kme7")
+
+[node name="3-2" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 437.0
+offset_top = 426.0
+offset_right = 693.0
+offset_bottom = 682.0
+texture_normal = ExtResource("15_qvrnq")
+texture_hover = ExtResource("16_wxlbi")
+
+[node name="3-3" type="TextureButton" parent="Level Select Buttons"]
+offset_left = 687.0
+offset_top = 430.0
+offset_right = 943.0
+offset_bottom = 686.0
+texture_normal = ExtResource("17_dacst")
+texture_hover = ExtResource("18_hbiyl")

@@ -1,6 +1,13 @@
-using System.Threading.Tasks.Dataflow;
+using System.Reflection.PortableExecutable;
 using Godot;
 using System;
+using System.Threading.Tasks; // NEEDED FOR TASKS
+using System.Collections;
+using System.Collections.Generic; //NEEDED FOR LISTS AND STUFF
+using System.IO;
+using System.Threading.Tasks.Dataflow; //NEEDED FOR ASYNC STUFF
+using System.Text.RegularExpressions;
+using System.Threading; // Add this line
 
 public partial class Playground : Node2D
 {
@@ -9,6 +16,7 @@ public partial class Playground : Node2D
 		PlayrText dialogue;
 		ErrorText failure;
 		ListBot listbot;
+		private Dictionary<string, ListBot> ListBots = new Dictionary<string, ListBot>();
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -27,6 +35,8 @@ public partial class Playground : Node2D
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.ListBotAddBallEventHandler), new Callable(this, nameof(ListBotAdder)));
 		player.Connect(nameof(play_r.ListBotRemoveBallEventHandler), new Callable(this, nameof(ListBotRemover)));
+		player.Connect(nameof(play_r.ListBotUpdateBallEventHandler), new Callable(this, nameof(ListBotUpdater)));
+		ListBots.Add("listbot", listbot);
 		player.SetVariable("listbot", listbot.listeroonie);
 		//poo poo
 	}
@@ -43,6 +53,14 @@ public partial class Playground : Node2D
 			listbot.PrintList();
 			listbot.RemoveBall(value);
 		}
+	}
+
+	public void ListBotUpdater(string name, int index, string value)
+	{
+		if(ListBots.ContainsKey(name) && ListBots[name] is ListBot listo){
+			listo.UpdateBallz(index, value);
+		}
+
 	}
 
 	public void SignalReceieved(string message){
@@ -66,9 +84,9 @@ public partial class Playground : Node2D
 
 	public void ErrorReceived(string text){
 		GD.Print("Received Error!!");
+		dialogue.Visible = false;
 
 	}
- 
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)

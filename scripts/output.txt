@@ -1,4 +1,1 @@
-string c = "c"
-repeat 5 {
-print("Hello World")
-}
+bool A = true

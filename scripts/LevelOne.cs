@@ -17,13 +17,17 @@ public partial class LevelOne : Node2D
 		ErrorText failure;
 		Qwerty qwerty;
 		QwertyText qwertext;
-		movingplat plat;
+
+		[Export] FlagPole flagpole;
+		[Export] LevelComplete lvlcomplete;
 		string savedScript;
 
 		[Signal]
 		public delegate void CutsceneStartEventHandler(); // custom signal for cutscene
 		private Dictionary<string, object> variables = new Dictionary<string, object>();
 		private bool FirstTime = true;
+		private bool LevelFinished = false;
+		private bool GameEnded = false;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -34,7 +38,6 @@ public partial class LevelOne : Node2D
 		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); //defines PlayrText
 		qwerty = GetNode<Qwerty>("QWERTY");
 		qwertext = GetNode<QwertyText>("QWERTY/QwertyText");
-		plat = GetNode<movingplat>("movingplat");
 		GD.Print($"CodeUI: {code}");
 		GD.Print($"CharacterBody2D: {player}");
 		GD.Print($"PlayrText: {dialogue}");
@@ -47,6 +50,9 @@ public partial class LevelOne : Node2D
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.VariableUpdatedEventHandler), new Callable(this, nameof(VariableChanged)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
+		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
+		lvlcomplete.Visible = false;
+		lvlcomplete.level = "1_1";
 		/* Check and see if this is the first time this level has been loaded
 		   and if it is, then we can run the cutscene */
 		if(FirstTime)
@@ -58,8 +64,6 @@ public partial class LevelOne : Node2D
 			player.CanDoAnything = false;
 			qwerty.Tutorial();
 		}
-		player.SetVariable("movingplat", plat.Speed);
-		GD.Print($"Added moving plat to PLAY-R's dictionary with a speed of {plat.Speed}");
 	}
 
 	public void AddToDict(string key, object value)
@@ -69,16 +73,7 @@ public partial class LevelOne : Node2D
 
 	public void VariableChanged(string name, string value)
 	{
-		if(name == "movingplat"){
-			
-			float realvalue;
-			if (float.TryParse(value, out realvalue)){
-				plat.ChangePlatformSpeed(realvalue);
-			}
-			else{
-				GD.Print($"ERROR!!! Could not parse '{value}'");
-			}
-		}
+
 	}
 
 	public void SignalReceieved(string message){
@@ -97,6 +92,11 @@ public partial class LevelOne : Node2D
 		GD.Print("Received Error!!");
 		dialogue.Visible = false;
 
+	}
+
+	public void EndLevel(bool ghoul)
+	{
+		LevelFinished = true;
 	}
 
 
@@ -125,48 +125,7 @@ public partial class LevelOne : Node2D
 			player.CanMove = true;
 		}
 	}
-	// public async Task WaitPrint(){
-	// 	string realscript = ProjectSettings.GlobalizePath(savedScript);
-	// 	GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
-	// 	if(!File.Exists(realscript)){
-	// 		GD.Print("PLAY-R cannot find saved script: " + realscript);
-	// 		return;
-	// 	}
-	// 	Godot.FileAccess file = Godot.FileAccess.Open(realscript,Godot.FileAccess.ModeFlags.Read); 
-	// 	if(file == null){ // check if the script actually exists
-	// 		GD.Print("PLAY-R FAILED TO LOAD SCRIPT"); // it doesn't exist
-	// 		return; // return to monke
-	// 	}
-	// 	string textfile = file.GetAsText();
-	// 	File.WriteAllText(realscript, "nothing"); //Simulate file write.
-	// 	while (true)
-	// 	{
-	// 		if (File.Exists(realscript))
-	// 		{
-	// 			file = Godot.FileAccess.Open(realscript, Godot.FileAccess.ModeFlags.Read);
-	// 			if(file != null)
-	// 			{
-	// 				string currentText = file.GetAsText();
-	// 				file.Close();
-
-	// 				if (currentText == "print(\"Hello World\")")
-	// 				{
-	// 					GD.Print("File content changed to 'print(\"Hello World\")'");
-	// 					break; // Exit the loop when the content matches
-	// 				}
-	// 			}
-	// 		}
-	// 		await Task.Delay(100); // Check every 100 milliseconds
-	// 	}
-
-	// 	// Do other stuff after the file content changes
-	// 	GD.Print("Doing other stuff...");
-	// 	qwerty.ContTutorial();
-	// // .....
-
-	// }
-
-		public async Task WaitPrint(){
+	public async Task WaitPrint(){
 			while (!player.CanMove){
 				if (dialogue.fulltext == "Hello World")
 				{
@@ -188,6 +147,22 @@ public partial class LevelOne : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if(LevelFinished){
+			if(!GameEnded){
+				FinishedLevel() ;
+			}
+		}
+	}
+
+	public void FinishedLevel()
+	{
+		GameEnded = true;
+		code.PlayerCanCode = false;
+		code.Visible = false;
+		player.CanDoAnything = false;
+		player.CanMove = false;
+		player.StopMovement();
+		lvlcomplete.Visible = true;
 	}
 
 }

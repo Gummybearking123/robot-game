@@ -8,7 +8,7 @@ public partial class Playcoin : Area2D
 	{
 		GD.Print("I'm a coin");
 
-		// Connect the body_entered signal to the _OnBodyEntered method
+		// Connect the body_entehred signal to the _OnBodyEntered method
 		BodyEntered += _OnBodyEntered; 
 	}
 

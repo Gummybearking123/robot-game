@@ -21,7 +21,7 @@ public partial class play_r : CharacterBody2D
 
 	[Export]
 	private AnimatedSprite2D animations;
-	string[] allowedColors = { "red", "blue", "green", "yellow", "purple", "pink", "orange", "white", "black"};
+	string[] allowedColours = { "red", "blue", "green", "yellow", "purple", "pink", "orange", "white", "black"};
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -400.0f;
 	public const float Gravity = 980.0f;
@@ -90,7 +90,11 @@ public partial class play_r : CharacterBody2D
 
 
 	}
-
+	public void StopMovement()
+	{
+		CanMove = false;
+		Velocity = Vector2.Zero;
+	}
 	public void SetVariable(string key, object value)
 	{
 		variables[key] = value;
@@ -229,7 +233,7 @@ public partial class play_r : CharacterBody2D
 				}
 				continue; // Skip further processing for loop block lines
 			}
-
+			
 			// Everything else uses: ProcessCommand(trimmedLine);
 			ProcessCommand(trimmedLine);
 		}
@@ -239,43 +243,21 @@ public partial class play_r : CharacterBody2D
 		string[] lines = content.Split("\n");
 		foreach(string line in lines){
 			string trimmedLine = line.Trim(); // removes whitespace (the weird empty spaces you see in text)
-			if (trimmedLine.StartsWith("listy")) // checks if player is making a new list
+			if (trimmedLine.StartsWith("#")) // checks if player is making a comment
 			{
-				GD.Print("Sunnuva");
+				GD.Print("This is a comment, so ignore this");
 			}
 			// Code for changing boolean values
 			else if (Regex.IsMatch(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"))
 			{
-				Match boolmatch = Regex.Match(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"); // checks for bool syntax
-				if(boolmatch.Success){
-					string boolletter = boolmatch.Groups[1].Value; // the initial (\w+) will now be saved as boolletter
-					string trueorfalse = boolmatch.Groups[2].Value; // whether boolletter is true or false
-					// checks list of variables for a boolean of the given letter and makes sure it is a boolean
-					if (variables.ContainsKey($"bool {boolletter}") && variables[$"bool {boolletter}"] is bool)
-					{
-						try{
-							bool fool = bool.Parse(trueorfalse); // attempt to parse the input
-							variables[$"bool {boolletter}"] = fool; // gives the bool its new value
-							//sends signal to update value of the boolean
-							EmitSignal(nameof(BoolChangeEventHandler), boolletter, fool);
-						}
-						catch{
-							ErrorMessage($"{trueorfalse} IS NOT A BOOLEAN!!!"); // displays an error message
-							return;
-						}
-						
-					}
-					else{
-						ErrorMessage($" BOOL {boolletter} DOES NOT EXIST!!!"); // displays an error message
-						return;
-					}
-
-				}
+				// runs a method for changing bools
+				TryBoolChange(trimmedLine);
+				break;
 
 			}
 			//Code in case the user wants to set a variable in the list at a certain index to something else
 			else if(Regex.IsMatch(trimmedLine, @"(\w+)\[(\d+)\]\s*=\s*(.+)")){
-				Match indexmatch = Regex.Match(trimmedLine, @"(\w+)\[(\d+)\]\s*=\s*(.+)", RegexOptions.IgnoreCase);
+				Match indexmatch = Regex.Match(trimmedLine, @"(\w+)\[(\d+)\]\s*=\s*(.+)");
 				if(indexmatch.Success)
 				{
 					string listname  = indexmatch.Groups[1].Value;
@@ -286,57 +268,14 @@ public partial class play_r : CharacterBody2D
 					//checks if variables list contains the entered listname and if the entered exists but is actually a list
 					if(variables.ContainsKey(listname) && variables[listname] is List<string> list)
 					{
-						//checks if indexnumber is a really number and if it isn't negative, nor bigger than the list itself
-						if (int.TryParse(indexnumber, out int index) && index >= 0 && index < list.Count)
-						{
-							//checks if the new value is actually valid
-							if(allowedColors.Contains(newvalue)){
-								list[index] = newvalue;
-								Speak($"Updated List");
-								EmitSignal(nameof(ListBotUpdateBallEventHandler), listname, index, newvalue);
-							}else if(TryMatch(newvalue, @"(\w+)\[(\d+)\]", out Match theresult)){
-								string newlistname = theresult.Groups[1].Value;
-								string newindexnumber = theresult.Groups[2].Value;
-								if(variables.ContainsKey(newlistname) && variables[newlistname] is List<string> listtwo){
-									//rest of code
-									if(int.TryParse(newindexnumber, out int number) && number >= 0 && number < listtwo.Count){
-										if(allowedColors.Contains(listtwo[number])){
-											newvalue = listtwo[number];
-											GD.Print($"And the new value is {newvalue}");
-											list[index] = newvalue;
-											Speak($"NEW VALUE IS {newvalue}");
-											// Sends signal to listbot to change values inside of listbot
-											EmitSignal(nameof(ListBotUpdateBallEventHandler), listname, index, newvalue);
-
-										}
-										else{
-											ErrorMessage($"{newvalue} is not a valid colour.");
-										}
-									}
-									else{
-										ErrorMessage($"'number' {newindexnumber} is not a valid index for {listtwo}.");
-
-									}
-
-								}
-								else{
-
-									ErrorMessage($"list {newlistname} does not exist.");
-								}
-							}
-							else
-							{
-								ErrorMessage($"{newvalue} is not a valid colour.");
-							}
-	
-
-						}else{
-							ErrorMessage($"'number' {indexnumber} is not a valid index for {list}.");
-						}
+						GD.Print("STEP 1!!!!");
+						TryParseIndexNumber(list, listname, indexnumber, newvalue);
+						break;
 						
 
 					}else{
 						ErrorMessage($"list {listname} does not exist.");
+						break;
 					}
 				}
 
@@ -344,81 +283,17 @@ public partial class play_r : CharacterBody2D
 			// Did the user say that they wanted to add sumthin????? Is this a list???
 			else if (Regex.IsMatch(trimmedLine, @"(\w+)\.add\((.+)\)")) 
 			{
-				Match addmatch = Regex.Match(trimmedLine, @"(\w+)\.add\((.+)\)"); // checks for the syntax to add stuff to a list
-				if(addmatch.Success)
-				{
-					string listname = addmatch.Groups[1].Value;
-					string valueadded = addmatch.Groups[2].Value.Trim('"'); //removes potential quotes
-					if(variables.ContainsKey(listname) && variables[listname] is List<string> list) // checks if this is an actual list
-					{
-						if(list.Count < 5){ // makes sure list isn't at capacity
-							if(allowedColors.Contains(valueadded)){
-								// adds the colour to the listbot's internal list
-								list.Add(valueadded);
-								GD.Print($"Added the value {valueadded} to {listname}");
-								//Emits signal to visually add ball to the listbot
-								EmitSignal(nameof(ListBotAddBallEventHandler), listname, valueadded);
-							}
-							// checks if temps storage contains the value, then checks if it is a string and if the string is a colour
-							else if(tempStorage.ContainsKey(valueadded) && tempStorage[valueadded] is string && allowedColors.Contains(tempStorage[valueadded])){
-								string colouradded = (tempStorage[valueadded].ToString());
-								// adds the colour to the listbot's internal list
-								list.Add(colouradded);
-								GD.Print($"Added {colouradded} to {listname}");
-								//Emits signal to visually add ball to the listbot
-								EmitSignal(nameof(ListBotAddBallEventHandler), listname, colouradded);
-							}
-							else{
-								ErrorMessage("INVALID COLOUR!!!");
-							}	
-						}
-						else{
-							ErrorMessage("NOT ENOUGH SPACE!!!!");
-						}
-						
-						
-					}
-					else{
-						ErrorMessage("Invalid List Detected!!!!");
-					}
-				}
+				// runs a method that trys to add input to the list
+				TryAddToList(trimmedLine);
+				break;
 
 			}
 			// Did the user say that they wanted to remove sumthin????? Can't be a list?? Right?
 			else if(Regex.IsMatch(trimmedLine,@"(\w+)\.remove\((.+)\)"))
 			{
-				Match removematchy = Regex.Match(trimmedLine,@"(\w+)\.remove\((.+)\)"); // Looks for the correct list remove syntax
-				if(removematchy.Success)
-				{
-					// this makes the first part of the user input the lists name
-					string nameoflist = removematchy.Groups[1].Value;
-					// makes the second part of the user input the value they want to remove
-					string valuename = removematchy.Groups[2].Value.Trim('"');
-					if(variables.ContainsKey(nameoflist) && variables[nameoflist] is List<string> list) // checks if this is an actual list
-					{
-						// if listbot's internal list contains the user input valuename, then remove it
-						if (list.Remove(valuename))
-						{
-							GD.Print($"Removed {valuename} from {nameoflist}");
-							// signal that tells listbot to remove the selected ball
-							EmitSignal(nameof(ListBotRemoveBallEventHandler), nameoflist, valuename);
-						}
-						// checks if the ball the user wants to remove is in temp storage
-						else if(tempStorage.ContainsKey(valuename) && tempStorage[valuename] is string && allowedColors.Contains(tempStorage[valuename])){
-							string colourremoved = (tempStorage[valuename].ToString());
-							GD.Print($"Removed {colourremoved} from {nameoflist}");
-							EmitSignal(nameof(ListBotRemoveBallEventHandler), nameoflist, colourremoved);
-						}
-						else{
-							GD.Print($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
-							ErrorMessage($"NO VALUE NAMED {valuename} IN {nameoflist}!!!!!!!");
-						}
-					}
-					else{
-						GD.Print("ERRORR!!!! WE CAN'T FIND THE LIST!!!!");
-						ErrorMessage("ERRORR!! WE CAN'T FIND THE LIST!!!!");
-					}
-				}
+				// runs a method that trys to remove input from list
+				TryRemoveFromList(trimmedLine);
+				break;
 
 			}
 			else if(trimmedLine.StartsWith("var"))
@@ -435,47 +310,26 @@ public partial class play_r : CharacterBody2D
 						variables[varName] = assignedValue;
 						EmitSignal(nameof(VariableUpdatedEventHandler), varName, value);
 						GD.Print($"Variable {varName} updated to: {assignedValue}");
+						break;
 					}
 					else
 					{
 						GD.Print($"Error: Variable {varName} not found.");
 						ErrorMessage($"Error: Variable {varName} not found.");
+						break;
 					}
 				}
 				else
 				{
 					GD.Print("Invalid variable assignment syntax.");
 					ErrorMessage("Invalid variable assignment syntax.");
+					break;
 					
 				}
 			}
 			else if (Regex.IsMatch(trimmedLine,@"(\w+)\s+(\w+)\s*=\s*(.+)"))
 			{
-				Match newmatch = Regex.Match(trimmedLine,@"(\w+)\s+(\w+)\s*=\s*(.+)");
-				if (newmatch.Success)
-				{
-					string variabletype = newmatch.Groups[1].Value;
-					string variablename = newmatch.Groups[2].Value;
-					string variablevalue = newmatch.Groups[3].Value;
-					if(variables.ContainsKey(variablename)){
-						
-					}
-					else{
-						if(variabletype == "string"){
-							//checks that the newly defined variable to make sure that it isn't in the variables list
-							if(!variables.ContainsKey(variablename))
-							{
-								SetTempStorage(variablename, variablevalue);
-								GD.Print($"Setting variablename {variablename} to variablevalue {variablevalue}");
-							}
-							else{
-								ErrorMessage($"Variable {variablename} already exists");
-							}
-						}
-
-					}
-				}
-
+				TryAddToTempStorage(trimmedLine);
 			}
 			// Handles print statements
 			else if (trimmedLine.StartsWith("print"))
@@ -484,131 +338,116 @@ public partial class play_r : CharacterBody2D
 				if (match.Success)
 				{
 					string printcontent = match.Groups[1].Value.Trim();
-					if (printcontent.StartsWith('"') && printcontent.EndsWith('"'))
-					{
-						// Remove quotes and print
-						string literalText = printcontent.Substring(1, printcontent.Length - 2);
-						ReviewSpeak(literalText);
-					}
-					else
-					{
-						// Otherwise, treat it as a variable name
-						if (variables.ContainsKey(printcontent))
-						{
-							object value = variables[printcontent];
-							ReviewSpeak(value.ToString());
-						}
-						else if (tempStorage.ContainsKey(printcontent))
-						{
-							object value = tempStorage[printcontent];
-							ReviewSpeak(value.ToString());
-						}
-						else
-						{
-							ErrorMessage($"Variable {printcontent} not found.");
-						}
-					}
+					// Remove quotes and print
+					string literalText = printcontent.Substring(1, printcontent.Length - 2);
+					ReviewSpeak(printcontent);
 				}
+			}
+			else{
+				// There is no definition for what was just entered
+				ErrorMessage($"PLAY-R DOES NOT UNDERSTAND {trimmedLine}");
 			}
 
 
 		}
 	}
 
-	
+
 
 	private void ReviewSpeak(string speak){
-		//checks to see if the list is being indexed
-		Match matcho = Regex.Match(speak,@"(\w+)\[(\d+)\]");
-		if(matcho.Success){
-			string lista = matcho.Groups[1].Value;
-			string index = matcho.Groups[2].Value;
-			try{
-				if(variables[lista] is List<string> list){
-					int intdex = int.Parse(index);
-					string printme = list[intdex];
-					Speak(printme);
-					return;
-				}
-				else if(tempStorage[lista] is List<string> list2){
-					int intdex = int.Parse(index);
-					string printme = list2[intdex];
-					Speak(printme);
-					return;
-				}
-				else{
-					ErrorMessage("INVALID LIST DETECTED");
-					return;
-				}
-			}
-			catch
-			{
-				GD.Print($"{lista} does not have an index of {index}");
-				ErrorMessage($"{lista} does not have an index of {index}");
-				return;
-			}
-		}
-		//checks if the dictionary variables contains the stuf you inputted in the print statement
-		if(variables.ContainsKey(speak)) 
+		if(TryMatch(speak,@"(\w+)\[(\d+)\]", out Match matcho))
 		{
-			string varString = variables[speak].ToString();
-
-			//Outputs the contents of the list as a string
-			if(variables[speak] is List<string> list){
-				string output = "";
-				for (int i = 0; i < list.Count; i++){
-					output += list[i];
-					if (i < list.Count - 1)
-					{
-						output += ", ";
-					}
-				}
-				varString = output;
-				GD.Print(output);
-			}
-			// outputs the value assign to the defined variable
-			Speak(varString);
+			SpeakingListIndex(matcho.Groups[1].Value, matcho.Groups[2].Value);
 		}
-		else if(tempStorage.ContainsKey(speak)) 
+		else if(Regex.IsMatch(speak, "^\".*\"$")) {
+			Speak(speak.Substring(1, speak.Length - 2)); // Safely remove leading/trailing quotes
+		}
+		else if(variables.ContainsKey(speak))
 		{
-			string varString = tempStorage[speak].ToString();
-
-			//Outputs the contents of the list as a string
-			if(tempStorage[speak] is List<string> list){
-				string output = "";
-				for (int i = 0; i < list.Count; i++){
-					output += list[i];
-					if (i < list.Count - 1)
-					{
-						output += ", ";
-					}
-				}
-				varString = output;
-				GD.Print(output);
-			}
-			// outputs the value assign to the defined variable
-			Speak(varString);
+			ListOutput(speak);
 		}
-		// if the value the user inputted after print was an integer 
+		else if(tempStorage.ContainsKey(speak))
+		{
+			TempStorageOutput(speak);
+		}
 		else if(int.TryParse(speak, out int result)){
 			Speak(result.ToString());
 		}
-		// checks if there's any math involved
-		else if (speak.Contains("+") || speak.Contains("-") || speak.Contains("*") || speak.Contains("/") && !speak.Contains('"')){
-			try{
-				mathy = EvaluateExpression(speak);
-				GD.Print($"PLAY-R CALCULATES : {speak}");
-				Speak(mathy.ToString());
+		else if(speak.Contains("+") || speak.Contains("-") || speak.Contains("*") || speak.Contains("/") && !speak.Contains('"'))
+		{
+			CalculateAnswer(speak);
+		}
+		else{
+			ErrorMessage($"Variable {speak} not found.");
+		}
+	}
 
+	private void SpeakingListIndex(string lista, string index)
+	{
+		try{
+			if(variables[lista] is List<string> list){
+				int intdex = int.Parse(index);
+				string printme = list[intdex];
+				Speak(printme);
+				return;
 			}
-			catch{
-				GD.Print("ERROR WITH MATH!!!!");
-				ErrorMessage("ERROR WITH MATH!!!!");
+			else if(tempStorage[lista] is List<string> list2){
+				int intdex = int.Parse(index);
+				string printme = list2[intdex];
+				Speak(printme);
+				return;
+			}
+			else{
+				ErrorMessage("INVALID LIST DETECTED");
 				return;
 			}
 		}
-		else{
-			Speak(speak.Trim('"')); //removes the string quotation marks
+		catch
+		{
+			GD.Print($"{lista} does not have an index of {index}");
+			ErrorMessage($"{lista} does not have an index of {index}");
+			return;
+		}
+	}
+
+	private void ListOutput(string speak)
+	{
+		string varString = variables[speak].ToString();
+		//Outputs the contents of the list as a string
+		if(variables[speak] is List<string> list){
+			string output = "";
+			for (int i = 0; i < list.Count; i++){
+				output += list[i];
+				if (i < list.Count - 1)
+				{
+					output += ", ";
+				}
+			}
+			varString = output;
+			GD.Print(output);
+		}
+		// outputs the value assign to the defined variable
+		Speak(varString);
+	}
+
+	private void TempStorageOutput(string speak)
+	{
+		string varString = tempStorage[speak].ToString();
+		Speak(varString);
+	}
+
+	private void CalculateAnswer(string speak) 
+	{
+		try{
+			mathy = EvaluateExpression(speak);
+			GD.Print($"PLAY-R CALCULATES : {speak}");
+			Speak(mathy.ToString());
+
+		}
+		catch{
+			GD.Print("ERROR WITH MATH!!!!");
+			ErrorMessage("ERROR WITH MATH!!!!");
+			return;
 		}
 	}
 
@@ -618,18 +457,20 @@ public partial class play_r : CharacterBody2D
 		return Convert.ToDouble(table.Compute(expression, "")); // Useful for math
 	}
 
-	public void Speak(string text){ // takses the text it will be saying as input
+	public async void Speak(string text){ // takses the text it will be saying as input
 		if(IsAnError){ // Error Messages take priority over speech
 			return;
 		}
 		PurgeDialogue();
-		GD.Print($"PLAY-R SAYS: {text}"); // prints out the text parameter to Godot's console
+		GD.Print($"PLAY-R SAYS: {text}"); // prints   out the text parameter to Godot's console
+		dialogue.dialogue.Text = null;
 		dialogue.Visible = true;
-		EmitSignal(nameof(SpeechEventHandler), text); // sends the inputted text to the environment script, which should send this to the dialogue box script
-		dialogue.MakeText(text);
+		EmitSignal(nameof(SpeechEventHandler), text); // sends the inputted text to the environment script, which should send this to the dialogue box scripts
 		//If an error message is going to appear, it will take priority
 		canceldamessage.Cancel();
-		canceldamessage = new CancellationTokenSource(); //reset token
+		canceldamessage = new CancellationTokenSource(); //reset Token
+		var token = canceldamessage.Token;
+		await dialogue.MakeText(text, token);
 		_ = HideOverheadMessageAfterDelay(canceldamessage.Token);
 	}
 
@@ -677,6 +518,166 @@ public partial class play_r : CharacterBody2D
 		}
 	}
 
+	private void TryBoolChange(string trimmedLine)
+	{
+		Match boolmatch = Regex.Match(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"); // checks for bool syntax
+		if(boolmatch.Success){
+			string boolletter = boolmatch.Groups[1].Value; // the initial (\w+) will now be saved as boolletter
+			string trueorfalse = boolmatch.Groups[2].Value; // whether boolletter is true or false
+			// checks list of variables for a boolean of the given letter and makes sure it is a boolean
+			if (variables.ContainsKey($"bool {boolletter}") && variables[$"bool {boolletter}"] is bool)
+			{
+				try{
+					bool fool = bool.Parse(trueorfalse); // attempt to parse the input
+					variables[$"bool {boolletter}"] = fool; // gives the bool its new value
+					//sends signal to update value of the boolean
+					EmitSignal(nameof(BoolChangeEventHandler), boolletter, fool);
+				}
+				catch{
+					ErrorMessage($"{trueorfalse} IS NOT A BOOLEAN!!!"); // displays an error message
+					return;
+				}
+						
+			}
+			else{
+				ErrorMessage($" BOOL {boolletter} DOES NOT EXIST!!!"); // displays an error message
+				return;
+			}
+
+		}
+	}
+
+	private void TryAddToList(string trimmedLine)
+	{
+		Match addmatch = Regex.Match(trimmedLine, @"(\w+)\.add\((.+)\)"); // checks for the syntax to add stuff to a list
+		if(addmatch.Success)
+		{
+			string listname = addmatch.Groups[1].Value;
+			string valueadded = addmatch.Groups[2].Value.Trim('"'); //removes potential quotes
+			if(variables.ContainsKey(listname) && variables[listname] is List<string> list) // checks if this is an actual list
+			{
+				if(list.Count < 5){ // makes sure list isn't at capacity
+					if(allowedColours.Contains(valueadded)){
+						// adds the colour to the listbot's internal list
+						list.Add(valueadded);
+						GD.Print($"Added the value {valueadded} to {listname}");
+						//Emits signal to visually add ball to the listbot
+						EmitSignal(nameof(ListBotAddBallEventHandler), listname, valueadded);
+					}
+							// checks if temps storage contains the value, then checks if it is a string and if the string is a colour
+					else if(tempStorage.ContainsKey(valueadded) && tempStorage[valueadded] is string && allowedColours.Contains(tempStorage[valueadded])){
+						string colouradded = (tempStorage[valueadded].ToString());
+						// adds the colour to the listbot's internal list
+						list.Add(colouradded);
+						GD.Print($"Added {colouradded} to {listname}");
+						//Emits signal to visually add ball to the listbot
+						EmitSignal(nameof(ListBotAddBallEventHandler), listname, colouradded);
+					}
+					else{
+						GD.Print($"{valueadded} is now illegal");
+						ErrorMessage("INVALID COLOUR!!!");
+					}	
+				}
+				else{
+					ErrorMessage("NOT ENOUGH SPACE!!!!");
+				}
+						
+						
+			}
+			else{
+				ErrorMessage("Invalid List Detected!!!!");
+			}
+		}
+	}
+
+	private void TryRemoveFromList(string trimmedLine)
+	{
+		Match removematchy = Regex.Match(trimmedLine,@"(\w+)\.remove\((.+)\)"); // Looks for the correct list remove syntax
+		if(removematchy.Success)
+		{
+			// this makes the first part of the user input the lists name
+			string nameoflist = removematchy.Groups[1].Value;
+			// makes the second part of the user input the value they want to remove
+			string valuename = removematchy.Groups[2].Value.Trim('"');
+			if(variables.ContainsKey(nameoflist) && variables[nameoflist] is List<string> list) // checks if this is an actual list
+			{
+				// if listbot's internal list contains the user input valuename, then remove it
+				if (list.Remove(valuename))
+				{
+					GD.Print($"Removed {valuename} from {nameoflist}");
+					// signal that tells listbot to remove the selected ball
+					EmitSignal(nameof(ListBotRemoveBallEventHandler), nameoflist, valuename);
+				}
+				// checks if the ball the user wants to remove is in temp storage
+				else if(tempStorage.ContainsKey(valuename) && tempStorage[valuename] is string && allowedColours.Contains(tempStorage[valuename])){
+					string colourremoved = (tempStorage[valuename].ToString());
+					if (list.Remove(colourremoved)) // removes the colour from the listbot's list
+					{
+						GD.Print($"Removed {colourremoved} from {nameoflist}");
+						// Sends signal so that listbot container can destroy visual representation of the colour
+						EmitSignal(nameof(ListBotRemoveBallEventHandler), nameoflist, colourremoved);
+
+					}
+					else{
+						// This part
+						ErrorMessage($"string {colourremoved} is not in list");
+					}
+
+				}
+				else{
+					GD.Print($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
+					ErrorMessage($"NO VALUE NAMED {valuename} IN {nameoflist}!!!!!!!");
+				}
+			}
+			else{
+				GD.Print("ERRORR!!!! WE CAN'T FIND THE LIST!!!!");
+				ErrorMessage("ERRORR!! WE CAN'T FIND THE LIST!!!!");
+			}
+		}
+	}
+
+	private void TryAddToTempStorage(string trimmedLine)
+	{
+		Match newmatch = Regex.Match(trimmedLine,@"(\w+)\s+(\w+)\s*=\s*(.+)");
+		if (newmatch.Success)
+		{
+			string variabletype = newmatch.Groups[1].Value;
+			string variablename = newmatch.Groups[2].Value;
+			string variablevalue = newmatch.Groups[3].Value;
+			if(variables.ContainsKey(variablename)){
+				// displays that the variable name  entered already exists in scene
+				ErrorMessage($"Variable {variablename} already exists");
+					
+			}
+			else{
+				if(variabletype == "string"){
+					if ((variablevalue.StartsWith("\"") && variablevalue.EndsWith("\"")) || (variablevalue.StartsWith("\'") && variablevalue.EndsWith("\'"))) {
+						variablevalue = variablevalue.Substring(1, variablevalue.Length - 2);
+						//checks that the newly defined variable to make sure that it isn't in the variables list
+						SetTempStorage(variablename, variablevalue);
+						GD.Print($"Setting variablename {variablename} to variablevalue {variablevalue}");
+					}
+					else{
+						ErrorMessage($"INVALID INPUT FOR STRING!");
+						
+					}
+				}
+				else if(variabletype == "int")
+				{
+					try{
+						int truenumber = int.Parse(variablevalue);
+						SetTempStorage(variablename, truenumber);
+						GD.Print($"Setting variablename {variablename} to variablevalue {truenumber}");
+					}catch{
+						ErrorMessage($"{variablevalue} is not a number");
+					}
+						
+				}
+
+			}
+		}
+	}
+
 	private object ParseValue(string value)
 	{
 		// Try parsing as integer
@@ -705,5 +706,103 @@ public partial class play_r : CharacterBody2D
 		}
 		// Otherwise, treat it as a string and remove quotation marks
 		return value.Trim('"');
+	}
+	private void TryParseIndexNumber(List<string> list, string listname, string indexnumber, string newvalue)
+	{
+		if (int.TryParse(indexnumber, out int index) && index >= 0 && index < list.Count)
+		{
+			GD.Print("STEP 2!!!!");
+			CheckAllowedColours(list, listname, index, newvalue);
+		}
+		else
+		{
+			GD.Print("STEP 2!!!!");
+			CheckTempStorage(list, listname, indexnumber, newvalue);
+		}
+
+	}
+
+	private void CheckTempStorage(List<string> list, string listname, string indexnumber, string newvalue)
+	{
+		if (tempStorage.ContainsKey(indexnumber) && tempStorage[indexnumber] is int)
+		{
+			int actualindexnumber = (int)tempStorage[indexnumber]; // Explicitly cast to int
+
+			if (actualindexnumber >= 0 && actualindexnumber < list.Count)
+			{
+				GD.Print("STEP 3!!!!");
+				CheckAllowedColours(list, listname, actualindexnumber, newvalue);
+			}
+			else
+			{
+				ErrorMessage($"'number' {indexnumber} is out of range for {listname}. Valid range: 0 to {list.Count - 1}.");
+			}
+		}
+		else
+		{
+			ErrorMessage($"'{indexnumber}' is not a valid integer index for {listname}.");
+		}
+	}
+
+	private void CheckAllowedColours(List<string> list, string listname, int index, string newvalue)
+	{
+		if(allowedColours.Contains(newvalue)){
+			list[index] = newvalue;
+			GD.Print("STEP 4!!!!");
+			Speak($"Updated List");
+			EmitSignal(nameof(ListBotUpdateBallEventHandler), listname, index, newvalue);
+		}
+		else if(tempStorage.ContainsKey(newvalue) && tempStorage[newvalue] is string && allowedColours.Contains(tempStorage[newvalue])){
+			string colourtoupdate = (tempStorage[newvalue].ToString());
+			list[index] = colourtoupdate;
+			GD.Print("STEP 4!!!!");
+			Speak($"Updated List");
+			EmitSignal(nameof(ListBotUpdateBallEventHandler), listname, index, colourtoupdate);
+		}
+		else{
+			CheckIfListIndex(list, listname, index, newvalue);
+		}
+	}
+	private void CheckIfListIndex(List<string> list, string listname, int index, string newvalue)
+	{
+		if(TryMatch(newvalue, @"(\w+)\[(\d+)\]", out Match theresult)){
+			GD.Print("STEP 5!!!!");
+			string newlistname = theresult.Groups[1].Value;
+			string newindexnumber = theresult.Groups[2].Value;
+			CheckIfActualList(list, listname, index, newvalue, newlistname, newindexnumber);
+		}
+		else
+		{
+			ErrorMessage($"{newvalue} is not a valid colour.");
+		}
+	}
+
+
+	private void CheckIfActualList(List<string> list, string listname, int index, string newvalue, string newlistname, string newindexnumber)
+	{
+		if(variables.ContainsKey(newlistname) && variables[newlistname] is List<string> listtwo){
+		//rest of code
+			if(int.TryParse(newindexnumber, out int number) && number >= 0 && number < listtwo.Count){
+				if(allowedColours.Contains(listtwo[number])){
+					GD.Print("STEP 6!!!!");
+					newvalue = listtwo[number];
+					GD.Print($"And the new value is {newvalue}");
+					list[index] = newvalue;
+					Speak($"NEW VALUE IS {newvalue}");
+					// Sends signal to listbot to change values inside of listbot
+					EmitSignal(nameof(ListBotUpdateBallEventHandler), listname, index, newvalue);
+				}
+				else{
+					ErrorMessage($"{newvalue} is not a valid colour.");
+				}
+			}
+			else{
+				ErrorMessage($"'number' {newindexnumber} is not a valid index for {listtwo}.");
+			}
+
+		}
+		else{
+			ErrorMessage($"list {newlistname} does not exist.");
+		}
 	}
 }
