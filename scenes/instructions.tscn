@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://duuhkfm0sievn"]
+
+[ext_resource type="Texture2D" uid="uid://slftgyoa0nqj" path="res://assets/Buttons and Boxes/Display Instructions.png" id="1_vygwd"]
+
+[node name="Instructions" type="Sprite2D"]
+texture = ExtResource("1_vygwd")

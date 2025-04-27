@@ -100,7 +100,7 @@ public partial class play_r : CharacterBody2D
 		variables[key] = value;
 	}
 
-	public void SetTempStorage(string storee, object type)
+	public void SetTempStorage(string storee, object type) 
 	{
 		tempStorage[storee] = type;
 	}
@@ -246,13 +246,18 @@ public partial class play_r : CharacterBody2D
 			if (trimmedLine.StartsWith("#")) // checks if player is making a comment
 			{
 				GD.Print("This is a comment, so ignore this");
+				return;
 			}
 			// Code for changing boolean values
 			else if (Regex.IsMatch(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"))
 			{
-				// runs a method for changing bools
-				TryBoolChange(trimmedLine);
-				break;
+				// trys to runs a method for changing bools
+				if(TryBoolChange(trimmedLine)){
+					return;
+				}
+				else{
+					return;
+				}
 
 			}
 			//Code in case the user wants to set a variable in the list at a certain index to something else
@@ -270,12 +275,12 @@ public partial class play_r : CharacterBody2D
 					{
 						GD.Print("STEP 1!!!!");
 						TryParseIndexNumber(list, listname, indexnumber, newvalue);
-						break;
+						return;
 						
 
 					}else{
 						ErrorMessage($"list {listname} does not exist.");
-						break;
+						return;
 					}
 				}
 
@@ -285,7 +290,7 @@ public partial class play_r : CharacterBody2D
 			{
 				// runs a method that trys to add input to the list
 				TryAddToList(trimmedLine);
-				break;
+				return;
 
 			}
 			// Did the user say that they wanted to remove sumthin????? Can't be a list?? Right?
@@ -293,7 +298,7 @@ public partial class play_r : CharacterBody2D
 			{
 				// runs a method that trys to remove input from list
 				TryRemoveFromList(trimmedLine);
-				break;
+				return;
 
 			}
 			else if(trimmedLine.StartsWith("var"))
@@ -310,26 +315,27 @@ public partial class play_r : CharacterBody2D
 						variables[varName] = assignedValue;
 						EmitSignal(nameof(VariableUpdatedEventHandler), varName, value);
 						GD.Print($"Variable {varName} updated to: {assignedValue}");
-						break;
+						return;
 					}
 					else
 					{
 						GD.Print($"Error: Variable {varName} not found.");
 						ErrorMessage($"Error: Variable {varName} not found.");
-						break;
+						return;
 					}
 				}
 				else
 				{
 					GD.Print("Invalid variable assignment syntax.");
 					ErrorMessage("Invalid variable assignment syntax.");
-					break;
+					return;
 					
 				}
 			}
 			else if (Regex.IsMatch(trimmedLine,@"(\w+)\s+(\w+)\s*=\s*(.+)"))
 			{
 				TryAddToTempStorage(trimmedLine);
+				return;
 			}
 			// Handles print statements
 			else if (trimmedLine.StartsWith("print"))
@@ -341,14 +347,11 @@ public partial class play_r : CharacterBody2D
 					// Remove quotes and print
 					string literalText = printcontent.Substring(1, printcontent.Length - 2);
 					ReviewSpeak(printcontent);
+					return;
 				}
 			}
-			else{
-				// There is no definition for what was just entered
-				ErrorMessage($"PLAY-R DOES NOT UNDERSTAND {trimmedLine}");
-			}
-
-
+			// There is no definition for what was just entered
+			ErrorMessage($"PLAY-R DOES NOT UNDERSTAND {trimmedLine}");
 		}
 	}
 
@@ -518,7 +521,7 @@ public partial class play_r : CharacterBody2D
 		}
 	}
 
-	private void TryBoolChange(string trimmedLine)
+	private bool TryBoolChange(string trimmedLine)
 	{
 		Match boolmatch = Regex.Match(trimmedLine, @"bool\s+(\w+)\s*=\s*(.+)"); // checks for bool syntax
 		if(boolmatch.Success){
@@ -532,19 +535,21 @@ public partial class play_r : CharacterBody2D
 					variables[$"bool {boolletter}"] = fool; // gives the bool its new value
 					//sends signal to update value of the boolean
 					EmitSignal(nameof(BoolChangeEventHandler), boolletter, fool);
+					return true;
 				}
 				catch{
 					ErrorMessage($"{trueorfalse} IS NOT A BOOLEAN!!!"); // displays an error message
-					return;
+					return false;
 				}
 						
 			}
 			else{
 				ErrorMessage($" BOOL {boolletter} DOES NOT EXIST!!!"); // displays an error message
-				return;
+				return false;
 			}
 
 		}
+		return false;
 	}
 
 	private void TryAddToList(string trimmedLine)

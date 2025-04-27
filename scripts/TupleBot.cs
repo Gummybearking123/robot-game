@@ -11,7 +11,7 @@ using Godot;
 public partial class TupleBot : AnimatableBody2D
 {
 	private bool isHovering = false;
-	public List<string> tupleRoonie = new List<string>();
+	public List<string> tuplovania = new List<string>();
 	private PanelContainer panel;
 	private Area2D detect;
 	public TupleBotContainer container; // Notice: now using TupleBotContainer
@@ -32,10 +32,10 @@ public partial class TupleBot : AnimatableBody2D
 	public void PrintTuplez()
 	{
 		output = "[ ";
-		for (int i = 0; i < tupleRoonie.Count; i++)
+		for (int i = 0; i < tuplovania.Count; i++)
 		{
-			output += tupleRoonie[i];
-			if (i < tupleRoonie.Count - 1)
+			output += tuplovania[i];
+			if (i < tuplovania.Count - 1)
 			{
 				output += ", ";
 			}
@@ -47,6 +47,7 @@ public partial class TupleBot : AnimatableBody2D
 
 	public void AddBall(string colour)
 	{
+		tuplovania.Add(colour);
 		container.Colourz = colour;
 		container.SpawnBall(new Vector2(0, 500));
 		container.Colourz = null;

@@ -20,6 +20,7 @@ public partial class LevelOne : Node2D
 
 		[Export] FlagPole flagpole;
 		[Export] LevelComplete lvlcomplete;
+		[Export] Arrow arrowhead;
 		string savedScript;
 
 		[Signal]

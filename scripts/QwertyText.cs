@@ -49,6 +49,9 @@ public partial class QwertyText : Node2D
 			{"listfill", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listfill")},
 			{"listfull", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listfull")},
 			{"listend", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listend")},
+			{"platform", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "platform")},
+			{"tuple", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "tuple")},
+			{"tuplecont", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "tuplecont")},
 
 		};
 
@@ -71,13 +74,11 @@ public partial class QwertyText : Node2D
 		string realscript = ProjectSettings.GlobalizePath(tutorialScript);
 		GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
 			// Write the tutorial text to the file
-		/*string tutorialText = @"Oh great, another walking toaster for me to babysit. Lucky me.
-		Welcome to PLAY-R, where I—QWERTY, your vastly superior virtual assistant—will attempt to teach you the basics without losing my circuits.
-		Let's see if your vocal processor even works. Start with a simple message.
-		Drumroll, please... Hello World!
-		To print this masterpiece of programming, type exactly: print(""Hello World"").
-		Yes, with the parentheses. Yes, with the quotes. No, you can't freestyle it. Now, try not to mess this up! print(""Hello World"")"; */
-		tutorialText =@"Skipped the tutorial";
+		string tutorialText = @"Welcome to PLAY-R, where I, QWERTY, your vastly superior virtual assistant—will attempt to teach you the basics of coding.
+		Let's see if your vocal processor even works. Try outputting a simple message.
+		There will be a button for you to press in the top left.
+		To output a message, type exactly: print(""Hello World"").";
+		//tutorialText =@"Skipped the tutorial";
 		try
 		{
 			File.WriteAllText(realscript, tutorialText);
@@ -124,6 +125,43 @@ public partial class QwertyText : Node2D
 		//Read(output); not just reading the whole text file
 		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
 		GD.Print("CONT TUTORIAL DIALOGUE CHUNKS!!!!!!");
+		DisplayDaNextChunk();
+	}
+
+	public void Platform(){
+		scene = "platform";
+		GD.Print("platform segment"); texty.Text = "";
+		texty.Text = "";
+		tutorialText = @"Fun Fact, you can use your mouse cursor to hover over certain elements!
+		In this level you can interact with a variable called movingplat. Non robotic objects like this will need to be referred to with the 'var' keyword!
+		The platform takes integers and uses them to change the speed of the platform.
+		Currently, it has a speed of zero, hence it isn't moving. So "; 
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("Ending the basic tutorial section now!"); 
+		DisplayDaNextChunk();
+	}
+
+	public void TupleBot(){
+		scene = "tuple";
+		GD.Print("tuplebot"); texty.Text = "";
+		texty.Text = "";
+		tutorialText = @"Tuplebots differ listbots in how they store their information!
+		Lists are much more customisable with the ability to change their size and the types of info they store.
+		Tuples have fixed sizes and information within them cannot be editted in any way.
+		In this project, however the size of the lists are fixed, but that is for the sake of making the concept simpler.
+		Change the content of the listbot to be the same as the tuplebot"; 
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("Tupling the bot"); 
+		DisplayDaNextChunk();
+	}
+
+	public void TupleCont(){
+		scene = "tuplecont";
+		GD.Print("tuplebot lvl end"); texty.Text = "";
+		texty.Text = "";
+		tutorialText = @"Fantastic! I will let you get on with the rest of the level now."; 
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		GD.Print("Tupling the bot... again"); 
 		DisplayDaNextChunk();
 	}
 

@@ -1,15 +1,18 @@
-[gd_scene load_steps=18 format=3 uid="uid://dsc4ng2bf7xfn"]
+[gd_scene load_steps=21 format=3 uid="uid://dsc4ng2bf7xfn"]
 
 [ext_resource type="Script" path="res://scripts/Level2_3.cs" id="1_2fhkg"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_8i6fb"]
 [ext_resource type="Texture2D" uid="uid://bd3621fmr138c" path="res://assets/TileMap.png" id="2_1d5cd"]
 [ext_resource type="Texture2D" uid="uid://bk5kckique8f5" path="res://assets/Tiles and Platforms/TileMap Cont.png" id="3_6xnym"]
+[ext_resource type="PackedScene" uid="uid://c8fyognp42tgc" path="res://scenes/Big Boy Scenes/level_complete.tscn" id="3_t8k80"]
 [ext_resource type="PackedScene" uid="uid://cyhlwirdeagai" path="res://scenes/killzone.tscn" id="4_7eayc"]
 [ext_resource type="PackedScene" uid="uid://b4lyvv86wdb7n" path="res://scenes/canvas_layer.tscn" id="5_8w10t"]
 [ext_resource type="PackedScene" uid="uid://brfle5oa2ueou" path="res://scenes/list_bot.tscn" id="6_5eoo1"]
 [ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="7_38r5f"]
 [ext_resource type="PackedScene" uid="uid://dm0v7r3alf027" path="res://scenes/tuple_bot.tscn" id="8_er6pe"]
 [ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="10_jf0y6"]
+[ext_resource type="PackedScene" uid="uid://mp4dgmx0phn1" path="res://scenes/flag_pole.tscn" id="12_672h3"]
+[ext_resource type="PackedScene" uid="uid://5mmlk1bot06m" path="res://scenes/playcoin.tscn" id="13_n8334"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jpr6s"]
 texture = ExtResource("2_1d5cd")
@@ -376,13 +379,15 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.698039, 0.333333, 0.0901961, 1)
 
-[node name="Level 2-3" type="Node2D" node_paths=PackedStringArray("code", "player", "qwerty", "listbot", "tupleBot")]
+[node name="Level 2-3" type="Node2D" node_paths=PackedStringArray("code", "player", "qwerty", "listbot", "tupleBot", "flagpole", "lvlcomplete")]
 script = ExtResource("1_2fhkg")
 code = NodePath("CodeUI")
 player = NodePath("PLAY-R")
 qwerty = NodePath("QWERTY")
 listbot = NodePath("ListBot")
 tupleBot = NodePath("ListBot/TupleBot")
+flagpole = NodePath("FlagPole")
+lvlcomplete = NodePath("PLAY-R/LevelComplete")
 
 [node name="PLAY-R" parent="." instance=ExtResource("1_8i6fb")]
 z_index = 5
@@ -394,10 +399,15 @@ zoom = Vector2(1.5, 1.5)
 limit_bottom = 365
 position_smoothing_enabled = true
 
+[node name="LevelComplete" parent="PLAY-R" instance=ExtResource("3_t8k80")]
+visible = false
+offset_top = -103.0
+offset_bottom = -103.0
+
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_j3rdt")
 format = 2
-layer_0/tile_data = PackedInt32Array(327676, 393216, 2, 393212, 393216, 3, 327677, 458752, 2, 393213, 458752, 3, 327678, 458752, 2, 393214, 458752, 3, 327679, 458752, 2, 393215, 458752, 3, 262144, 458752, 2, 327680, 458752, 3, 262145, 458752, 2, 327681, 458752, 3, 262146, 458752, 2, 327682, 458752, 3, 262147, 458752, 2, 327683, 458752, 3, 262148, 458752, 2, 327684, 458752, 3, 262149, 458752, 2, 327685, 458752, 3, 262150, 458752, 2, 327686, 458752, 3, 262151, 458752, 2, 327687, 458752, 3, 262152, 458752, 2, 327688, 458752, 3, 262153, 458752, 2, 327689, 458752, 3, 262154, 458752, 2, 327690, 458752, 3, 262155, 458752, 2, 327691, 458752, 3, 262156, 458752, 2, 327692, 458752, 3, 262157, 458752, 2, 327693, 458752, 3, 262174, 458752, 2, 327710, 458752, 3, 262175, 458752, 2, 327711, 458752, 3, 262176, 524288, 2, 327712, 524288, 3, 262158, 458752, 2, 327694, 458752, 3, 262159, 524288, 2, 327695, 524288, 3)
+layer_0/tile_data = PackedInt32Array(327676, 393216, 2, 393212, 393216, 3, 327677, 458752, 2, 393213, 458752, 3, 327678, 458752, 2, 393214, 458752, 3, 327679, 458752, 2, 393215, 458752, 3, 262144, 458752, 2, 327680, 458752, 3, 262145, 458752, 2, 327681, 458752, 3, 262146, 458752, 2, 327682, 458752, 3, 262147, 458752, 2, 327683, 458752, 3, 262148, 458752, 2, 327684, 458752, 3, 262149, 458752, 2, 327685, 458752, 3, 262150, 458752, 2, 327686, 458752, 3, 262151, 458752, 2, 327687, 458752, 3, 262152, 458752, 2, 327688, 458752, 3, 262153, 458752, 2, 327689, 458752, 3, 262154, 458752, 2, 327690, 458752, 3, 262155, 458752, 2, 327691, 458752, 3, 262156, 458752, 2, 327692, 458752, 3, 262157, 458752, 2, 327693, 458752, 3, 262158, 458752, 2, 327694, 458752, 3, 262159, 524288, 2, 327695, 524288, 3, 262180, 589824, 0, 327716, 589824, 1, 262181, 655360, 0, 327717, 655360, 1, 262182, 655360, 0, 327718, 655360, 1, 262183, 655360, 0, 327719, 655360, 1, 262184, 655360, 0, 327720, 655360, 1, 262185, 655360, 0, 327721, 655360, 1, 262186, 655360, 0, 327722, 655360, 1, 262187, 655360, 0, 327723, 655360, 1, 262188, 655360, 0, 327724, 655360, 1, 262189, 655360, 0, 327725, 655360, 1, 262190, 655360, 0, 327726, 655360, 1, 262191, 655360, 0, 327727, 655360, 1, 262192, 655360, 0, 327728, 655360, 1, 262193, 655360, 0, 327729, 655360, 1, 327698, 393216, 0, 393234, 393216, 1, 327699, 458752, 0, 393235, 458752, 1, 327700, 458752, 0, 393236, 458752, 1, 327701, 458752, 0, 393237, 458752, 1, 327702, 458752, 0, 393238, 458752, 1, 327703, 458752, 0, 393239, 458752, 1, 327704, 458752, 0, 393240, 458752, 1, 327705, 458752, 0, 393241, 458752, 1, 327706, 458752, 0, 393242, 458752, 1, 327707, 458752, 0, 393243, 458752, 1, 327708, 458752, 0, 393244, 458752, 1, 327709, 458752, 0, 393245, 458752, 1, 327710, 458752, 0, 393246, 458752, 1, 327711, 458752, 0, 393247, 458752, 1, 327712, 458752, 0, 393248, 458752, 1, 327713, 458752, 0, 393249, 458752, 1, 327714, 524288, 0, 393250, 524288, 1, 262194, 655360, 0, 327730, 655360, 1, 262195, 655360, 0, 327731, 655360, 1, 262196, 655360, 0, 327732, 655360, 1, 262197, 720896, 0, 327733, 720896, 1)
 
 [node name="TileMapLayers" type="TileMap" parent="TileMap"]
 tile_set = SubResource("TileSet_lv2b3")
@@ -463,5 +473,25 @@ text = "tuplebot
 
 [node name="QWERTY" parent="." instance=ExtResource("10_jf0y6")]
 position = Vector2(464, 32)
+
+[node name="FlagPole" parent="." instance=ExtResource("12_672h3")]
+position = Vector2(1624, 120)
+
+[node name="Coins" type="Node" parent="."]
+
+[node name="PlayCoin" parent="Coins" instance=ExtResource("13_n8334")]
+position = Vector2(856, 144)
+
+[node name="PlayCoin2" parent="Coins" instance=ExtResource("13_n8334")]
+position = Vector2(464, 112)
+
+[node name="PlayCoin3" parent="Coins" instance=ExtResource("13_n8334")]
+position = Vector2(-32, 112)
+
+[node name="PlayCoin4" parent="Coins" instance=ExtResource("13_n8334")]
+position = Vector2(976, 144)
+
+[node name="PlayCoin5" parent="Coins" instance=ExtResource("13_n8334")]
+position = Vector2(1424, 112)
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://ceh2dwd3pnt5l"]
+[gd_scene load_steps=17 format=3 uid="uid://ceh2dwd3pnt5l"]
 
 [ext_resource type="Script" path="res://scripts/LevelOne.cs" id="1_6f5bl"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="2_28w4a"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="8_vx7yo"]
 [ext_resource type="PackedScene" uid="uid://mp4dgmx0phn1" path="res://scenes/flag_pole.tscn" id="9_sld3k"]
 [ext_resource type="PackedScene" uid="uid://5mmlk1bot06m" path="res://scenes/playcoin.tscn" id="10_u07xb"]
+[ext_resource type="PackedScene" uid="uid://mx04rie8uv7q" path="res://scenes/arrow.tscn" id="11_bujf1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_748ru"]
 texture = ExtResource("4_pukwu")
@@ -365,10 +366,11 @@ sources/0 = SubResource("TileSetAtlasSource_43djj")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_878h8"]
 
-[node name="LevelOne" type="Node2D" node_paths=PackedStringArray("flagpole", "lvlcomplete")]
+[node name="LevelOne" type="Node2D" node_paths=PackedStringArray("flagpole", "lvlcomplete", "arrowhead")]
 script = ExtResource("1_6f5bl")
 flagpole = NodePath("FlagPole")
 lvlcomplete = NodePath("PLAY-R/LevelComplete")
+arrowhead = NodePath("Arrow")
 
 [node name="PLAY-R" parent="." instance=ExtResource("2_28w4a")]
 z_index = 5
@@ -434,5 +436,11 @@ position = Vector2(1232, 136)
 
 [node name="PlayCoin5" parent="Coins" instance=ExtResource("10_u07xb")]
 position = Vector2(1296, 136)
+
+[node name="Arrow" parent="." instance=ExtResource("11_bujf1")]
+position = Vector2(-608, -24)
+scale = Vector2(1, 1)
+autoplay = "down"
+frame_progress = 0.773552
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

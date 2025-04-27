@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://daammrtqxe4wi"]
+[gd_scene load_steps=30 format=3 uid="uid://daammrtqxe4wi"]
 
 [ext_resource type="Script" path="res://scripts/Level3_2.cs" id="1_5kxe4"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_iqf4n"]
@@ -12,6 +12,13 @@
 [ext_resource type="PackedScene" uid="uid://dxf2ta00bhsh5" path="res://scenes/bot_barria.tscn" id="9_o1ase"]
 [ext_resource type="Script" path="res://scripts/BotBarria1.cs" id="10_40vpw"]
 [ext_resource type="PackedScene" uid="uid://mp4dgmx0phn1" path="res://scenes/flag_pole.tscn" id="11_65av7"]
+[ext_resource type="PackedScene" uid="uid://b44qee0h1l3k5" path="res://scenes/bool_bot_b.tscn" id="13_05hqy"]
+[ext_resource type="PackedScene" uid="uid://dt8jvl7cy04st" path="res://scenes/bool_bot_c.tscn" id="14_r68ki"]
+[ext_resource type="PackedScene" uid="uid://duuhkfm0sievn" path="res://scenes/instructions.tscn" id="15_0rmxb"]
+[ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="16_87umc"]
+[ext_resource type="PackedScene" uid="uid://b3uolcc1phewi" path="res://scenes/platform.tscn" id="17_iehf5"]
+[ext_resource type="Script" path="res://scripts/movingplat.cs" id="18_bee6v"]
+[ext_resource type="PackedScene" uid="uid://5mmlk1bot06m" path="res://scenes/playcoin.tscn" id="19_fob8p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_udb4a"]
 texture = ExtResource("3_fxsn5")
@@ -367,13 +374,67 @@ sources/0 = SubResource("TileSetAtlasSource_lfryj")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pr6hv"]
 
-[node name="Level 3-2" type="Node2D" node_paths=PackedStringArray("code", "player", "qwerty", "boolA", "barria1", "flagpole", "lvlcomplete")]
+[sub_resource type="Animation" id="Animation_f1ihj"]
+resource_name = "plat move"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.0333333, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(736, 168), Vector2(1392, 168)]
+}
+
+[sub_resource type="Animation" id="Animation_tdjo5"]
+length = 1.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(736, 168), Vector2(1344, 168)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6phdn"]
+_data = {
+"RESET": SubResource("Animation_tdjo5"),
+"plat move": SubResource("Animation_f1ihj")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jl48"]
+bg_color = Color(0.698039, 0.333333, 0.0901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t7mt6"]
+bg_color = Color(0.866667, 0.415686, 0.117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.698039, 0.333333, 0.0901961, 1)
+
+[node name="Level 3-2" type="Node2D" node_paths=PackedStringArray("code", "player", "qwerty", "boolA", "boolB", "boolC", "plat", "barria1", "barria2", "flagpole", "lvlcomplete")]
 script = ExtResource("1_5kxe4")
 code = NodePath("CodeUI")
 player = NodePath("PLAY-R")
 qwerty = NodePath("QWERTY")
-boolA = NodePath("BoolBotA")
-barria1 = NodePath("BotBarria1")
+boolA = NodePath("BoolBots/BoolBotA")
+boolB = NodePath("BoolBots/BoolBotB")
+boolC = NodePath("BoolBots/BoolBotC")
+plat = NodePath("movingplat")
+barria1 = NodePath("Barriers/BotBarria1")
+barria2 = NodePath("Barriers/BotBarria2")
 flagpole = NodePath("FlagPole")
 lvlcomplete = NodePath("PLAY-R/LevelComplete")
 
@@ -395,7 +456,7 @@ offset_bottom = -103.0
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_hlo7j")
 format = 2
-layer_0/tile_data = PackedInt32Array(327672, 0, 2, 393208, 0, 3, 327673, 65536, 2, 393209, 65536, 3, 327674, 65536, 2, 393210, 65536, 3, 327675, 65536, 2, 393211, 65536, 3, 327676, 65536, 2, 393212, 65536, 3, 327677, 65536, 2, 393213, 65536, 3, 327678, 65536, 2, 393214, 65536, 3, 327679, 65536, 2, 393215, 65536, 3, 262144, 65536, 2, 327680, 65536, 3, 262145, 65536, 2, 327681, 65536, 3, 262146, 65536, 2, 327682, 65536, 3, 262148, 65536, 2, 327684, 65536, 3, 262149, 65536, 2, 327685, 65536, 3, 262150, 65536, 2, 327686, 65536, 3, 262151, 65536, 2, 327687, 65536, 3, 262152, 65536, 2, 327688, 65536, 3, 262153, 65536, 2, 327689, 65536, 3, 262154, 65536, 2, 327690, 65536, 3, 262155, 65536, 2, 327691, 65536, 3, 262156, 65536, 2, 327692, 65536, 3, 262157, 65536, 2, 327693, 65536, 3, 262158, 65536, 2, 327694, 65536, 3, 262159, 65536, 2, 327695, 65536, 3, 262160, 65536, 2, 327696, 65536, 3, 262161, 65536, 2, 327697, 65536, 3, 262162, 65536, 2, 327698, 65536, 3, 262163, 65536, 2, 327699, 65536, 3, 262164, 65536, 2, 327700, 65536, 3, 262165, 65536, 2, 327701, 65536, 3, 262166, 65536, 2, 327702, 65536, 3, 262167, 65536, 2, 327703, 65536, 3, 262168, 65536, 2, 327704, 65536, 3, 262169, 65536, 2, 327705, 65536, 3, 262170, 65536, 2, 327706, 65536, 3, 262171, 65536, 2, 327707, 65536, 3, 262172, 65536, 2, 327708, 65536, 3, 262173, 65536, 2, 327709, 65536, 3, 262174, 131072, 2, 327710, 131072, 3)
+layer_0/tile_data = PackedInt32Array(262148, 65536, 2, 327684, 65536, 3, 262149, 65536, 2, 327685, 65536, 3, 262150, 65536, 2, 327686, 65536, 3, 262151, 65536, 2, 327687, 65536, 3, 262152, 65536, 2, 327688, 65536, 3, 262153, 65536, 2, 327689, 65536, 3, 262154, 65536, 2, 327690, 65536, 3, 262155, 65536, 2, 327691, 65536, 3, 262156, 65536, 2, 327692, 65536, 3, 262157, 65536, 2, 327693, 65536, 3, 262158, 65536, 2, 327694, 65536, 3, 262159, 65536, 2, 327695, 65536, 3, 262160, 65536, 2, 327696, 65536, 3, 262161, 65536, 2, 327697, 65536, 3, 262162, 65536, 2, 327698, 65536, 3, 262163, 65536, 2, 327699, 65536, 3, 262190, 65536, 2, 327726, 65536, 3, 262191, 65536, 2, 327727, 65536, 3, 262192, 65536, 2, 327728, 65536, 3, 262193, 131072, 2, 327729, 131072, 3, 327677, 0, 2, 393213, 0, 3, 327678, 65536, 2, 393214, 65536, 3, 327679, 65536, 2, 393215, 65536, 3, 262144, 65536, 2, 327680, 65536, 3, 262145, 65536, 2, 327681, 65536, 3, 262146, 65536, 2, 327682, 65536, 3, 262147, 65536, 2, 327683, 65536, 3, 262164, 131072, 2, 327700, 131072, 3, 262189, 0, 2, 327725, 0, 3)
 
 [node name="TileMapLayers" type="TileMap" parent="TileMap"]
 tile_set = SubResource("TileSet_igpe3")
@@ -416,19 +477,104 @@ shape = SubResource("WorldBoundaryShape2D_pr6hv")
 one_way_collision_margin = 0.0
 debug_color = Color(0.677827, 0, 0.0570132, 0.42)
 
-[node name="BoolBotA" parent="." instance=ExtResource("6_g8fyl")]
-position = Vector2(488, -64)
-
 [node name="CodeUI" parent="." instance=ExtResource("7_nxocl")]
 
 [node name="QWERTY" parent="." instance=ExtResource("8_rh1nw")]
+visible = false
 position = Vector2(464, 96)
 
-[node name="BotBarria1" parent="." instance=ExtResource("9_o1ase")]
-position = Vector2(568, 80)
+[node name="FlagPole" parent="." instance=ExtResource("11_65av7")]
+position = Vector2(1536, 112)
+
+[node name="Barriers" type="Node" parent="."]
+
+[node name="BotBarria1" parent="Barriers" instance=ExtResource("9_o1ase")]
+position = Vector2(440, 72)
 script = ExtResource("10_40vpw")
 
-[node name="FlagPole" parent="." instance=ExtResource("11_65av7")]
-position = Vector2(896, 112)
+[node name="BotBarria2" parent="Barriers" instance=ExtResource("9_o1ase")]
+position = Vector2(1016, 88)
+script = ExtResource("10_40vpw")
+
+[node name="BoolBots" type="Node" parent="."]
+
+[node name="BoolBotA" parent="BoolBots" instance=ExtResource("6_g8fyl")]
+position = Vector2(48, -8)
+
+[node name="BoolBotB" parent="BoolBots" instance=ExtResource("13_05hqy")]
+position = Vector2(320, -8)
+
+[node name="BoolBotC" parent="BoolBots" instance=ExtResource("14_r68ki")]
+position = Vector2(872, 40)
+
+[node name="Instruction" type="Node" parent="."]
+
+[node name="Instructions" parent="Instruction" instance=ExtResource("15_0rmxb")]
+position = Vector2(176, -120)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Instruction/Instructions"]
+offset_left = -72.0
+offset_top = -24.0
+offset_right = 72.0
+offset_bottom = 32.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("16_87umc")
+text = "Condition: A and B are true"
+
+[node name="Instructions2" parent="Instruction" instance=ExtResource("15_0rmxb")]
+position = Vector2(768, -72)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Instruction/Instructions2"]
+offset_left = -72.0
+offset_top = -24.0
+offset_right = 72.0
+offset_bottom = 32.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("16_87umc")
+text = "Condition: Only C is true"
+
+[node name="movingplat" parent="." instance=ExtResource("17_iehf5")]
+position = Vector2(736, 168)
+script = ExtResource("18_bee6v")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="movingplat"]
+libraries = {
+"": SubResource("AnimationLibrary_6phdn")
+}
+autoplay = "RESET"
+speed_scale = 0.0
+
+[node name="PanelContainer" type="PanelContainer" parent="movingplat"]
+z_index = 10
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3jl48")
+
+[node name="MarginContainer" type="MarginContainer" parent="movingplat/PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="movingplat/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("16_87umc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_t7mt6")
+text = "movingplat
+"
+
+[node name="Coins" type="Node" parent="."]
+
+[node name="PlayCoin" parent="Coins" instance=ExtResource("19_fob8p")]
+position = Vector2(-80, 112)
+
+[node name="PlayCoin2" parent="Coins" instance=ExtResource("19_fob8p")]
+position = Vector2(528, 112)
+
+[node name="PlayCoin3" parent="Coins" instance=ExtResource("19_fob8p")]
+position = Vector2(1104, 48)
+
+[node name="PlayCoin4" parent="Coins" instance=ExtResource("19_fob8p")]
+position = Vector2(1232, 136)
+
+[node name="PlayCoin5" parent="Coins" instance=ExtResource("19_fob8p")]
+position = Vector2(1456, 112)
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

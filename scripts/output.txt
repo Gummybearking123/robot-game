@@ -1,1 +1,4 @@
-bool A = true
+listbot.add(green)
+listbot.add(white)
+listbot.add(blue)
+listbot.add(yellow)

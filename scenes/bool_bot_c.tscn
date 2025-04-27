@@ -1,0 +1,98 @@
+[gd_scene load_steps=15 format=3 uid="uid://dt8jvl7cy04st"]
+
+[ext_resource type="Texture2D" uid="uid://buw1ludeqh1st" path="res://assets/NPC/BoolBot/BoolBot-8.png" id="1_1b4t0"]
+[ext_resource type="Script" path="res://scripts/BoolBotA.cs" id="1_hui2j"]
+[ext_resource type="Texture2D" uid="uid://ckmfqwrlf4vt" path="res://assets/NPC/BoolBot/BoolBot-9.png" id="2_ejtjt"]
+[ext_resource type="Texture2D" uid="uid://bup1rhhd7h78s" path="res://assets/NPC/BoolBot/BoolBot-10.png" id="3_6r43a"]
+[ext_resource type="Texture2D" uid="uid://diy7txdjvjg21" path="res://assets/NPC/BoolBot/BoolBot-11.png" id="4_xm1m1"]
+[ext_resource type="Texture2D" uid="uid://dwl7nlnl0ghlr" path="res://assets/NPC/BoolBot/BoolBot-20.png" id="5_as1gw"]
+[ext_resource type="Texture2D" uid="uid://b0ip88oraqesq" path="res://assets/NPC/BoolBot/BoolBot-21.png" id="6_dkomq"]
+[ext_resource type="Texture2D" uid="uid://cm2mow8mre18r" path="res://assets/NPC/BoolBot/BoolBot-22.png" id="7_jf2ha"]
+[ext_resource type="Texture2D" uid="uid://bsn6nqc23r01d" path="res://assets/NPC/BoolBot/BoolBot-23.png" id="8_5a5im"]
+[ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="9_g5ixl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_irfds"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1b4t0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ejtjt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6r43a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xm1m1")
+}],
+"loop": true,
+"name": &"false",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_as1gw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dkomq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jf2ha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5a5im")
+}],
+"loop": true,
+"name": &"true",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrvl3"]
+size = Vector2(72, 64)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2ihs"]
+bg_color = Color(0.698039, 0.333333, 0.0901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lj1oj"]
+bg_color = Color(0.866667, 0.415686, 0.117647, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.698039, 0.333333, 0.0901961, 1)
+
+[node name="BoolBotC" type="AnimatableBody2D" node_paths=PackedStringArray("detect", "panel", "sprite")]
+script = ExtResource("1_hui2j")
+detect = NodePath("DetectionArea")
+panel = NodePath("PanelContainer")
+sprite = NodePath("Sprite")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_irfds")
+animation = &"false"
+autoplay = "false"
+frame_progress = 0.0731946
+
+[node name="DetectionArea" type="Area2D" parent="."]
+
+[node name="DetectBox" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(-4, -8)
+shape = SubResource("RectangleShape2D_xrvl3")
+debug_color = Color(0, 0.6, 0.219608, 0.419608)
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+z_index = 10
+offset_top = 20.0
+offset_right = 138.0
+offset_bottom = 60.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j2ihs")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_g5ixl")
+theme_override_styles/normal = SubResource("StyleBoxFlat_lj1oj")
+text = "bool C"

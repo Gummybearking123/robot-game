@@ -18,6 +18,12 @@ public partial class Level2_3 : Node2D
 	[Export]	QwertyText qwertext;
 	[Export]	ListBot listbot;
 	[Export]	TupleBot tupleBot;
+	[Export] 	FlagPole flagpole;
+	[Export]	LevelComplete lvlcomplete;
+	private bool LevelFinished = false;
+	private bool GameEnded = false;
+	private bool FirstTime = true;
+	private Dictionary<string, ListBot> ListBots = new Dictionary<string, ListBot>();
 
 	private Dictionary<string, object> variables = new Dictionary<string, object>();
 	// Called when the node enters the scene tree for the first time.
@@ -32,7 +38,31 @@ public partial class Level2_3 : Node2D
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
+		player.Connect(nameof(play_r.ListBotAddBallEventHandler), new Callable(this, nameof(ListBotAdder)));
+		player.Connect(nameof(play_r.ListBotRemoveBallEventHandler), new Callable(this, nameof(ListBotRemover)));
+		player.Connect(nameof(play_r.ListBotUpdateBallEventHandler), new Callable(this, nameof(ListBotUpdater)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
+		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
+		lvlcomplete.Visible = false;
+		lvlcomplete.level = "2_3";
+		ListBots.Add("listbot", listbot);
+		player.SetVariable("listbot", listbot.listeroonie); // adds this listbot to the player's dictionary
+		tupleBot.AddBall("green");
+		tupleBot.AddBall("white");
+		tupleBot.AddBall("blue");
+		tupleBot.AddBall("yellow");
+		player.SetVariable("tuplebot",tupleBot.tuplovania); // adds this tuplebot to the player's dictionary
+		if(FirstTime)
+		{
+			FirstTime = false;
+			GD.Print("FirstTime has been set to false!!!");
+			player.CanMove = false;
+			code.Visible = false;
+			player.CanDoAnything = false;
+			qwertext.Visible = true;
+			qwertext.TupleBot();
+		}
+		
 	}
 
 	public void AddToDict(string key, object value)
@@ -57,6 +87,31 @@ public partial class Level2_3 : Node2D
 	public void SignalReceieved(string message){
 		GD.Print($"Sending message: {message} to PLAY-R");	
 		player.RunScript();
+
+	}
+
+	public void EndLevel(bool ghoul)
+	{
+		LevelFinished = true;
+	}
+	public void ListBotAdder(string name, string value){
+		if(name == "listbot"){
+			listbot.PrintList();
+			listbot.AddBall(value);
+		}
+	}
+	public void ListBotRemover(string name, string value){
+		if(name == "listbot"){
+			listbot.PrintList();
+			listbot.RemoveBall(value);
+		}
+	}
+
+	public void ListBotUpdater(string name, int index, string value)
+	{
+		if(ListBots.ContainsKey(name) && ListBots[name] is ListBot listo){
+			listo.UpdateBallz(index, value);
+		}
 
 	}
 
@@ -97,33 +152,59 @@ public partial class Level2_3 : Node2D
 		code.Visible = true;
 		GD.Print("IT WENT THROUGH!!!!!! ITS COOOOMING HOME!!!!!!");
 		player.CanDoAnything = true;
-		if(command == "print"){
-			GD.Print("Wait for User to input print");
-			WaitPrint();
+		if(command == "tuple"){
+			GD.Print("WE GOT THE TUPLE MESSAGE BABEEEEEEY!!!!!!!");
+			WaitTuple();
 		}
-		else if(command == "move"){
-			GD.Print("Wait for User to move");
+		else if(command == "tuplecont"){
+			GD.Print("tuple cont");
 			player.CanMove = true;
+			player.CanDoAnything = true;
 		}
 	}
 
-	public async Task WaitPrint(){
-		while (!player.CanMove){
-		if (dialogue.fulltext == "Hello World")
+		// tupleBot.AddBall("green");
+		// tupleBot.AddBall("white");
+		// tupleBot.AddBall("blue");
+		// tupleBot.AddBall("yellow");
+	public async Task WaitTuple(){
+		while(true)
 		{
-			GD.Print("File content changed to 'print(\"Hello World\")'");
-			break; // Exit the loop when the content matches
+			if(listbot.listeroonie.Count > 3)
+			{
+				if(listbot.listeroonie[0] == "green" && listbot.listeroonie[1] == "white" && listbot.listeroonie[2] == "blue" && listbot.listeroonie[3] == "yellow")
+				{
+					GD.Print("The lists now match");
+					break; // Exit the loop when the content matches
+				}
+
+			}
+			await Task.Delay(100); // Check every 100 milliseconds
 		}
-		await Task.Delay(100); // Check every 100 milliseconds
+		GD.Print("THIS CODE DOES IN FACT WORK!!!!!");
+		player.CanDoAnything = false;
+		player.CanMove = false;
+		qwertext.TupleCont();
+
 	}
-	// Do other stuff after the file content changes
-		GD.Print("Doing other stuff...");
-		qwerty.ContTutorial();
-		}
-
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	// Called every frame. 'delta' is the elapsed time since the previous frame.	public override void _Process(double delta)
 	public override void _Process(double delta)
 	{
+		if(LevelFinished){
+			if(!GameEnded){
+				FinishedLevel() ;
+			}
+		}
+	}
+
+	public void FinishedLevel()
+	{
+		GameEnded = true;
+		code.PlayerCanCode = false;
+		code.Visible = false;
+		player.CanDoAnything = false;
+		player.CanMove = false;
+		player.StopMovement();
+		lvlcomplete.Visible = true;
 	}
 }

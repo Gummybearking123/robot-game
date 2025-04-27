@@ -41,6 +41,15 @@ public partial class Level1_2 : Node2D
 		lvlcomplete.Visible = false;
 		lvlcomplete.level = "1_2";
 		player.SetVariable("movingplat", plat.Speed);
+		// if(FirstTime)
+		// {
+		// 	FirstTime = false;
+		// 	GD.Print("FirstTime has been set to false!!!");
+		// 	player.CanMove = false;
+		// 	code.Visible = false;
+		// 	player.CanDoAnything = false;
+		// 	qwerty.Tutorial();
+		// }
 	}
 
 	public void AddToDict(string key, object value)

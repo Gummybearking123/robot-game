@@ -19,9 +19,13 @@ public partial class Level3_2 : Node2D
 	[Export]	Qwerty qwerty;
 	[Export]	QwertyText qwertext;
 	[Export]	BoolBotA boolA;
+	[Export]	BoolBotA boolB;
+	[Export] 	BoolBotA boolC;
 	[Export]	Arrow awwow;
+	[Export]	movingplat plat;
 
 	[Export] BotBarria barria1;
+	[Export] BotBarria barria2;
 	[Export] 	FlagPole flagpole;
 	[Export]	LevelComplete lvlcomplete;
 	private bool FirstTime = true;
@@ -39,21 +43,25 @@ public partial class Level3_2 : Node2D
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
+		player.Connect(nameof(play_r.VariableUpdatedEventHandler), new Callable(this, nameof(VariableChanged)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
 		lvlcomplete.Visible = false;
 		lvlcomplete.level = "3_2";
 		player.SetVariable("bool A", boolA.booly);
-		if(FirstTime)
-		{
-			FirstTime = false;
-			GD.Print("FirstTime has been set to false!!!");
-			player.CanMove = false;
-			code.Visible = false;
-			player.CanDoAnything = false;
-			qwerty.BoolTutorial();
-		}
+		player.SetVariable("bool B", boolB.booly);
+		player.SetVariable("bool C", boolC.booly);
+		player.SetVariable("movingplat", plat.Speed);
+		// if(FirstTime)
+		// {
+		// 	FirstTime = false;
+		// 	GD.Print("FirstTime has been set to false!!!");
+		// 	player.CanMove = false;
+		// 	code.Visible = false;
+		// 	player.CanDoAnything = false;
+		// 	qwerty.BoolTutorial();
+		// }
 	}
 
 		public void SignalReceieved(string message){
@@ -68,9 +76,31 @@ public partial class Level3_2 : Node2D
 	}
 	public void BoolAssign(string letter, bool value)
 	{
+		// sets the booleans to what the player inputted
 		if(letter == "A")
 		{
 			boolA.booly = value;
+		}
+		else if(letter == "B")
+		{
+			boolB.booly = value;
+		}
+		else{
+			boolC.booly = value;
+		}
+	}
+
+	public void VariableChanged(string name, string value)
+	{
+		if(name == "movingplat"){
+			
+			float realvalue;
+			if (float.TryParse(value, out realvalue)){
+				plat.ChangePlatformSpeed(realvalue);
+			}
+			else{
+				GD.Print($"ERROR!!! Could not parse '{value}'");
+			}
 		}
 	}
 	public void CanPlayerCode(bool canthey)
@@ -125,6 +155,34 @@ public partial class Level3_2 : Node2D
 		barria1.OpenSesame();
 	}
 
+	private void firstGate()
+	{
+		// checks if both Bool A and B are true
+		if (boolA.booly && boolB.booly)
+		{
+			//then open the gate
+			barria1.OpenSesame();
+		}
+		// otherwise close the gate
+		else{
+			barria1.CloseSesame();
+		}
+	}
+
+	private void secondGate()
+	{
+		// checks if both Bool A and B are true
+		if (!(boolA.booly || boolB.booly) && boolC.booly)
+		{
+			//then open the gate
+			barria2.OpenSesame();
+		}
+		// otherwise close the gate
+		else{
+			barria2.CloseSesame();
+		}
+	}
+
 		
 	public void SpeechReceived(string text){
 		GD.Print("Received Speech!!");
@@ -140,6 +198,8 @@ public partial class Level3_2 : Node2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		firstGate();
+		secondGate();
 		if(LevelFinished){
 			if(!GameEnded){
 				FinishedLevel() ;
