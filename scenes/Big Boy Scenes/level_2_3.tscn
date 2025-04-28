@@ -385,7 +385,7 @@ code = NodePath("CodeUI")
 player = NodePath("PLAY-R")
 qwerty = NodePath("QWERTY")
 listbot = NodePath("ListBot")
-tupleBot = NodePath("ListBot/TupleBot")
+tupleBot = NodePath("TupleBot")
 flagpole = NodePath("FlagPole")
 lvlcomplete = NodePath("PLAY-R/LevelComplete")
 
@@ -432,7 +432,7 @@ debug_color = Color(0.677827, 0, 0.0570132, 0.42)
 visible = false
 
 [node name="ListBot" parent="." instance=ExtResource("6_5eoo1")]
-position = Vector2(160, -16)
+position = Vector2(72, -16)
 
 [node name="PanelContainer" type="PanelContainer" parent="ListBot"]
 z_index = 10
@@ -451,20 +451,20 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_653bu")
 text = "listbot
 "
 
-[node name="TupleBot" parent="ListBot" instance=ExtResource("8_er6pe")]
-position = Vector2(488, 8)
+[node name="TupleBot" parent="." instance=ExtResource("8_er6pe")]
+position = Vector2(560, -8)
 
-[node name="PanelContainer" type="PanelContainer" parent="ListBot/TupleBot"]
+[node name="PanelContainer" type="PanelContainer" parent="TupleBot"]
 z_index = 10
 offset_top = 40.0
 offset_right = 138.0
 offset_bottom = 80.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_fga6b")
 
-[node name="MarginContainer" type="MarginContainer" parent="ListBot/TupleBot/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="TupleBot/PanelContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="ListBot/TupleBot/PanelContainer/MarginContainer"]
+[node name="Label" type="Label" parent="TupleBot/PanelContainer/MarginContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_38r5f")
 theme_override_styles/normal = SubResource("StyleBoxFlat_653bu")
@@ -472,7 +472,7 @@ text = "tuplebot
 "
 
 [node name="QWERTY" parent="." instance=ExtResource("10_jf0y6")]
-position = Vector2(464, 32)
+position = Vector2(448, 40)
 
 [node name="FlagPole" parent="." instance=ExtResource("12_672h3")]
 position = Vector2(1624, 120)

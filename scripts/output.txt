@@ -1,4 +1,1 @@
-listbot.add(green)
-listbot.add(white)
-listbot.add(blue)
-listbot.add(yellow)
+var movingplat2 = .1

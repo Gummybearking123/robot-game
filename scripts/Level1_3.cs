@@ -16,6 +16,7 @@ public partial class Level1_3 : Node2D
 	[Export]	ErrorText failure;
 	[Export]	Qwerty qwerty;
 	[Export]	QwertyText qwertext;
+	[Export]	movingplat plat;
 
 	private bool LevelFinished = false;
 	private bool GameEnded = false;
@@ -34,10 +35,12 @@ public partial class Level1_3 : Node2D
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
+		player.Connect(nameof(play_r.VariableUpdatedEventHandler), new Callable(this, nameof(VariableChanged)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
 		lvlcomplete.Visible = false;
 		lvlcomplete.level = "1_3";
+		player.SetVariable("movingplat", plat.Speed);
 	}
 
 	public void AddToDict(string key, object value)
@@ -55,15 +58,17 @@ public partial class Level1_3 : Node2D
 	{
 		if(name == "movingplat"){
 			
-			// float realvalue;
-			// if (float.TryParse(value, out realvalue)){
-			// 	plat.ChangePlatformSpeed(realvalue);
-			// }
-			// else{
-			// 	GD.Print($"ERROR!!! Could not parse '{value}'");
-			// }
+			float realvalue;
+			if (float.TryParse(value, out realvalue)){
+				plat.ChangePlatformSpeed(realvalue);
+			}
+			else{
+				GD.Print($"ERROR!!! Could not parse '{value}'");
+			}
 		}
 	}
+
+
 
 	public void SignalReceieved(string message){
 		GD.Print($"Sending message: {message} to PLAY-R");	

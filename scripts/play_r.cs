@@ -350,6 +350,10 @@ public partial class play_r : CharacterBody2D
 					return;
 				}
 			}
+			else if(trimmedLine == ""){
+				GD.Print("They haven't entered anything");
+				return;
+			}
 			// There is no definition for what was just entered
 			ErrorMessage($"PLAY-R DOES NOT UNDERSTAND {trimmedLine}");
 		}
