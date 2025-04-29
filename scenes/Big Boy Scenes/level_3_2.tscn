@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://daammrtqxe4wi"]
+[gd_scene load_steps=31 format=3 uid="uid://daammrtqxe4wi"]
 
 [ext_resource type="Script" path="res://scripts/Level3_2.cs" id="1_5kxe4"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_iqf4n"]
@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://cyhlwirdeagai" path="res://scenes/killzone.tscn" id="5_6hoim"]
 [ext_resource type="PackedScene" uid="uid://b5wfoq5vl40g8" path="res://scenes/bool_bot_a.tscn" id="6_g8fyl"]
 [ext_resource type="PackedScene" uid="uid://b4lyvv86wdb7n" path="res://scenes/canvas_layer.tscn" id="7_nxocl"]
-[ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="8_rh1nw"]
 [ext_resource type="PackedScene" uid="uid://dxf2ta00bhsh5" path="res://scenes/bot_barria.tscn" id="9_o1ase"]
 [ext_resource type="Script" path="res://scripts/BotBarria1.cs" id="10_40vpw"]
 [ext_resource type="PackedScene" uid="uid://mp4dgmx0phn1" path="res://scenes/flag_pole.tscn" id="11_65av7"]
@@ -459,11 +458,10 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.698039, 0.333333, 0.0901961, 1)
 
-[node name="Level 3-2" type="Node2D" node_paths=PackedStringArray("code", "player", "qwerty", "boolA", "boolB", "boolC", "plat", "barria1", "barria2", "flagpole", "lvlcomplete")]
+[node name="Level 3-2" type="Node2D" node_paths=PackedStringArray("code", "player", "boolA", "boolB", "boolC", "plat", "barria1", "barria2", "flagpole", "lvlcomplete")]
 script = ExtResource("1_5kxe4")
 code = NodePath("CodeUI")
 player = NodePath("PLAY-R")
-qwerty = NodePath("QWERTY")
 boolA = NodePath("BoolBots/BoolBotA")
 boolB = NodePath("BoolBots/BoolBotB")
 boolC = NodePath("BoolBots/BoolBotC")
@@ -513,10 +511,6 @@ one_way_collision_margin = 0.0
 debug_color = Color(0.677827, 0, 0.0570132, 0.42)
 
 [node name="CodeUI" parent="." instance=ExtResource("7_nxocl")]
-
-[node name="QWERTY" parent="." instance=ExtResource("8_rh1nw")]
-visible = false
-position = Vector2(464, 96)
 
 [node name="FlagPole" parent="." instance=ExtResource("11_65av7")]
 position = Vector2(1536, 112)

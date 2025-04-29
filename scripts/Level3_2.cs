@@ -16,8 +16,6 @@ public partial class Level3_2 : Node2D
 	[Export]	play_r player;
 	[Export]	PlayrText dialogue;
 	[Export]	ErrorText failure;
-	[Export]	Qwerty qwerty;
-	[Export]	QwertyText qwertext;
 	[Export]	BoolBotA boolA;
 	[Export]	BoolBotA boolB;
 	[Export] 	BoolBotA boolC;
@@ -37,15 +35,12 @@ public partial class Level3_2 : Node2D
 	{
 		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); // defines PlayrText
 		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); // defines ErrorText
-		qwertext = GetNode<QwertyText>("QWERTY/QwertyText"); // defines QwertyText
-		GD.Print($"QwertyText: {qwertext}");
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.VariableUpdatedEventHandler), new Callable(this, nameof(VariableChanged)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
-		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
 		lvlcomplete.Visible = false;
 		lvlcomplete.level = "3_2";
@@ -139,20 +134,7 @@ public partial class Level3_2 : Node2D
 
 	public async Task WaitBool()
 	{
-		while (true)
-		{
-			if (boolA.booly)
-			{
-				GD.Print("The bool is being waited for");
-				break; // Exit the loop when the content matches
-			}
-			await Task.Delay(100); // Check every 100 milliseconds
-		}
-		GD.Print("THE BOOL IS TRUE, FOOL!!!");
-		code.Visible = false;
-		player.CanDoAnything = false;
-		qwerty.BoolTutorialCont();
-		barria1.OpenSesame();
+		// This method doesn't need to be here
 	}
 
 	private void firstGate()

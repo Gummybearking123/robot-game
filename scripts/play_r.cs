@@ -70,6 +70,7 @@ public partial class play_r : CharacterBody2D
 		failure = GetNode<ErrorText>("ErrorText"); //defines errortext
 		dialogue.Visible = false;
 		failure.Visible = false;
+		// Adds all of the signals that the player script sends to the other nodes
 		AddUserSignal(nameof(BoolChangeEventHandler));
 		AddUserSignal(nameof(ErrorEventHandler));
 		AddUserSignal(nameof(VariableUpdatedEventHandler));
@@ -90,84 +91,96 @@ public partial class play_r : CharacterBody2D
 
 
 	}
+
+	//Method used for stopping the player's movement once they reach the flagpole
 	public void StopMovement()
 	{
 		CanMove = false;
 		Velocity = Vector2.Zero;
 	}
+
+	//Adds a variable to the player's variable dictionary so they can be used later
 	public void SetVariable(string key, object value)
 	{
 		variables[key] = value;
 	}
 
+	//Adds a variable to the player's tempstorage dictionary so they can be used later
 	public void SetTempStorage(string storee, object type) 
 	{
 		tempStorage[storee] = type;
 	}
-	public override void _PhysicsProcess(double delta)
-	{
-		Vector2 velocity = Velocity;
 
-		// Apply gravity
-		if (!IsOnFloor())
+// Handles all of the movement stuff
+public override void _PhysicsProcess(double delta)
+{
+	Vector2 velocity = Velocity;
+
+	// Apply gravity
+	if (!IsOnFloor())
+	{
+		_coyoteTimer -= (float)delta; // Countdown coyote time
+		velocity.Y += Gravity * (float)delta;
+	}
+	else
+	{
+		_coyoteTimer = CoyoteTime; // Reset coyote time when on the floor
+		// Play "idle" when landing and not moving horizontally
+		if (Mathf.Abs(velocity.X) < Mathf.Epsilon && CanMove && CanDoAnything)
 		{
-			_coyoteTimer -= (float)delta; // Countdown coyote time
-			velocity.Y += Gravity * (float)delta;
+			animations.Play("idle");
 		}
-		else
+	}
+
+	// Handle jump with coyote time
+	// It does that by checking if space has been pressed, then checks that the coyotetimer is not zero and finally makes sure the player can actually move at the moment
+	if (Input.IsActionJustPressed("ui_accept") && _coyoteTimer > 0 && CanMove && CanDoAnything)
+	{
+		animations.Stop();
+		animations.Play("jump");
+		velocity.Y = JumpVelocity;
+		_coyoteTimer = 0; // Disable coyote time after jump
+	}
+	else if (IsOnFloor() && Mathf.Abs(velocity.Y) < Mathf.Epsilon && Mathf.Abs(velocity.X) < Mathf.Epsilon && CanMove && CanDoAnything)
+	{
+		animations.Play("idle"); // Ensure idle plays when standing still on the ground
+	}
+	else if (!IsOnFloor() && Mathf.Abs(velocity.Y) > Mathf.Epsilon)
+	{
+		// You might want a different "fall" animation here
+		// animations.Play("fall");
+	}
+
+
+	// Handle movement and sprite flipping
+	if (CanMove && CanDoAnything)
+	{
+		float direction = Input.GetAxis("ui_left", "ui_right");
+
+		if (direction != 0)
 		{
-			_coyoteTimer = CoyoteTime; // Reset coyote time when on the floor
-			// Play "idle" when landing and not moving horizontally
-			if (Mathf.Abs(velocity.X) < Mathf.Epsilon && CanMove && CanDoAnything)
+			// Play "walk" animation whenever there's intended horizontal movement
+			animations.Play("walk");
+			animations.FlipH = direction < 0; // Set flip based on direction
+			velocity.X = direction * Speed;
+		}
+		else // Not moving horizontally
+		{
+			velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
+			if (IsOnFloor() && Mathf.Abs(velocity.Y) < Mathf.Epsilon)
 			{
 				animations.Play("idle");
 			}
 		}
-
-		// Handle jump with coyote time
-		if (Input.IsActionJustPressed("ui_accept") && _coyoteTimer > 0 && CanMove && CanDoAnything)
-		{
-			animations.Play("jump");
-			velocity.Y = JumpVelocity;
-			_coyoteTimer = 0; // Disable coyote time after jump
-		}
-
-		// Handle movement and sprite flipping
-		if (CanMove && CanDoAnything)
-		{
-			float direction = Input.GetAxis("ui_left", "ui_right");
-
-
-			if (direction != 0)
-			{
-				// Play "walk" animation whenever there's intended horizontal movement
-				animations.Play("walk");
-				animations.FlipH = direction < 0; // Set flip based on direction
-				velocity.X = direction * Speed;
-			}
-			else // Not moving horizontally
-			{
-				if(Input.IsActionJustPressed("ui_left") || Input.IsActionJustPressed("ui_right") && direction == 0){
-					animations.Play("walk");
-				}
-				else{
-					velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
-					if (IsOnFloor())
-					{
-						animations.Play("idle");
-					}
-				}
-
-			}
-		}
-		else if (IsOnFloor()) // Play "idle" if not allowed to move and on the ground
-		{
-			animations.Play("idle");
-		}
-
-		Velocity = velocity;
-		MoveAndSlide();
 	}
+	else if (IsOnFloor() && Mathf.Abs(velocity.Y) < Mathf.Epsilon) // Play "idle" if not allowed to move and on the ground
+	{
+		animations.Play("idle");
+	}
+
+	Velocity = velocity;
+	MoveAndSlide();
+}
 	// WARNING: EVERY LINE OF CODE BELOW IS ALL ABOUT THE ROBOT'S ABILITY TO HAVE ITS CODE EDITED FROM WITHIN THE GAME!!!!!!! 
 	// TURN BACK NOW!!!!!
 
@@ -197,12 +210,15 @@ public partial class play_r : CharacterBody2D
 		ProcessTextContent(blueprint); // runs a new method that reads the text file to identify relevant syntax
 	}
 
+	// A new method that attempts to perform a regex match and return the output if their is one
+	//This code was very helpful.
 	public static bool TryMatch(string input, string pattern, out Match match)
 	{
 		match = Regex.Match(input, pattern);
 		return match.Success;
 	}
 
+	// ProcessTextContent checks if the is a repeat loop and runs ProcessCommand for however long the loop is.
 	public void ProcessTextContent(string content)
 	{
 		string[] lines = content.Split("\n");
@@ -213,6 +229,7 @@ public partial class play_r : CharacterBody2D
 			// Loop detection
 			if (Regex.IsMatch(trimmedLine, @"repeat\s+(\d+)\s*\{"))
 			{
+				// Tries to parse the regex result of trimmedline; whether or not a repeat loop is in the whole text file.
 				int loopCount = int.Parse(Regex.Match(trimmedLine, @"repeat\s+(\d+)").Groups[1].Value);
 				List<string> loopBlock = new List<string>();
 
@@ -220,7 +237,7 @@ public partial class play_r : CharacterBody2D
 				while (i < lines.Length && !lines[i].Contains("}"))
 				{
 					loopBlock.Add(lines[i].Trim());
-					i++;
+					i++; // Increments to continue the loop
 				}
 
 				// Now repeat the block
@@ -228,7 +245,9 @@ public partial class play_r : CharacterBody2D
 				{
 					foreach (string loopLine in loopBlock)
 					{
-						ProcessCommand(loopLine);
+						// Runs ProcessCommand which is the method that actually handles the rest
+						// of the content within the files.
+						ProcessCommand(loopLine); 
 					}
 				}
 				continue; // Skip further processing for loop block lines
@@ -271,14 +290,18 @@ public partial class play_r : CharacterBody2D
 					// The new value they want to add to the list
 					string newvalue = indexmatch.Groups[3].Value;
 					//checks if variables list contains the entered listname and if the entered exists but is actually a list
-					if(variables.ContainsKey(listname) && variables[listname] is List<string> list)
+					if(variables.ContainsKey(listname) && variables[listname] is List<string> list && !(listname == "tuplebot"))
 					{
 						GD.Print("STEP 1!!!!");
 						TryParseIndexNumber(list, listname, indexnumber, newvalue);
 						return;
 						
 
-					}else{
+					}
+					else if(listname == "tuplebot"){
+						ErrorMessage("Cannot change values in tuple");
+					}
+					else{
 						ErrorMessage($"list {listname} does not exist.");
 						return;
 					}
@@ -311,27 +334,28 @@ public partial class play_r : CharacterBody2D
 
 					if (variables.ContainsKey(varName)) // Making sure the variable exists
 					{
+						// the variable exists in varname, so it sends a signal to the level node
 						object assignedValue = ParseValue(value);
 						variables[varName] = assignedValue;
 						EmitSignal(nameof(VariableUpdatedEventHandler), varName, value);
 						GD.Print($"Variable {varName} updated to: {assignedValue}");
-						return;
+						return; // Ends process command on this line of code and moves onto the next
 					}
 					else
 					{
-						GD.Print($"Error: Variable {varName} not found.");
+						
 						ErrorMessage($"Error: Variable {varName} not found.");
 						return;
 					}
 				}
 				else
 				{
-					GD.Print("Invalid variable assignment syntax.");
 					ErrorMessage("Invalid variable assignment syntax.");
 					return;
 					
 				}
 			}
+			// Checks if user is trying to create new variable.
 			else if (Regex.IsMatch(trimmedLine,@"(\w+)\s+(\w+)\s*=\s*(.+)"))
 			{
 				TryAddToTempStorage(trimmedLine);
@@ -360,7 +384,7 @@ public partial class play_r : CharacterBody2D
 	}
 
 
-
+	// Reviews the text it is speaking to determin which method to run.
 	private void ReviewSpeak(string speak){
 		if(TryMatch(speak,@"(\w+)\[(\d+)\]", out Match matcho))
 		{
@@ -389,10 +413,15 @@ public partial class play_r : CharacterBody2D
 		}
 	}
 
+	// Method for responsible if user wants to print out the
+	// value at a specific list index
+	//e.g print(list[0])
 	private void SpeakingListIndex(string lista, string index)
 	{
 		try{
 			if(variables[lista] is List<string> list){
+				// Finds list inside variable and sets the value
+				//at the wanted index to a string
 				int intdex = int.Parse(index);
 				string printme = list[intdex];
 				Speak(printme);
@@ -417,6 +446,7 @@ public partial class play_r : CharacterBody2D
 		}
 	}
 
+// Method used for outputting the contents of lists
 	private void ListOutput(string speak)
 	{
 		string varString = variables[speak].ToString();
@@ -563,7 +593,7 @@ public partial class play_r : CharacterBody2D
 		{
 			string listname = addmatch.Groups[1].Value;
 			string valueadded = addmatch.Groups[2].Value.Trim('"').Trim('\''); // Removes potential double or single quotes
-			if(variables.ContainsKey(listname) && variables[listname] is List<string> list) // checks if this is an actual list
+			if(variables.ContainsKey(listname) && variables[listname] is List<string> list && !(listname == "tuplebot"))  // checks if this is an actual list
 			{
 				if(list.Count < 5){ // makes sure list isn't at capacity
 					if(allowedColours.Contains(valueadded)){
@@ -593,6 +623,9 @@ public partial class play_r : CharacterBody2D
 						
 						
 			}
+			else if(listname == "tuplebot"){
+				ErrorMessage("Cannot change values in tuple");
+			}
 			else{
 				ErrorMessage("Invalid List Detected!!!!");
 			}
@@ -607,8 +640,8 @@ public partial class play_r : CharacterBody2D
 			// this makes the first part of the user input the lists name
 			string nameoflist = removematchy.Groups[1].Value;
 			// makes the second part of the user input the value they want to remove
-			string valuename = removematchy.Groups[2].Value.Trim('"');
-			if(variables.ContainsKey(nameoflist) && variables[nameoflist] is List<string> list) // checks if this is an actual list
+			string valuename = removematchy.Groups[2].Value.Trim('"').Trim('\'');
+			if(variables.ContainsKey(nameoflist) && variables[nameoflist] is List<string> list && !(nameoflist == "tuplebot")) // checks if this is an actual list
 			{
 				// if listbot's internal list contains the user input valuename, then remove it
 				if (list.Remove(valuename))
@@ -634,12 +667,13 @@ public partial class play_r : CharacterBody2D
 
 				}
 				else{
-					GD.Print($"Stoopid!!! Ain't no value named {valuename} in {nameoflist}!!!!!!!");
 					ErrorMessage($"NO VALUE NAMED {valuename} IN {nameoflist}!!!!!!!");
 				}
 			}
+			else if(nameoflist == "tuplebot"){
+				ErrorMessage("Cannot change values in tuple");
+			}
 			else{
-				GD.Print("ERRORR!!!! WE CAN'T FIND THE LIST!!!!");
 				ErrorMessage("ERRORR!! WE CAN'T FIND THE LIST!!!!");
 			}
 		}
@@ -730,7 +764,7 @@ public partial class play_r : CharacterBody2D
 		}
 
 	}
-
+// Checks temp storage to see if the value the user wants to include in the list is there.
 	private void CheckTempStorage(List<string> list, string listname, string indexnumber, string newvalue)
 	{
 		if (tempStorage.ContainsKey(indexnumber) && tempStorage[indexnumber] is int)
@@ -753,6 +787,7 @@ public partial class play_r : CharacterBody2D
 		}
 	}
 
+	//Checks if user input matches a defined colour
 	private void CheckAllowedColours(List<string> list, string listname, int index, string newvalue)
 	{
 		if(allowedColours.Contains(newvalue)){
@@ -772,6 +807,7 @@ public partial class play_r : CharacterBody2D
 			CheckIfListIndex(list, listname, index, newvalue);
 		}
 	}
+	// Checks if the list index actually exists
 	private void CheckIfListIndex(List<string> list, string listname, int index, string newvalue)
 	{
 		if(TryMatch(newvalue, @"(\w+)\[(\d+)\]", out Match theresult)){

@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://6luclefhsrb3"]
+[gd_scene load_steps=37 format=3 uid="uid://6luclefhsrb3"]
 
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_7apyw"]
 [ext_resource type="Script" path="res://scripts/Level3_3.cs" id="1_xsbyd"]
@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://bk5kckique8f5" path="res://assets/Tiles and Platforms/TileMap Cont.png" id="4_qbd0s"]
 [ext_resource type="PackedScene" uid="uid://cyhlwirdeagai" path="res://scenes/killzone.tscn" id="5_vqbun"]
 [ext_resource type="PackedScene" uid="uid://b4lyvv86wdb7n" path="res://scenes/canvas_layer.tscn" id="6_xsgfn"]
-[ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="7_fk7xs"]
 [ext_resource type="PackedScene" uid="uid://mp4dgmx0phn1" path="res://scenes/flag_pole.tscn" id="8_rmmec"]
 [ext_resource type="PackedScene" uid="uid://dxf2ta00bhsh5" path="res://scenes/bot_barria.tscn" id="9_hkpvd"]
 [ext_resource type="Script" path="res://scripts/BotBarria1.cs" id="10_d3wx1"]
@@ -540,10 +539,6 @@ one_way_collision_margin = 0.0
 debug_color = Color(0.677827, 0, 0.0570132, 0.42)
 
 [node name="CodeUI" parent="." instance=ExtResource("6_xsgfn")]
-
-[node name="QWERTY" parent="." instance=ExtResource("7_fk7xs")]
-visible = false
-position = Vector2(464, 96)
 
 [node name="FlagPole" parent="." instance=ExtResource("8_rmmec")]
 position = Vector2(2664, -16)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://dk8vyo46cjm15"]
+[gd_scene load_steps=23 format=3 uid="uid://dk8vyo46cjm15"]
 
 [ext_resource type="Script" path="res://scripts/Level1_3.cs" id="1_52yjs"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="1_jblp4"]
@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://cyhlwirdeagai" path="res://scenes/killzone.tscn" id="5_i077u"]
 [ext_resource type="PackedScene" uid="uid://mp4dgmx0phn1" path="res://scenes/flag_pole.tscn" id="6_ffv56"]
 [ext_resource type="PackedScene" uid="uid://5mmlk1bot06m" path="res://scenes/playcoin.tscn" id="7_r87pn"]
-[ext_resource type="PackedScene" uid="uid://klx8y68nqeh3" path="res://scenes/qwerty.tscn" id="8_tp3w2"]
 [ext_resource type="PackedScene" uid="uid://b3uolcc1phewi" path="res://scenes/platform.tscn" id="11_xtsfy"]
 [ext_resource type="Script" path="res://scripts/movingplat.cs" id="12_6l073"]
 [ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="13_4bayu"]
@@ -416,11 +415,10 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.698039, 0.333333, 0.0901961, 1)
 
-[node name="Level 1-3" type="Node2D" node_paths=PackedStringArray("code", "player", "qwerty", "plat", "flagpole", "lvlcomplete")]
+[node name="Level 1-3" type="Node2D" node_paths=PackedStringArray("code", "player", "plat", "flagpole", "lvlcomplete")]
 script = ExtResource("1_52yjs")
 code = NodePath("CodeUI")
 player = NodePath("PLAY-R")
-qwerty = NodePath("QWERTY")
 plat = NodePath("movingplat")
 flagpole = NodePath("FlagPole")
 lvlcomplete = NodePath("PLAY-R/LevelComplete")
@@ -486,10 +484,6 @@ position = Vector2(1304, -16)
 
 [node name="PlayCoin5" parent="Coins" instance=ExtResource("7_r87pn")]
 position = Vector2(1752, 80)
-
-[node name="QWERTY" parent="." instance=ExtResource("8_tp3w2")]
-visible = false
-position = Vector2(-24, 72)
 
 [node name="movingplat" parent="." instance=ExtResource("11_xtsfy")]
 position = Vector2(464, 201)

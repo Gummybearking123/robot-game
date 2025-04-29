@@ -14,10 +14,7 @@ public partial class Level1_3 : Node2D
 	[Export]	play_r player;
 	[Export]	PlayrText dialogue;
 	[Export]	ErrorText failure;
-	[Export]	Qwerty qwerty;
-	[Export]	QwertyText qwertext;
 	[Export]	movingplat plat;
-
 	private bool LevelFinished = false;
 	private bool GameEnded = false;
 	[Export] FlagPole flagpole;
@@ -28,15 +25,12 @@ public partial class Level1_3 : Node2D
 	{
 		dialogue = GetNode<PlayrText>("PLAY-R/PlayrText"); // defines PlayrText
 		failure = GetNode<ErrorText>("PLAY-R/ErrorText"); // defines ErrorText
-		qwertext = GetNode<QwertyText>("QWERTY/QwertyText"); // defines QwertyText
-		GD.Print($"QwertyText: {qwertext}");
 		code.Connect(nameof(CodeUI.RunnySignalEventHandler), new Callable(this, nameof(SignalReceieved)));
 		code.Connect(nameof(CodeUI.PlayerMoveEventHandler), new Callable(this, nameof(CanPlayerCode)));
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
 		player.Connect(nameof(play_r.VariableUpdatedEventHandler), new Callable(this, nameof(VariableChanged)));
-		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
 		lvlcomplete.Visible = false;
 		lvlcomplete.level = "1_3";
@@ -115,7 +109,6 @@ public partial class Level1_3 : Node2D
 		player.CanDoAnything = true;
 		if(command == "print"){
 			GD.Print("Wait for User to input print");
-			WaitPrint();
 		}
 		else if(command == "move"){
 			GD.Print("Wait for User to move");
@@ -123,19 +116,6 @@ public partial class Level1_3 : Node2D
 		}
 	}
 
-	public async Task WaitPrint(){
-		while (!player.CanMove){
-		if (dialogue.fulltext == "Hello World")
-		{
-			GD.Print("File content changed to 'print(\"Hello World\")'");
-			break; // Exit the loop when the content matches
-		}
-		await Task.Delay(100); // Check every 100 milliseconds
-	}
-	// Do other stuff after the file content changes
-		GD.Print("Doing other stuff...");
-		qwerty.ContTutorial();
-		}
 
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
