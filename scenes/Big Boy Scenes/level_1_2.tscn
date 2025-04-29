@@ -490,7 +490,6 @@ position = Vector2(976, 144)
 position = Vector2(1424, 144)
 
 [node name="QWERTY" parent="." instance=ExtResource("9_6ekhk")]
-visible = false
 position = Vector2(-24, 72)
 
 [node name="movingplat" parent="." instance=ExtResource("10_og8cl")]

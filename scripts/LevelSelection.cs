@@ -117,6 +117,7 @@ public partial class LevelSelection : Control
 	{
 		GD.Print("Level 3-3 Button Pressed!");
 		// Code that handles if the player presses the button of level 3-3 here
+		GetTree().ChangeSceneToFile("res://scenes/Big Boy Scenes/level_3_3.tscn");
 	}
 
 	private void OnPlaygroundButtonPressed()

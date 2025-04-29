@@ -366,7 +366,7 @@ public partial class play_r : CharacterBody2D
 		{
 			SpeakingListIndex(matcho.Groups[1].Value, matcho.Groups[2].Value);
 		}
-		else if(Regex.IsMatch(speak, "^\".*\"$")) {
+		else if(Regex.IsMatch(speak, "^['\"].*['\"]$")) {
 			Speak(speak.Substring(1, speak.Length - 2)); // Safely remove leading/trailing quotes
 		}
 		else if(variables.ContainsKey(speak))
@@ -562,7 +562,7 @@ public partial class play_r : CharacterBody2D
 		if(addmatch.Success)
 		{
 			string listname = addmatch.Groups[1].Value;
-			string valueadded = addmatch.Groups[2].Value.Trim('"'); //removes potential quotes
+			string valueadded = addmatch.Groups[2].Value.Trim('"').Trim('\''); // Removes potential double or single quotes
 			if(variables.ContainsKey(listname) && variables[listname] is List<string> list) // checks if this is an actual list
 			{
 				if(list.Count < 5){ // makes sure list isn't at capacity

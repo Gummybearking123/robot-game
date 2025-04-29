@@ -6,6 +6,7 @@ res://scenes/Big Boy Scenes/level_1_2.tscn
 res://scenes/Big Boy Scenes/level_2_3.tscn
 res://scenes/Big Boy Scenes/level_1_3.tscn
 res://scenes/Big Boy Scenes/level_3_3.tscn
+res://scenes/Big Boy Scenes/playground.tscn
 res://scripts/BallIcon.cs
 res://scripts/Playground.cs
 res://scripts/Killzone.cs
@@ -45,4 +46,4 @@ res://scripts/FlagPole.cs
 res://addons/dialogue_manager/example_balloon/ExampleBalloon.cs
 res://scripts/ListBot.cs
 res://addons/dialogue_manager/DialogueManager.cs
-res://scenes/Big Boy Scenes/playground.tscn
+res://scenes/playcoin.tscn

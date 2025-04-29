@@ -22,6 +22,7 @@ public partial class Level1_2 : Node2D
 
 	private bool LevelFinished = false;
 	private bool GameEnded = false;
+	private bool FirstTime = true;
 	private Dictionary<string, object> variables = new Dictionary<string, object>();
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -35,21 +36,21 @@ public partial class Level1_2 : Node2D
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.VariableUpdatedEventHandler), new Callable(this, nameof(VariableChanged)));
-		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
 		lvlcomplete.Visible = false;
 		lvlcomplete.level = "1_2";
 		player.SetVariable("movingplat", plat.Speed);
-		// if(FirstTime)
-		// {
-		// 	FirstTime = false;
-		// 	GD.Print("FirstTime has been set to false!!!");
-		// 	player.CanMove = false;
-		// 	code.Visible = false;
-		// 	player.CanDoAnything = false;
-		// 	qwerty.Tutorial();
-		// }
+		 if(FirstTime)
+		 {
+		 	FirstTime = false;
+		 	GD.Print("FirstTime has been set to false!!!");
+		 	player.CanMove = false;
+		 	code.Visible = false;
+		 	player.CanDoAnything = false;
+			qwertext.Visible = true;
+		 	qwertext.Platform();
+		 }
 	}
 
 	public void AddToDict(string key, object value)
@@ -71,6 +72,7 @@ public partial class Level1_2 : Node2D
 			}
 			else{
 				GD.Print($"ERROR!!! Could not parse '{value}'");
+				player.ErrorMessage($"ERROR!!! Could not parse '{value}'");
 			}
 		}
 	}
@@ -93,15 +95,6 @@ public partial class Level1_2 : Node2D
 
 	}
 
-	public void BoolAssign(string letter, bool value)
-	{
-		// if(letter == "A")
-		// {
-		// 	boolA.booly = value;
-		// }
-	}
-
-
 	//checks to see if the player is able to code right now.
 	public void CanPlayerCode(bool canthey)
 	{
@@ -118,12 +111,11 @@ public partial class Level1_2 : Node2D
 		code.Visible = true;
 		GD.Print("IT WENT THROUGH!!!!!! ITS COOOOMING HOME!!!!!!");
 		player.CanDoAnything = true;
-		if(command == "print"){
-			GD.Print("Wait for User to input print");
-			WaitPrint();
-		}
-		else if(command == "move"){
-			GD.Print("Wait for User to move");
+		if(command == "platform"){
+			GD.Print("cont");
+			code.PlayerCanCode = true;
+			code.Visible = true;
+			player.CanDoAnything = true;
 			player.CanMove = true;
 		}
 	}

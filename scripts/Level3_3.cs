@@ -58,6 +58,8 @@ public partial class Level3_3 : Node2D
 		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
 		lvlcomplete.Visible = false;
 		lvlcomplete.level = "3_2";
+		boolB.booly = true;
+		boolC.booly = true;
 		player.SetVariable("bool A", boolA.booly);
 		player.SetVariable("bool B", boolB.booly);
 		player.SetVariable("bool C", boolC.booly);
@@ -209,7 +211,7 @@ public partial class Level3_3 : Node2D
 	private void firstGate()
 	{
 		// checks if both Bool A and B are true
-		if (boolA.booly)
+		if (boolA.booly && !boolB.booly)
 		{
 			//then open the gate
 			barria1.OpenSesame();

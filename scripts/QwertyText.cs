@@ -49,6 +49,7 @@ public partial class QwertyText : Node2D
 			{"listfill", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listfill")},
 			{"listfull", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listfull")},
 			{"listend", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "listend")},
+			{"loops", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "loops")},
 			{"platform", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "platform")},
 			{"tuple", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "tuple")},
 			{"tuplecont", (s) => EmitSignal(nameof(AwaitCommandsEventHandler), "tuplecont")},
@@ -71,39 +72,14 @@ public partial class QwertyText : Node2D
 	public void ReadTutorial(){
 		scene = "tutorial";
 		GD.Print("Reading Tutorial Data");
-		string realscript = ProjectSettings.GlobalizePath(tutorialScript);
-		GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
-			// Write the tutorial text to the file
-		string tutorialText = @"Welcome to PLAY-R, where I, QWERTY, your vastly superior virtual assistant—will attempt to teach you the basics of coding.
-		Let's see if your vocal processor even works. Try outputting a simple message.
+		texty.Text = "";
+		string tutorialText = @" Press the spacebar to continue cutscenes. Welcome to PLAY-R, where I, QWERTY, your vastly superior virtual assistant—will attempt to teach you the basics of coding.
+		Let's see if your vocal processor even works. Try outputting a simple message. Outputting message works by using the 'print' function. This function is able to print variables such as strings.
+		Strings are data types that consist of alphanumerical characters (letters and numbers).
+		Basically anything with quotation marks like ths ''Hi'' would be considered a string. Now to get you to output one.
 		There will be a button for you to press in the top left.
 		To output a message, type exactly: print(""Hello World"").";
-		//tutorialText =@"Skipped the tutorial";
-		try
-		{
-			File.WriteAllText(realscript, tutorialText);
-			GD.Print("Tutorial text written to file.");
-		}
-		catch (Exception ex)
-		{
-			GD.Print($"Error writing tutorial text: {ex.Message}");
-			return; // Exit if writing fails
-		}
-		if(!File.Exists(realscript)){
-			GD.Print("QWERTY cannot find saved script: " + realscript);
-			return;
-		}
-		 // the aim of fileaccess in this case is the read the output file.
-		Godot.FileAccess file = Godot.FileAccess.Open(realscript,Godot.FileAccess.ModeFlags.Read); 
-		if(file == null){ // check if the script actually exists
-			GD.Print("QWERTY FAILED TO LOAD SCRIPT"); // it doesn't exist
-			return; // return to monke
-		}
-		// the blueprint is the file read as text
-		string output = file.GetAsText();
-		file.Close(); // dont need you no more. so you can close the thingy
-		//Read(output); not just reading the whole text file
-		dialogueChunks = SplitTextIntoLittleChunks(output);
+		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
 		DisplayDaNextChunk();
 	
 	}
@@ -114,14 +90,10 @@ public partial class QwertyText : Node2D
 		currentChunkIndex = 0;
 		texty.Text = "";
 		GD.Print("Continuing to read Tutorial Data");
-		string realscript = ProjectSettings.GlobalizePath(tutorialScript);
-		GD.Print("The REAL script is located here: " + realscript); // checking the larger filepath for the script. will be removed in the future
 		tutorialText = @"Ok, so you are capable of basic speech.
 		Now let's see if you movement systems are functioning correctly.
-		Try moving around this area."; 
+		Try moving around this area. You can press spacebar to jump. Make sure to reach the flag pole."; 
 		// tutorialText = "Skipped";
-
-
 		//Read(output); not just reading the whole text file
 		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
 		GD.Print("CONT TUTORIAL DIALOGUE CHUNKS!!!!!!");
@@ -135,7 +107,7 @@ public partial class QwertyText : Node2D
 		tutorialText = @"Fun Fact, you can use your mouse cursor to hover over certain elements!
 		In this level you can interact with a variable called movingplat. Non robotic objects like this will need to be referred to with the 'var' keyword!
 		The platform takes integers and uses them to change the speed of the platform.
-		Currently, it has a speed of zero, hence it isn't moving. So "; 
+		Currently, it has a speed of zero, hence it isn't moving. So to increase its speed type var movingplat = and then any floating point number."; 
 		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
 		GD.Print("Ending the basic tutorial section now!"); 
 		DisplayDaNextChunk();
@@ -152,6 +124,31 @@ public partial class QwertyText : Node2D
 		Change the content of the listbot to be the same as the tuplebot"; 
 		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
 		GD.Print("Tupling the bot"); 
+		DisplayDaNextChunk();
+	}
+
+	public void LoopsandListIndex(){
+		scene = "loops";
+		GD.Print("loops"); texty.Text = "";
+		texty.Text = "";
+		tutorialText = @"Now let's learn how to use repeat loops and list indexing!
+		With a repeat loop, you can make certain commands run multiple times!
+		This is useful if you want to quickly build a repeating pattern in a list!
+		For example:
+		repeat 3 {
+    		listbot.add(red)
+		}.
+
+		This will add 'red' to the listbot three times!
+		You can also directly change items at a specific index in the list! 
+		Lists start counting at 0, so the first item is index 0, the second is index 1, and so on!
+		To change the first ball in the list to blue, you’d write:
+		listbot[0] = blue
+		Try using a repeat block to build a list, and then use indexing to change specific colours!
+		Remember, you can also use comments with '#' if you want to leave notes!
+		Now go ahead and test it yourself!"; 
+		dialogueChunks = SplitTextIntoSlightlySmallerChunks(tutorialText);
+		GD.Print("Ending the basic tutorial section now!"); 
 		DisplayDaNextChunk();
 	}
 
@@ -186,11 +183,11 @@ public partial class QwertyText : Node2D
 		currentChunkIndex = 0;
 		GD.Print("starting list continue");
 		texty.Text = "";
-		tutorialText = @"This robot is called a 'ListBot'. They can display the contents of a list so that you can better understand how they work.
-		This version of the ListBot contains strings; more specifically colours. Try adding a colour to the list.
-		To do this, you would need to type listbot then a dot and in brackets the colour you want.";
+		tutorialText = @"This robot is called a 'ListBot'. They can display the contents of a list so that you can better understand how they work!
+		This version of the ListBot contains strings; more specifically colours! Try adding a colour to the list! The colours it understands are red, blue, green, yellow, purple, pink, orange, white and black!
+		To do this, you would need to type listbot.add(colour) where colour is an actual colour!";
 
-		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
+		dialogueChunks = SplitTextIntoSlightlySmallerChunks(tutorialText);
 		GD.Print("listbotintro");
 		DisplayDaNextChunk();
 	}
@@ -226,8 +223,9 @@ public partial class QwertyText : Node2D
 		scene = "listend";
 		GD.Print("Moving on with level"); texty.Text = "";
 		texty.Text = "";
-		tutorialText = @" Excellent, you really catch on quickly!
-		You seem to understand the basics of how to interact with lists so I will let you continue on your own for now."; 
+		tutorialText = @" Excellent, you really catch on quickly! You can also define string values in other variables. 
+		You could make a string called string colour = 'blue' then say print(colour) and blue will be outputted. The same also works for integers with the int variable.
+		Anyway you seem to understand the basics of how to interact with lists so I will let you continue on your own for now."; 
 		dialogueChunks = SplitTextIntoLittleChunks(tutorialText);
 		GD.Print("Ending the basic tutorial section now!"); 
 		DisplayDaNextChunk();

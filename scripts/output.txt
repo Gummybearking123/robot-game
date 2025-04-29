@@ -1,1 +1,1 @@
-var movingplat2 = .1
+listbot.remove(green)

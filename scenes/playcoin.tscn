@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://5mmlk1bot06m"]
+[gd_scene load_steps=17 format=3 uid="uid://5mmlk1bot06m"]
 
 [ext_resource type="Script" path="res://scripts/Playcoin.cs" id="1_jueho"]
 [ext_resource type="Texture2D" uid="uid://d3iuopxmqb2o6" path="res://assets/playcoin/playcoin0.png" id="1_mhdc2"]
@@ -7,6 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://t52ypwqbepgi" path="res://assets/playcoin/playcoin3.png" id="4_qi64p"]
 [ext_resource type="Texture2D" uid="uid://cf3mrn0l6p768" path="res://assets/playcoin/playcoin4.png" id="5_6w24v"]
 [ext_resource type="Texture2D" uid="uid://b5uy05ywkj6kc" path="res://assets/playcoin/playcoin5.png" id="6_svbbw"]
+[ext_resource type="Texture2D" uid="uid://b5xv0lgabp4ht" path="res://assets/VFX/poof/poof-0.png" id="8_xxjtw"]
+[ext_resource type="Texture2D" uid="uid://k1bejr2srjyf" path="res://assets/VFX/poof/poof-1.png" id="9_wdgln"]
+[ext_resource type="Texture2D" uid="uid://dng1wfpf5o60j" path="res://assets/VFX/poof/poof-2.png" id="10_cnlqg"]
+[ext_resource type="Texture2D" uid="uid://dmp15vnrpixgo" path="res://assets/VFX/poof/poof-3.png" id="11_pg0ts"]
+[ext_resource type="Texture2D" uid="uid://b7tab87lwe4he" path="res://assets/VFX/poof/poof-4.png" id="12_tao1j"]
+[ext_resource type="Texture2D" uid="uid://ckrql7hywt3cq" path="res://assets/VFX/poof/poof-5.png" id="13_g7iwd"]
+[ext_resource type="Texture2D" uid="uid://dcikv71mhw8pf" path="res://assets/VFX/poof/poof-6.png" id="14_p4mkr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xmfs1"]
 animations = [{
@@ -30,20 +37,49 @@ animations = [{
 "texture": ExtResource("6_svbbw")
 }],
 "loop": true,
-"name": &"default",
+"name": &"coin",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_xxjtw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wdgln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_cnlqg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_pg0ts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tao1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_g7iwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_p4mkr")
+}],
+"loop": false,
+"name": &"collect",
+"speed": 15.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ko2iu"]
 
-[node name="PlayCoin" type="Area2D"]
+[node name="PlayCoin" type="Area2D" node_paths=PackedStringArray("sprites")]
 collision_mask = 2
 script = ExtResource("1_jueho")
+sprites = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_xmfs1")
-autoplay = "default"
-frame_progress = 0.714165
+animation = &"collect"
+autoplay = "coin"
+frame = 6
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 1)

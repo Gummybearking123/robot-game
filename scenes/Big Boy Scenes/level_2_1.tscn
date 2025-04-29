@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://c2mb7hmfe6pjx"]
+[gd_scene load_steps=21 format=3 uid="uid://c2mb7hmfe6pjx"]
 
 [ext_resource type="Script" path="res://scripts/LevelTwo.cs" id="1_qrpb7"]
 [ext_resource type="PackedScene" uid="uid://3l5wc1m78pbc" path="res://scenes/play_r.tscn" id="2_vqgds"]
@@ -12,6 +12,7 @@
 [ext_resource type="FontFile" uid="uid://bkq5mgx3fugg2" path="res://brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="9_j354b"]
 [ext_resource type="PackedScene" uid="uid://mx04rie8uv7q" path="res://scenes/arrow.tscn" id="10_odhk7"]
 [ext_resource type="PackedScene" uid="uid://mp4dgmx0phn1" path="res://scenes/flag_pole.tscn" id="11_okimq"]
+[ext_resource type="PackedScene" uid="uid://5mmlk1bot06m" path="res://scenes/playcoin.tscn" id="13_ppvar"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3vhn8"]
 texture = ExtResource("3_pkpjc")
@@ -460,5 +461,22 @@ frame_progress = 0.773552
 
 [node name="FlagPole" parent="." instance=ExtResource("11_okimq")]
 position = Vector2(1008, 112)
+
+[node name="Coins" type="Node" parent="."]
+
+[node name="PlayCoin" parent="Coins" instance=ExtResource("13_ppvar")]
+position = Vector2(40, 96)
+
+[node name="PlayCoin2" parent="Coins" instance=ExtResource("13_ppvar")]
+position = Vector2(-24, 96)
+
+[node name="PlayCoin3" parent="Coins" instance=ExtResource("13_ppvar")]
+position = Vector2(152, 96)
+
+[node name="PlayCoin4" parent="Coins" instance=ExtResource("13_ppvar")]
+position = Vector2(224, 96)
+
+[node name="PlayCoin5" parent="Coins" instance=ExtResource("13_ppvar")]
+position = Vector2(944, 112)
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

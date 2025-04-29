@@ -1,4 +1,4 @@
-Welcome to PLAY-R, where I, QWERTY, your vastly superior virtual assistant—will attempt to teach you the basics of coding.
+ Press the spacebar to continue cutscenes. Welcome to PLAY-R, where I, QWERTY, your vastly superior virtual assistant—will attempt to teach you the basics of coding.
 		Let's see if your vocal processor even works. Try outputting a simple message.
 		There will be a button for you to press in the top left.
 		To output a message, type exactly: print("Hello World").

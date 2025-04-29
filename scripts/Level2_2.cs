@@ -22,6 +22,8 @@ public partial class Level2_2 : Node2D
  
 	private bool LevelFinished = false;
 	private bool GameEnded = false;
+	private bool FirstTime = true;
+	private Dictionary<string, ListBot> ListBots = new Dictionary<string, ListBot>();
 	private Dictionary<string, object> variables = new Dictionary<string, object>();
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -35,10 +37,25 @@ public partial class Level2_2 : Node2D
 		player.Connect(nameof(play_r.SpeechEventHandler), new Callable(this, nameof(SpeechReceived)));
 		player.Connect(nameof(play_r.ErrorEventHandler), new Callable(this, nameof(ErrorReceived)));
 		player.Connect(nameof(play_r.BoolChangeEventHandler), new Callable(this, nameof(BoolAssign)));
+		player.Connect(nameof(play_r.ListBotAddBallEventHandler), new Callable(this, nameof(ListBotAdder)));
+		player.Connect(nameof(play_r.ListBotRemoveBallEventHandler), new Callable(this, nameof(ListBotRemover)));
+		player.Connect(nameof(play_r.ListBotUpdateBallEventHandler), new Callable(this, nameof(ListBotUpdater)));
 		qwertext.Connect(nameof(QwertyText.AwaitCommandsEventHandler), new Callable(this, nameof(ReceivedTextCommand)));
 		flagpole.Connect(nameof(FlagPole.LevelEndedEventHandler), new Callable(this, nameof(EndLevel)));
 		lvlcomplete.Visible = false;
 		lvlcomplete.level = "2_2";
+		ListBots.Add("listbot", listbot);
+		player.SetVariable("listbot", listbot.listeroonie); // adds this listbot to the player's dictionary
+		if(FirstTime)
+		{
+		 	FirstTime = false;
+		 	GD.Print("FirstTime has been set to false!!!");
+		 	player.CanMove = false;
+		 	code.Visible = false;
+		 	player.CanDoAnything = false;
+			qwertext.Visible = true;
+		 	qwertext.LoopsandListIndex();
+		}
 	}
 
 	public void AddToDict(string key, object value)
@@ -103,14 +120,15 @@ public partial class Level2_2 : Node2D
 		code.Visible = true;
 		GD.Print("IT WENT THROUGH!!!!!! ITS COOOOMING HOME!!!!!!");
 		player.CanDoAnything = true;
-		if(command == "print"){
-			GD.Print("Wait for User to input print");
-			WaitPrint();
-		}
-		else if(command == "move"){
-			GD.Print("Wait for User to move");
+		if(command == "loops"){
+			GD.Print("loops end");
+			code.PlayerCanCode = true;
+			code.Visible = true;
+			player.CanDoAnything = true;
 			player.CanMove = true;
+			code.ExitButtonPressed();
 		}
+		
 	}
 
 	public void EndLevel(bool ghoul)
@@ -141,6 +159,27 @@ public partial class Level2_2 : Node2D
 				FinishedLevel() ;
 			}
 		}
+	}
+
+	public void ListBotAdder(string name, string value){
+		if(name == "listbot"){
+			listbot.PrintList();
+			listbot.AddBall(value);
+		}
+	}
+	public void ListBotRemover(string name, string value){
+		if(name == "listbot"){
+			listbot.PrintList();
+			listbot.RemoveBall(value);
+		}
+	}
+
+	public void ListBotUpdater(string name, int index, string value)
+	{
+		if(ListBots.ContainsKey(name) && ListBots[name] is ListBot listo){
+			listo.UpdateBallz(index, value);
+		}
+
 	}
 
 	public void FinishedLevel()

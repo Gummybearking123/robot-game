@@ -158,8 +158,10 @@ public partial class Level2_3 : Node2D
 		}
 		else if(command == "tuplecont"){
 			GD.Print("tuple cont");
+			code.Visible = true;
 			player.CanMove = true;
 			player.CanDoAnything = true;
+			code.ExitButtonPressed();
 		}
 	}
 
@@ -184,6 +186,8 @@ public partial class Level2_3 : Node2D
 		GD.Print("THIS CODE DOES IN FACT WORK!!!!!");
 		player.CanDoAnything = false;
 		player.CanMove = false;
+		code.ExitButtonPressed();
+		code.Visible=false;
 		qwertext.TupleCont();
 
 	}

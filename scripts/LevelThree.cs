@@ -98,6 +98,7 @@ public partial class LevelThree : Node2D
 		else if(command == "boolcont")
 		{
 			GD.Print("WE ARE FINISHING THE CUTSCENE");
+			code.ExitButtonPressed();
 			code.PlayerCanCode = true;
 			code.Visible = true;
 			player.CanDoAnything = true;
@@ -120,6 +121,7 @@ public partial class LevelThree : Node2D
 		}
 		GD.Print("THE BOOL IS TRUE, FOOL!!!");
 		code.Visible = false;
+		code.ExitButtonPressed();
 		player.CanDoAnything = false;
 		qwerty.BoolTutorialCont();
 		barria1.OpenSesame();

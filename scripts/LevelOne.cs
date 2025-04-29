@@ -119,7 +119,9 @@ public partial class LevelOne : Node2D
 		player.CanDoAnything = true;
 		if(command == "print"){
 			GD.Print("Wait for User to input print");
+			arrowhead.Visible = false;
 			WaitPrint();
+			
 		}
 		else if(command == "move"){
 			GD.Print("Wait for User to move");

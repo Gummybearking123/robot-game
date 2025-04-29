@@ -83,7 +83,7 @@ public partial class CodeUI : Godot.CanvasLayer
 
 	}
 	
-	private void ExitButtonPressed()
+	public void ExitButtonPressed()
 	{
 		codeEditor.Visible = false;
 		runbutton.Visible = false;

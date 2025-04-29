@@ -95,8 +95,6 @@ public partial class LevelTwo : Node2D
 
 	public void ReceivedTextCommand(string command){
 		GD.Print($"Received command : {command}");
-		code.PlayerCanCode = true;
-		code.Visible = true;
 		GD.Print("IT WENT THROUGH!!!!!! ITS COOOOMING HOME!!!!!!");
 		player.CanDoAnything = true;
 		if(command == "print"){
@@ -112,27 +110,37 @@ public partial class LevelTwo : Node2D
 		else if(command == "listcont")
 		{
 			GD.Print("Waiting for the new colours");
+			code.PlayerCanCode = true;
+			code.Visible = true;
 			WaitList();
 		}
 		else if(command == "listfill")
 		{
 			GD.Print("Wait for the list to be filled");
+			code.PlayerCanCode = true;
+			code.Visible = true;
 			WaitListFill() ;
 		}
 		else if(command == "listfull")
 		{
-			GD.Print("Wait for the list to be filled");
+			GD.Print("Wait for the list to empty");
+			code.PlayerCanCode = true;
+			code.Visible = true;
+			code.ExitButtonPressed();
 			WaitListFull() ;
 		}
 		else if(command == "listend")
 		{
 			GD.Print("This part of the level is now over");
+			code.ExitButtonPressed();
 			player.CanDoAnything = true;
 			player.CanMove = true;
 			code.PlayerCanCode = true;
+			code.Visible = true;
 
 		}
 	}
+
 
 	public void EndLevel(bool ghoul)
 	{
